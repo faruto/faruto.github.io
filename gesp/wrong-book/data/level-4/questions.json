@@ -3,21 +3,36 @@
   "level": 4,
   "title": "小葵的 GESP 4 级错题本",
   "subtitle": "把做错过的题，再认真做一遍。",
-  "updatedAt": "2026-08-31",
-  "source": "GESP错题本-4级-20260831.docx",
+  "updatedAt": "2026-12-07",
+  "source": "GESP错题本-4级-20261207.docx",
   "questions": [
     {
       "id": "l4-202607-s1",
       "type": "single-choice",
       "sourceNumber": 1,
       "stem": [
-        {"type": "text", "value": "小杨在对“能量晶石”按亮度进行排序。如果两块晶石亮度相同，他希望保持它们在原始序列中的相对顺序。下列关于排序算法稳定性的说法，错误的是（）。"}
+        {
+          "type": "text",
+          "value": "小杨在对“能量晶石”按亮度进行排序。如果两块晶石亮度相同，他希望保持它们在原始序列中的相对顺序。下列关于排序算法稳定性的说法，错误的是（）。"
+        }
       ],
       "options": [
-        {"key": "A", "label": "冒泡排序是稳定的，因为只有在左边比右边大时才交换。"},
-        {"key": "B", "label": "插入排序是稳定的，因为它将元素插入到相等元素的右侧。"},
-        {"key": "C", "label": "选择排序是稳定的，因为它每次选出最小元素放在前面。"},
-        {"key": "D", "label": "稳定性是指排序后相等元素的相对位置不发生改变。"}
+        {
+          "key": "A",
+          "label": "冒泡排序是稳定的，因为只有在左边比右边大时才交换。"
+        },
+        {
+          "key": "B",
+          "label": "插入排序是稳定的，因为它将元素插入到相等元素的右侧。"
+        },
+        {
+          "key": "C",
+          "label": "选择排序是稳定的，因为它每次选出最小元素放在前面。"
+        },
+        {
+          "key": "D",
+          "label": "稳定性是指排序后相等元素的相对位置不发生改变。"
+        }
       ],
       "knowledge": "排序算法稳定性"
     },
@@ -26,14 +41,35 @@
       "type": "single-choice",
       "sourceNumber": 2,
       "stem": [
-        {"type": "text", "value": "在“模拟实验室”程序中，为了防止除以 0 导致崩溃，小杨使用了异常处理机制。执行以下代码将输出（）。"},
-        {"type": "code", "language": "cpp", "value": "try {\n    int x = 10, y = 0;\n    if (y == 0) throw \"Zero Error\";\n    cout << x / y;\n} catch (int e) {\n    cout << \"Error Code: \" << e;\n} catch (const char* msg) {\n    cout << \"Caught: \" << msg;\n}"}
+        {
+          "type": "text",
+          "value": "在“模拟实验室”程序中，为了防止除以 0 导致崩溃，小杨使用了异常处理机制。执行以下代码将输出（）。"
+        },
+        {
+          "type": "code",
+          "language": "cpp",
+          "value": "try {\n    int x = 10, y = 0;\n    if (y == 0) throw \"Zero Error\";\n    cout << x / y;\n} catch (int e) {\n    cout << \"Error Code: \" << e;\n} catch (const char* msg) {\n    cout << \"Caught: \" << msg;\n}"
+        }
       ],
       "options": [
-        {"key": "A", "label": "0"},
-        {"key": "B", "label": "Error Code: 0", "code": true},
-        {"key": "C", "label": "Caught: Zero Error", "code": true},
-        {"key": "D", "label": "程序直接崩溃"}
+        {
+          "key": "A",
+          "label": "0"
+        },
+        {
+          "key": "B",
+          "label": "Error Code: 0",
+          "code": true
+        },
+        {
+          "key": "C",
+          "label": "Caught: Zero Error",
+          "code": true
+        },
+        {
+          "key": "D",
+          "label": "程序直接崩溃"
+        }
       ],
       "knowledge": "异常抛出与捕获"
     },
@@ -42,14 +78,33 @@
       "type": "single-choice",
       "sourceNumber": 3,
       "stem": [
-        {"type": "text", "value": "下面代码使用某种排序算法，将数组中的元素按从小到大排序。这段代码使用的排序算法是（）。"},
-        {"type": "code", "language": "cpp", "value": "void mystery_sort(double arr[], int n) {\n    for (int i = 0; i < n - 1; i++) {\n        int minPos = i;\n        for (int j = i + 1; j < n; j++) {\n            if (arr[j] < arr[minPos]) {\n                minPos = j;\n            }\n        }\n        double temp = arr[i];\n        arr[i] = arr[minPos];\n        arr[minPos] = temp;\n    }\n}"}
+        {
+          "type": "text",
+          "value": "下面代码使用某种排序算法，将数组中的元素按从小到大排序。这段代码使用的排序算法是（）。"
+        },
+        {
+          "type": "code",
+          "language": "cpp",
+          "value": "void mystery_sort(double arr[], int n) {\n    for (int i = 0; i < n - 1; i++) {\n        int minPos = i;\n        for (int j = i + 1; j < n; j++) {\n            if (arr[j] < arr[minPos]) {\n                minPos = j;\n            }\n        }\n        double temp = arr[i];\n        arr[i] = arr[minPos];\n        arr[minPos] = temp;\n    }\n}"
+        }
       ],
       "options": [
-        {"key": "A", "label": "冒泡排序"},
-        {"key": "B", "label": "插入排序"},
-        {"key": "C", "label": "选择排序"},
-        {"key": "D", "label": "非典型排序"}
+        {
+          "key": "A",
+          "label": "冒泡排序"
+        },
+        {
+          "key": "B",
+          "label": "插入排序"
+        },
+        {
+          "key": "C",
+          "label": "选择排序"
+        },
+        {
+          "key": "D",
+          "label": "非典型排序"
+        }
       ],
       "knowledge": "选择排序"
     },
@@ -58,14 +113,37 @@
       "type": "single-choice",
       "sourceNumber": 4,
       "stem": [
-        {"type": "text", "value": "小杨正在读取“冒险日志”文件 quest.txt。若文件内容为 Level 10，执行以下程序后输出为（）。"},
-        {"type": "code", "language": "cpp", "value": "ifstream fin(\"quest.txt\");\nstring s;\nint v;\nfin >> s >> v;\ncout << s.length() * v;"}
+        {
+          "type": "text",
+          "value": "小杨正在读取“冒险日志”文件 quest.txt。若文件内容为 Level 10，执行以下程序后输出为（）。"
+        },
+        {
+          "type": "code",
+          "language": "cpp",
+          "value": "ifstream fin(\"quest.txt\");\nstring s;\nint v;\nfin >> s >> v;\ncout << s.length() * v;"
+        }
       ],
       "options": [
-        {"key": "A", "label": "50", "code": true},
-        {"key": "B", "label": "15", "code": true},
-        {"key": "C", "label": "70", "code": true},
-        {"key": "D", "label": "5", "code": true}
+        {
+          "key": "A",
+          "label": "50",
+          "code": true
+        },
+        {
+          "key": "B",
+          "label": "15",
+          "code": true
+        },
+        {
+          "key": "C",
+          "label": "70",
+          "code": true
+        },
+        {
+          "key": "D",
+          "label": "5",
+          "code": true
+        }
       ],
       "knowledge": "文件输入与字符串长度"
     },
@@ -74,13 +152,32 @@
       "type": "single-choice",
       "sourceNumber": 6,
       "stem": [
-        {"type": "text", "value": "小杨正在开发一款名为“星际网格”的游戏，他用二维数组 `int map[5][4];` 来表示地图。已知 `int` 占 4 字节，如果 `map` 的内存地址是 `0x2000`，则表达式 `&map + 1` 的地址值是（）。"}
+        {
+          "type": "text",
+          "value": "小杨正在开发一款名为“星际网格”的游戏，他用二维数组 `int map[5][4];` 来表示地图。已知 `int` 占 4 字节，如果 `map` 的内存地址是 `0x2000`，则表达式 `&map + 1` 的地址值是（）。"
+        }
       ],
       "options": [
-        {"key": "A", "label": "0x204c", "code": true},
-        {"key": "B", "label": "0x205c", "code": true},
-        {"key": "C", "label": "0x2050", "code": true},
-        {"key": "D", "label": "0x2058", "code": true}
+        {
+          "key": "A",
+          "label": "0x204c",
+          "code": true
+        },
+        {
+          "key": "B",
+          "label": "0x205c",
+          "code": true
+        },
+        {
+          "key": "C",
+          "label": "0x2050",
+          "code": true
+        },
+        {
+          "key": "D",
+          "label": "0x2058",
+          "code": true
+        }
       ],
       "knowledge": "二维数组内存与指针运算"
     },
@@ -89,7 +186,10 @@
       "type": "true-false",
       "sourceNumber": 1,
       "stem": [
-        {"type": "text", "value": "在 C++ 中，引用一旦初始化并绑定到某个变量后，可以通过赋值语句将其重新绑定到另一个变量。"}
+        {
+          "type": "text",
+          "value": "在 C++ 中，引用一旦初始化并绑定到某个变量后，可以通过赋值语句将其重新绑定到另一个变量。"
+        }
       ],
       "knowledge": "引用绑定规则"
     },
@@ -98,7 +198,10 @@
       "type": "true-false",
       "sourceNumber": 2,
       "stem": [
-        {"type": "text", "value": "选择排序算法在寻找每一轮最小值时，如果遇到相等的元素不进行交换，则选择排序是一种稳定的排序算法。"}
+        {
+          "type": "text",
+          "value": "选择排序算法在寻找每一轮最小值时，如果遇到相等的元素不进行交换，则选择排序是一种稳定的排序算法。"
+        }
       ],
       "knowledge": "选择排序稳定性"
     },
@@ -107,7 +210,10 @@
       "type": "true-false",
       "sourceNumber": 3,
       "stem": [
-        {"type": "text", "value": "在 C++ 中定义二维数组并初始化时，可以省略第一维，但不能省略第二维。因此 `int a[][2] = {{1, 2}, {3, 4}};` 是合法的，而 `int a[][] = {{1, 2}, {3, 4}};` 是不合法的。"}
+        {
+          "type": "text",
+          "value": "在 C++ 中定义二维数组并初始化时，可以省略第一维，但不能省略第二维。因此 `int a[][2] = {{1, 2}, {3, 4}};` 是合法的，而 `int a[][] = {{1, 2}, {3, 4}};` 是不合法的。"
+        }
       ],
       "knowledge": "二维数组初始化"
     },
@@ -116,8 +222,15 @@
       "type": "true-false",
       "sourceNumber": 8,
       "stem": [
-        {"type": "text", "value": "假设文件 `output.txt` 能正常打开，下面代码通过 `rdbuf` 将 `cout` 的输出重定向到了文件中。"},
-        {"type": "code", "language": "cpp", "value": "ofstream fout(\"output.txt\");\nstreambuf* old_buf = cout.rdbuf();\ncout.rdbuf(fout.rdbuf());\ncout << \"GESP Exam\";\ncout.rdbuf(old_buf);"}
+        {
+          "type": "text",
+          "value": "假设文件 `output.txt` 能正常打开，下面代码通过 `rdbuf` 将 `cout` 的输出重定向到了文件中。"
+        },
+        {
+          "type": "code",
+          "language": "cpp",
+          "value": "ofstream fout(\"output.txt\");\nstreambuf* old_buf = cout.rdbuf();\ncout.rdbuf(fout.rdbuf());\ncout << \"GESP Exam\";\ncout.rdbuf(old_buf);"
+        }
       ],
       "knowledge": "输出流重定向"
     },
@@ -126,8 +239,15 @@
       "type": "true-false",
       "sourceNumber": 10,
       "stem": [
-        {"type": "text", "value": "下面代码可以通过编译。"},
-        {"type": "code", "language": "cpp", "value": "int a[5];\na++;"}
+        {
+          "type": "text",
+          "value": "下面代码可以通过编译。"
+        },
+        {
+          "type": "code",
+          "language": "cpp",
+          "value": "int a[5];\na++;"
+        }
       ],
       "knowledge": "数组名与指针常量"
     },
@@ -136,13 +256,32 @@
       "type": "single-choice",
       "sourceNumber": 1,
       "stem": [
-        {"type": "text", "value": "下列关于结构体初始化的写法，正确的是（）。"}
+        {
+          "type": "text",
+          "value": "下列关于结构体初始化的写法，正确的是（）。"
+        }
       ],
       "options": [
-        {"key": "A", "label": "struct Point { int x, y; };\nPoint p = (1,2);", "code": true},
-        {"key": "B", "label": "struct Point { int x, y; };\nPoint p = {1,2};", "code": true},
-        {"key": "C", "label": "struct Point { int x, y; };\nPoint p = new Point(1,2);", "code": true},
-        {"key": "D", "label": "struct Point { int x, y; };\nPoint p = <1,2>;", "code": true}
+        {
+          "key": "A",
+          "label": "struct Point { int x, y; };\nPoint p = (1,2);",
+          "code": true
+        },
+        {
+          "key": "B",
+          "label": "struct Point { int x, y; };\nPoint p = {1,2};",
+          "code": true
+        },
+        {
+          "key": "C",
+          "label": "struct Point { int x, y; };\nPoint p = new Point(1,2);",
+          "code": true
+        },
+        {
+          "key": "D",
+          "label": "struct Point { int x, y; };\nPoint p = <1,2>;",
+          "code": true
+        }
       ],
       "knowledge": "结构体初始化"
     },
@@ -151,14 +290,35 @@
       "type": "single-choice",
       "sourceNumber": 2,
       "stem": [
-        {"type": "text", "value": "执行下面程序，输出结果是（）。"},
-        {"type": "code", "language": "cpp", "value": "int divi(int a, int b) {\n    if (b == 0) throw 0;\n    return a / b;\n}\n\nint main() {\n    try {\n        cout << divi(10, 0);\n    } catch (const char* msg) {\n        cout << \"A\";\n    } catch (int) {\n        cout << \"B\";\n    }\n}"}
+        {
+          "type": "text",
+          "value": "执行下面程序，输出结果是（）。"
+        },
+        {
+          "type": "code",
+          "language": "cpp",
+          "value": "int divi(int a, int b) {\n    if (b == 0) throw 0;\n    return a / b;\n}\n\nint main() {\n    try {\n        cout << divi(10, 0);\n    } catch (const char* msg) {\n        cout << \"A\";\n    } catch (int) {\n        cout << \"B\";\n    }\n}"
+        }
       ],
       "options": [
-        {"key": "A", "label": "A", "code": true},
-        {"key": "B", "label": "B", "code": true},
-        {"key": "C", "label": "程序崩溃"},
-        {"key": "D", "label": "无输出"}
+        {
+          "key": "A",
+          "label": "A",
+          "code": true
+        },
+        {
+          "key": "B",
+          "label": "B",
+          "code": true
+        },
+        {
+          "key": "C",
+          "label": "程序崩溃"
+        },
+        {
+          "key": "D",
+          "label": "无输出"
+        }
       ],
       "knowledge": "异常类型匹配"
     },
@@ -167,14 +327,37 @@
       "type": "single-choice",
       "sourceNumber": 3,
       "stem": [
-        {"type": "text", "value": "下列函数实现排行榜中单个元素的位置调整（类似插入排序的相邻搬移）。当某玩家分数增加，需将其向前移动时，while 循环的条件应为（）。"},
-        {"type": "code", "language": "cpp", "value": "struct Player { int score; };\nvoid up(Player players[], int n, int idx) {\n    Player cur = players[idx];\n    int i = idx;\n    while (____________________) {\n        players[i] = players[i - 1];\n        i--;\n    }\n    players[i] = cur;\n}"}
+        {
+          "type": "text",
+          "value": "下列函数实现排行榜中单个元素的位置调整（类似插入排序的相邻搬移）。当某玩家分数增加，需将其向前移动时，while 循环的条件应为（）。"
+        },
+        {
+          "type": "code",
+          "language": "cpp",
+          "value": "struct Player { int score; };\nvoid up(Player players[], int n, int idx) {\n    Player cur = players[idx];\n    int i = idx;\n    while (____________________) {\n        players[i] = players[i - 1];\n        i--;\n    }\n    players[i] = cur;\n}"
+        }
       ],
       "options": [
-        {"key": "A", "label": "i > 0 && cur.score > players[i-1].score", "code": true},
-        {"key": "B", "label": "i > 0 && cur.score < players[i-1].score", "code": true},
-        {"key": "C", "label": "i < n-1 && cur.score > players[i+1].score", "code": true},
-        {"key": "D", "label": "i < n-1 && cur.score < players[i+1].score", "code": true}
+        {
+          "key": "A",
+          "label": "i > 0 && cur.score > players[i-1].score",
+          "code": true
+        },
+        {
+          "key": "B",
+          "label": "i > 0 && cur.score < players[i-1].score",
+          "code": true
+        },
+        {
+          "key": "C",
+          "label": "i < n-1 && cur.score > players[i+1].score",
+          "code": true
+        },
+        {
+          "key": "D",
+          "label": "i < n-1 && cur.score < players[i+1].score",
+          "code": true
+        }
       ],
       "knowledge": "插入排序的向前搬移条件"
     },
@@ -183,8 +366,15 @@
       "type": "true-false",
       "sourceNumber": 1,
       "stem": [
-        {"type": "text", "value": "下面程序能够把 `Hello` 写入 `data.txt` 文件中。"},
-        {"type": "code", "language": "cpp", "value": "ofstream fout(\"data.txt\");\ncout << \"Hello\";\nfout.close();"}
+        {
+          "type": "text",
+          "value": "下面程序能够把 `Hello` 写入 `data.txt` 文件中。"
+        },
+        {
+          "type": "code",
+          "language": "cpp",
+          "value": "ofstream fout(\"data.txt\");\ncout << \"Hello\";\nfout.close();"
+        }
       ],
       "knowledge": "文件输出流与标准输出流"
     },
@@ -193,7 +383,10 @@
       "type": "true-false",
       "sourceNumber": 2,
       "stem": [
-        {"type": "text", "value": "由于选择排序和插入排序的时间复杂度均为 O(n²)，在任何实际场景下两者的性能表现几乎相同，可以互相替代。"}
+        {
+          "type": "text",
+          "value": "由于选择排序和插入排序的时间复杂度均为 O(n²)，在任何实际场景下两者的性能表现几乎相同，可以互相替代。"
+        }
       ],
       "knowledge": "排序算法复杂度与性能特点"
     },
@@ -202,14 +395,37 @@
       "type": "single-choice",
       "sourceNumber": 1,
       "stem": [
-        {"type": "text", "value": "执行完下面的代码后，`sum` 的值是（）。"},
-        {"type": "code", "language": "cpp", "value": "int arr[2][3][2] = {\n    {{1,2}, {3,4}, {5,6}},\n    {{7,8}, {9,10}, {11,12}}\n};\nint sum = 0;\nfor (int i = 0; i < 2; i++)\n    for (int j = 0; j < 3; j++)\n        for (int k = 0; k < 2; k++)\n            if ((i+j+k) % 2 == 0)\n                sum += arr[i][j][k];"}
+        {
+          "type": "text",
+          "value": "执行完下面的代码后，`sum` 的值是（）。"
+        },
+        {
+          "type": "code",
+          "language": "cpp",
+          "value": "int arr[2][3][2] = {\n    {{1,2}, {3,4}, {5,6}},\n    {{7,8}, {9,10}, {11,12}}\n};\nint sum = 0;\nfor (int i = 0; i < 2; i++)\n    for (int j = 0; j < 3; j++)\n        for (int k = 0; k < 2; k++)\n            if ((i+j+k) % 2 == 0)\n                sum += arr[i][j][k];"
+        }
       ],
       "options": [
-        {"key": "A", "label": "36", "code": true},
-        {"key": "B", "label": "39", "code": true},
-        {"key": "C", "label": "78", "code": true},
-        {"key": "D", "label": "30", "code": true}
+        {
+          "key": "A",
+          "label": "36",
+          "code": true
+        },
+        {
+          "key": "B",
+          "label": "39",
+          "code": true
+        },
+        {
+          "key": "C",
+          "label": "78",
+          "code": true
+        },
+        {
+          "key": "D",
+          "label": "30",
+          "code": true
+        }
       ],
       "knowledge": "三维数组遍历与条件累加"
     },
@@ -218,14 +434,37 @@
       "type": "single-choice",
       "sourceNumber": 2,
       "stem": [
-        {"type": "text", "value": "下面的函数 `selectTopK()` 实现从 n 个学生中选出前 k 名成绩最好的学生颁发奖学金（不需要对所有学生完全排序，只需要找出前 k 名），则横线上应填写（）。"},
-        {"type": "code", "language": "cpp", "value": "struct Student {\n    string name;\n    int score;\n};\n\nvoid selectTopK(Student students[], int n, int k) {\n    for (int i = 0; i < k; i++) {\n        int maxIdx = i;\n        for (____________________) {\n            if (students[j].score > students[maxIdx].score) {\n                maxIdx = j;\n            }\n        }\n\n        if (maxIdx != i) {\n            Student temp = students[i];\n            students[i] = students[maxIdx];\n            students[maxIdx] = temp;\n        }\n    }\n}"}
+        {
+          "type": "text",
+          "value": "下面的函数 `selectTopK()` 实现从 n 个学生中选出前 k 名成绩最好的学生颁发奖学金（不需要对所有学生完全排序，只需要找出前 k 名），则横线上应填写（）。"
+        },
+        {
+          "type": "code",
+          "language": "cpp",
+          "value": "struct Student {\n    string name;\n    int score;\n};\n\nvoid selectTopK(Student students[], int n, int k) {\n    for (int i = 0; i < k; i++) {\n        int maxIdx = i;\n        for (____________________) {\n            if (students[j].score > students[maxIdx].score) {\n                maxIdx = j;\n            }\n        }\n\n        if (maxIdx != i) {\n            Student temp = students[i];\n            students[i] = students[maxIdx];\n            students[maxIdx] = temp;\n        }\n    }\n}"
+        }
       ],
       "options": [
-        {"key": "A", "label": "int j = 0; j < n; j++", "code": true},
-        {"key": "B", "label": "int j = i + 1; j < n; j++", "code": true},
-        {"key": "C", "label": "int j = i; j < n; j++", "code": true},
-        {"key": "D", "label": "int j = 1; j <= n; j++", "code": true}
+        {
+          "key": "A",
+          "label": "int j = 0; j < n; j++",
+          "code": true
+        },
+        {
+          "key": "B",
+          "label": "int j = i + 1; j < n; j++",
+          "code": true
+        },
+        {
+          "key": "C",
+          "label": "int j = i; j < n; j++",
+          "code": true
+        },
+        {
+          "key": "D",
+          "label": "int j = 1; j <= n; j++",
+          "code": true
+        }
       ],
       "knowledge": "部分选择排序"
     },
@@ -234,14 +473,37 @@
       "type": "single-choice",
       "sourceNumber": 3,
       "stem": [
-        {"type": "text", "value": "执行下面 C++ 程序，会输出（）。"},
-        {"type": "code", "language": "cpp", "value": "int main() {\n    ofstream fout(\"test.txt\");\n    fout << \"Happy\" << endl;\n    fout << \"New Year\";\n    fout.close();\n\n    ifstream fin(\"test.txt\");\n    string s1, s2;\n    fin >> s1;\n    getline(fin, s2);\n    fin.close();\n\n    cout << s1 << \"|\" << s2;\n    return 0;\n}"}
+        {
+          "type": "text",
+          "value": "执行下面 C++ 程序，会输出（）。"
+        },
+        {
+          "type": "code",
+          "language": "cpp",
+          "value": "int main() {\n    ofstream fout(\"test.txt\");\n    fout << \"Happy\" << endl;\n    fout << \"New Year\";\n    fout.close();\n\n    ifstream fin(\"test.txt\");\n    string s1, s2;\n    fin >> s1;\n    getline(fin, s2);\n    fin.close();\n\n    cout << s1 << \"|\" << s2;\n    return 0;\n}"
+        }
       ],
       "options": [
-        {"key": "A", "label": "Happy|New Year", "code": true},
-        {"key": "B", "label": "Happy| New Year", "code": true},
-        {"key": "C", "label": "HappyNew Year|", "code": true},
-        {"key": "D", "label": "Happy|", "code": true}
+        {
+          "key": "A",
+          "label": "Happy|New Year",
+          "code": true
+        },
+        {
+          "key": "B",
+          "label": "Happy| New Year",
+          "code": true
+        },
+        {
+          "key": "C",
+          "label": "HappyNew Year|",
+          "code": true
+        },
+        {
+          "key": "D",
+          "label": "Happy|",
+          "code": true
+        }
       ],
       "knowledge": "格式化输入与 getline"
     },
@@ -250,8 +512,15 @@
       "type": "true-false",
       "sourceNumber": 1,
       "stem": [
-        {"type": "text", "value": "下面代码可以正常编译并输出 10。"},
-        {"type": "code", "language": "cpp", "value": "#include <iostream>\nusing namespace std;\nint calculate(int x, int y = 10);\nint main() {\n    cout << calculate(5);  // 调用1\n    return 0;\n}\nint calculate(int x, int y) {\n    return x * y;\n}\nint calculate(int x) {  // 重载函数\n    return x * 2;\n}"}
+        {
+          "type": "text",
+          "value": "下面代码可以正常编译并输出 10。"
+        },
+        {
+          "type": "code",
+          "language": "cpp",
+          "value": "#include <iostream>\nusing namespace std;\nint calculate(int x, int y = 10);\nint main() {\n    cout << calculate(5);  // 调用1\n    return 0;\n}\nint calculate(int x, int y) {\n    return x * y;\n}\nint calculate(int x) {  // 重载函数\n    return x * 2;\n}"
+        }
       ],
       "knowledge": "函数重载与默认参数二义性"
     },
@@ -260,8 +529,15 @@
       "type": "true-false",
       "sourceNumber": 2,
       "stem": [
-        {"type": "text", "value": "执行下面代码会输出 100。"},
-        {"type": "code", "language": "cpp", "value": "int main() {\n    ofstream fout(\"data.txt\");\n    fout << 10 << \" \" << 20 << endl;\n    fout << 30 << \" \" << 40;\n    fout.close();\n\n    ifstream fin(\"data.txt\");\n    int a, b, c, d;\n    fin >> a >> b >> c >> d;\n    fin.close();\n\n    cout << a + b + c + d;\n    return 0;\n}"}
+        {
+          "type": "text",
+          "value": "执行下面代码会输出 100。"
+        },
+        {
+          "type": "code",
+          "language": "cpp",
+          "value": "int main() {\n    ofstream fout(\"data.txt\");\n    fout << 10 << \" \" << 20 << endl;\n    fout << 30 << \" \" << 40;\n    fout.close();\n\n    ifstream fin(\"data.txt\");\n    int a, b, c, d;\n    fin >> a >> b >> c >> d;\n    fin.close();\n\n    cout << a + b + c + d;\n    return 0;\n}"
+        }
       ],
       "knowledge": "文件流格式化读写"
     },
@@ -270,14 +546,37 @@
       "type": "single-choice",
       "sourceNumber": 1,
       "stem": [
-        {"type": "text", "value": "下面 C++ 代码执行后输出是（）。"},
-        {"type": "code", "language": "cpp", "value": "int arr[3] = {1,2,3};\nint *p = NULL;\np = arr;\np++;\ncout << *p << endl;"}
+        {
+          "type": "text",
+          "value": "下面 C++ 代码执行后输出是（）。"
+        },
+        {
+          "type": "code",
+          "language": "cpp",
+          "value": "int arr[3] = {1,2,3};\nint *p = NULL;\np = arr;\np++;\ncout << *p << endl;"
+        }
       ],
       "options": [
-        {"key": "A", "label": "1,2,3", "code": true},
-        {"key": "B", "label": "1", "code": true},
-        {"key": "C", "label": "2", "code": true},
-        {"key": "D", "label": "3", "code": true}
+        {
+          "key": "A",
+          "label": "1,2,3",
+          "code": true
+        },
+        {
+          "key": "B",
+          "label": "1",
+          "code": true
+        },
+        {
+          "key": "C",
+          "label": "2",
+          "code": true
+        },
+        {
+          "key": "D",
+          "label": "3",
+          "code": true
+        }
       ],
       "knowledge": "数组指针与指针自增"
     },
@@ -286,14 +585,37 @@
       "type": "single-choice",
       "sourceNumber": 2,
       "stem": [
-        {"type": "text", "value": "如果变量 `x` 的地址是 `0x6ffe14`，下面 C++ 代码执行以后输出的是（）。"},
-        {"type": "code", "language": "cpp", "value": "int *p = NULL;\nint x = 2;\np = &x;\np++;\ncout << p << endl;"}
+        {
+          "type": "text",
+          "value": "如果变量 `x` 的地址是 `0x6ffe14`，下面 C++ 代码执行以后输出的是（）。"
+        },
+        {
+          "type": "code",
+          "language": "cpp",
+          "value": "int *p = NULL;\nint x = 2;\np = &x;\np++;\ncout << p << endl;"
+        }
       ],
       "options": [
-        {"key": "A", "label": "0x6ffe11", "code": true},
-        {"key": "B", "label": "0x6ffe14", "code": true},
-        {"key": "C", "label": "0x6ffe18", "code": true},
-        {"key": "D", "label": "0x6ffe15", "code": true}
+        {
+          "key": "A",
+          "label": "0x6ffe11",
+          "code": true
+        },
+        {
+          "key": "B",
+          "label": "0x6ffe14",
+          "code": true
+        },
+        {
+          "key": "C",
+          "label": "0x6ffe18",
+          "code": true
+        },
+        {
+          "key": "D",
+          "label": "0x6ffe15",
+          "code": true
+        }
       ],
       "knowledge": "指针算术与类型大小"
     },
@@ -302,14 +624,37 @@
       "type": "single-choice",
       "sourceNumber": 3,
       "stem": [
-        {"type": "text", "value": "在如下 C++ 代码中实现了对字符串中出现的 26 个字母的个数统计，横线处应填入（）。"},
-        {"type": "code", "language": "cpp", "value": "string str = \"HELLO CHEN A DAI\";\nint strlen = str.length();\nchar alpha[26] = {65};\nint cnt[26] = {0};\nfor (int i = 1; i < 26; i++)\n{\n    ________________;\n}\nfor (int i = 0; i < 26; i++)\n{\n    cout << alpha[i] << \" \";\n}\ncout << endl;\nfor (int i = 0; i < 26; i++)\n{\n    for (int j = 0; j < strlen; j++)\n    {\n        if (alpha[i] == str[j])\n        {\n            cnt[i]++;\n        }\n    }\n}\nfor (int i = 0; i < 26; i++)\n{\n    cout << cnt[i] << \" \";\n}"}
+        {
+          "type": "text",
+          "value": "在如下 C++ 代码中实现了对字符串中出现的 26 个字母的个数统计，横线处应填入（）。"
+        },
+        {
+          "type": "code",
+          "language": "cpp",
+          "value": "string str = \"HELLO CHEN A DAI\";\nint strlen = str.length();\nchar alpha[26] = {65};\nint cnt[26] = {0};\nfor (int i = 1; i < 26; i++)\n{\n    ________________;\n}\nfor (int i = 0; i < 26; i++)\n{\n    cout << alpha[i] << \" \";\n}\ncout << endl;\nfor (int i = 0; i < 26; i++)\n{\n    for (int j = 0; j < strlen; j++)\n    {\n        if (alpha[i] == str[j])\n        {\n            cnt[i]++;\n        }\n    }\n}\nfor (int i = 0; i < 26; i++)\n{\n    cout << cnt[i] << \" \";\n}"
+        }
       ],
       "options": [
-        {"key": "A", "label": "alpha[i] = alpha[i-1] + 1;", "code": true},
-        {"key": "B", "label": "alpha[i] = alpha[i] + 1;", "code": true},
-        {"key": "C", "label": "alpha[i+1] = alpha[i] + 1;", "code": true},
-        {"key": "D", "label": "alpha[i-1] = alpha[i] + 1;", "code": true}
+        {
+          "key": "A",
+          "label": "alpha[i] = alpha[i-1] + 1;",
+          "code": true
+        },
+        {
+          "key": "B",
+          "label": "alpha[i] = alpha[i] + 1;",
+          "code": true
+        },
+        {
+          "key": "C",
+          "label": "alpha[i+1] = alpha[i] + 1;",
+          "code": true
+        },
+        {
+          "key": "D",
+          "label": "alpha[i-1] = alpha[i] + 1;",
+          "code": true
+        }
       ],
       "knowledge": "字符编码与数组初始化"
     },
@@ -318,14 +663,37 @@
       "type": "single-choice",
       "sourceNumber": 4,
       "stem": [
-        {"type": "text", "value": "下面 C++ 代码执行后生成的文件其字节数为（）。"},
-        {"type": "code", "language": "cpp", "value": "ofstream fout;\nfout.open(\"1.txt\");\nfor (int i = 1; i <= 10; i++)\n{\n    if (i % 5 == 0)\n    {\n        int x = 6;\n        fout << x;\n    }\n    else\n    {\n        char ch = 'A';\n        fout << ch;\n    }\n}"}
+        {
+          "type": "text",
+          "value": "下面 C++ 代码执行后生成的文件其字节数为（）。"
+        },
+        {
+          "type": "code",
+          "language": "cpp",
+          "value": "ofstream fout;\nfout.open(\"1.txt\");\nfor (int i = 1; i <= 10; i++)\n{\n    if (i % 5 == 0)\n    {\n        int x = 6;\n        fout << x;\n    }\n    else\n    {\n        char ch = 'A';\n        fout << ch;\n    }\n}"
+        }
       ],
       "options": [
-        {"key": "A", "label": "10", "code": true},
-        {"key": "B", "label": "16", "code": true},
-        {"key": "C", "label": "40", "code": true},
-        {"key": "D", "label": "24", "code": true}
+        {
+          "key": "A",
+          "label": "10",
+          "code": true
+        },
+        {
+          "key": "B",
+          "label": "16",
+          "code": true
+        },
+        {
+          "key": "C",
+          "label": "40",
+          "code": true
+        },
+        {
+          "key": "D",
+          "label": "24",
+          "code": true
+        }
       ],
       "knowledge": "文件流格式化输出与文件大小"
     },
@@ -334,13 +702,32 @@
       "type": "single-choice",
       "sourceNumber": 5,
       "stem": [
-        {"type": "text", "value": "输入一个正整数 N，想找出它所有相邻的因数对。例如输入 12，因数对有 (1,2)、(2,3)、(3,4)。下面哪段代码找不到所有的因数对（）。"}
+        {
+          "type": "text",
+          "value": "输入一个正整数 N，想找出它所有相邻的因数对。例如输入 12，因数对有 (1,2)、(2,3)、(3,4)。下面哪段代码找不到所有的因数对（）。"
+        }
       ],
       "options": [
-        {"key": "A", "label": "for(i=1;i<N;i++) if(!(N%i) && !(N%(i+1))) printf(\"(%d,%d)\\n\", i, i+1);", "code": true},
-        {"key": "B", "label": "for(i=2;i<N;i++) if(!(N%i) && !(N%(i+1))) printf(\"(%d,%d)\\n\", i, i+1);", "code": true},
-        {"key": "C", "label": "for(i=2;i<N/2;i++) if(!(N%(i-1)) && !(N%i)) printf(\"(%d,%d)\\n\", i-1, i);", "code": true},
-        {"key": "D", "label": "for(i=1;i<N/2;i++) if(!(N%i) && !(N%(i+1))) printf(\"(%d,%d)\\n\", i, i+1);", "code": true}
+        {
+          "key": "A",
+          "label": "for(i=1;i<N;i++) if(!(N%i) && !(N%(i+1))) printf(\"(%d,%d)\\n\", i, i+1);",
+          "code": true
+        },
+        {
+          "key": "B",
+          "label": "for(i=2;i<N;i++) if(!(N%i) && !(N%(i+1))) printf(\"(%d,%d)\\n\", i, i+1);",
+          "code": true
+        },
+        {
+          "key": "C",
+          "label": "for(i=2;i<N/2;i++) if(!(N%(i-1)) && !(N%i)) printf(\"(%d,%d)\\n\", i-1, i);",
+          "code": true
+        },
+        {
+          "key": "D",
+          "label": "for(i=1;i<N/2;i++) if(!(N%i) && !(N%(i+1))) printf(\"(%d,%d)\\n\", i, i+1);",
+          "code": true
+        }
       ],
       "knowledge": "因数判断与循环边界"
     },
@@ -349,7 +736,10 @@
       "type": "true-false",
       "sourceNumber": 1,
       "stem": [
-        {"type": "text", "value": "用递归法求 n 的阶乘，时间复杂度是 O(n)。"}
+        {
+          "type": "text",
+          "value": "用递归法求 n 的阶乘，时间复杂度是 O(n)。"
+        }
       ],
       "knowledge": "递归阶乘的时间复杂度"
     },
@@ -358,8 +748,15 @@
       "type": "true-false",
       "sourceNumber": 2,
       "stem": [
-        {"type": "text", "value": "在下面的 C++ 代码中，将对 `1.txt` 文件写入 `hello`。"},
-        {"type": "code", "language": "cpp", "value": "ifstream filein;\nofstream fileout;\nfilein.open(\"1.txt\");\nfileout << \"hello\";"}
+        {
+          "type": "text",
+          "value": "在下面的 C++ 代码中，将对 `1.txt` 文件写入 `hello`。"
+        },
+        {
+          "type": "code",
+          "language": "cpp",
+          "value": "ifstream filein;\nofstream fileout;\nfilein.open(\"1.txt\");\nfileout << \"hello\";"
+        }
       ],
       "knowledge": "文件流对象与文件打开"
     },
@@ -368,13 +765,28 @@
       "type": "single-choice",
       "sourceNumber": 1,
       "stem": [
-        {"type": "text", "value": "关于插入排序的时间复杂度，下列说法正确的是（）。"}
+        {
+          "type": "text",
+          "value": "关于插入排序的时间复杂度，下列说法正确的是（）。"
+        }
       ],
       "options": [
-        {"key": "A", "label": "最好情况和最坏情况的时间复杂度都是 O(n^2)"},
-        {"key": "B", "label": "最好情况是 O(n)，最坏情况是 O(n^2)"},
-        {"key": "C", "label": "最好情况是 O(n)，最坏情况是 O(2^n)"},
-        {"key": "D", "label": "最好情况是 O(n^2)，最坏情况是 O(2^n)"}
+        {
+          "key": "A",
+          "label": "最好情况和最坏情况的时间复杂度都是 O(n^2)"
+        },
+        {
+          "key": "B",
+          "label": "最好情况是 O(n)，最坏情况是 O(n^2)"
+        },
+        {
+          "key": "C",
+          "label": "最好情况是 O(n)，最坏情况是 O(2^n)"
+        },
+        {
+          "key": "D",
+          "label": "最好情况是 O(n^2)，最坏情况是 O(2^n)"
+        }
       ],
       "knowledge": "插入排序的时间复杂度"
     },
@@ -383,8 +795,15 @@
       "type": "true-false",
       "sourceNumber": 1,
       "stem": [
-        {"type": "text", "value": "以下代码能正确初始化指针。"},
-        {"type": "code", "language": "cpp", "value": "int a = 5;\nint *p = a;"}
+        {
+          "type": "text",
+          "value": "以下代码能正确初始化指针。"
+        },
+        {
+          "type": "code",
+          "language": "cpp",
+          "value": "int a = 5;\nint *p = a;"
+        }
       ],
       "knowledge": "指针初始化与取地址"
     },
@@ -393,8 +812,15 @@
       "type": "true-false",
       "sourceNumber": 2,
       "stem": [
-        {"type": "text", "value": "执行下面 C++ 代码将输出 11。"},
-        {"type": "code", "language": "cpp", "value": "int x = 10;\nvoid f() {\n    int x = x + 1;\n    cout << x << endl;\n}\n\nint main() {\n    f();\n}"}
+        {
+          "type": "text",
+          "value": "执行下面 C++ 代码将输出 11。"
+        },
+        {
+          "type": "code",
+          "language": "cpp",
+          "value": "int x = 10;\nvoid f() {\n    int x = x + 1;\n    cout << x << endl;\n}\n\nint main() {\n    f();\n}"
+        }
       ],
       "knowledge": "变量遮蔽与局部变量初始化"
     },
@@ -403,8 +829,15 @@
       "type": "true-false",
       "sourceNumber": 3,
       "stem": [
-        {"type": "text", "value": "以下 C++ 代码合法。"},
-        {"type": "code", "language": "cpp", "value": "struct Student {\n    string name;\n    int age;\n    float score;\n};\nStudent* students = new Student[20];"}
+        {
+          "type": "text",
+          "value": "以下 C++ 代码合法。"
+        },
+        {
+          "type": "code",
+          "language": "cpp",
+          "value": "struct Student {\n    string name;\n    int age;\n    float score;\n};\nStudent* students = new Student[20];"
+        }
       ],
       "knowledge": "结构体动态数组"
     },
@@ -413,7 +846,10 @@
       "type": "true-false",
       "sourceNumber": 4,
       "stem": [
-        {"type": "text", "value": "对整数数组 `{4, 1, 3, 1, 5, 2}` 进行冒泡排序（将最大元素放到最后），执行一轮之后是 `{4, 1, 3, 1, 2, 5}`。"}
+        {
+          "type": "text",
+          "value": "对整数数组 `{4, 1, 3, 1, 5, 2}` 进行冒泡排序（将最大元素放到最后），执行一轮之后是 `{4, 1, 3, 1, 2, 5}`。"
+        }
       ],
       "knowledge": "冒泡排序一轮的过程"
     },
@@ -422,13 +858,28 @@
       "type": "single-choice",
       "sourceNumber": 1,
       "stem": [
-        {"type": "text", "value": "排序算法是稳定的（Stable Sorting），就是指排序算法可以保证，在待排序数据中有两个相等记录的关键字 R 和 S（R 出现在 S 之前），在排序后的列表中 R 也一定在 S 前。下面关于排序稳定性的描述，正确的是（）。"}
+        {
+          "type": "text",
+          "value": "排序算法是稳定的（Stable Sorting），就是指排序算法可以保证，在待排序数据中有两个相等记录的关键字 R 和 S（R 出现在 S 之前），在排序后的列表中 R 也一定在 S 前。下面关于排序稳定性的描述，正确的是（）。"
+        }
       ],
       "options": [
-        {"key": "A", "label": "冒泡排序是不稳定的。"},
-        {"key": "B", "label": "插入排序是不稳定的。"},
-        {"key": "C", "label": "选择排序是不稳定的。"},
-        {"key": "D", "label": "以上都不正确。"}
+        {
+          "key": "A",
+          "label": "冒泡排序是不稳定的。"
+        },
+        {
+          "key": "B",
+          "label": "插入排序是不稳定的。"
+        },
+        {
+          "key": "C",
+          "label": "选择排序是不稳定的。"
+        },
+        {
+          "key": "D",
+          "label": "以上都不正确。"
+        }
       ],
       "knowledge": "排序算法稳定性"
     },
@@ -437,13 +888,28 @@
       "type": "single-choice",
       "sourceNumber": 2,
       "stem": [
-        {"type": "text", "value": "一个变量定义为 `int *p = nullptr;`，则下列说法正确的是（）。"}
+        {
+          "type": "text",
+          "value": "一个变量定义为 `int *p = nullptr;`，则下列说法正确的是（）。"
+        }
       ],
       "options": [
-        {"key": "A", "label": "该指针变量的类型为 int。"},
-        {"key": "B", "label": "该指针变量指向的类型为 int。"},
-        {"key": "C", "label": "该指针变量指向的内存地址是随机的。"},
-        {"key": "D", "label": "访问该指针变量指向的内存会出现编译错误。"}
+        {
+          "key": "A",
+          "label": "该指针变量的类型为 int。"
+        },
+        {
+          "key": "B",
+          "label": "该指针变量指向的类型为 int。"
+        },
+        {
+          "key": "C",
+          "label": "该指针变量指向的内存地址是随机的。"
+        },
+        {
+          "key": "D",
+          "label": "访问该指针变量指向的内存会出现编译错误。"
+        }
       ],
       "knowledge": "指针类型与空指针"
     },
@@ -452,13 +918,28 @@
       "type": "single-choice",
       "sourceNumber": 3,
       "stem": [
-        {"type": "text", "value": "一个二维数组定义为 `int array[5][3];`，则 `array[1][2]` 和 `array[2][1]` 在内存中的位置相差多少字节？（）。"}
+        {
+          "type": "text",
+          "value": "一个二维数组定义为 `int array[5][3];`，则 `array[1][2]` 和 `array[2][1]` 在内存中的位置相差多少字节？（）。"
+        }
       ],
       "options": [
-        {"key": "A", "label": "2 字节"},
-        {"key": "B", "label": "4 字节"},
-        {"key": "C", "label": "8 字节"},
-        {"key": "D", "label": "无法确定"}
+        {
+          "key": "A",
+          "label": "2 字节"
+        },
+        {
+          "key": "B",
+          "label": "4 字节"
+        },
+        {
+          "key": "C",
+          "label": "8 字节"
+        },
+        {
+          "key": "D",
+          "label": "无法确定"
+        }
       ],
       "knowledge": "二维数组内存布局"
     },
@@ -467,7 +948,10 @@
       "type": "true-false",
       "sourceNumber": 1,
       "stem": [
-        {"type": "text", "value": "在 C++ 语言中，如果一个函数可能抛出异常，那么一定要在 `try` 子句调用这个函数。"}
+        {
+          "type": "text",
+          "value": "在 C++ 语言中，如果一个函数可能抛出异常，那么一定要在 `try` 子句调用这个函数。"
+        }
       ],
       "knowledge": "异常传播与 try-catch"
     },
@@ -476,7 +960,10 @@
       "type": "true-false",
       "sourceNumber": 2,
       "stem": [
-        {"type": "text", "value": "如果希望记录 10 个最长为 99 字节的字符串，可以将字符串数组定义为 `char s[100][10];`。"}
+        {
+          "type": "text",
+          "value": "如果希望记录 10 个最长为 99 字节的字符串，可以将字符串数组定义为 `char s[100][10];`。"
+        }
       ],
       "knowledge": "字符数组与二维数组定义"
     },
@@ -485,7 +972,10 @@
       "type": "true-false",
       "sourceNumber": 3,
       "stem": [
-        {"type": "text", "value": "`>=` 和 `>>=` 都是 C++ 语言的运算符。"}
+        {
+          "type": "text",
+          "value": "`>=` 和 `>>=` 都是 C++ 语言的运算符。"
+        }
       ],
       "knowledge": "关系运算符与复合赋值运算符"
     },
@@ -494,7 +984,10 @@
       "type": "true-false",
       "sourceNumber": 4,
       "stem": [
-        {"type": "text", "value": "由于文件重定向操作，程序员在使用 C++ 语言编写程序时无法确定通过 `cout` 输出的内容是否会被输出到屏幕上。"}
+        {
+          "type": "text",
+          "value": "由于文件重定向操作，程序员在使用 C++ 语言编写程序时无法确定通过 `cout` 输出的内容是否会被输出到屏幕上。"
+        }
       ],
       "knowledge": "文件重定向与标准输出"
     },
@@ -503,13 +996,28 @@
       "type": "single-choice",
       "sourceNumber": 1,
       "stem": [
-        {"type": "text", "value": "在 C++ 中，`int arr[3][4]` 和 `int* arr = new int[12]` 均可模拟一个 3 行 4 列的二维数组。关于这两种方式，下面说法错误的是（）。"}
+        {
+          "type": "text",
+          "value": "在 C++ 中，`int arr[3][4]` 和 `int* arr = new int[12]` 均可模拟一个 3 行 4 列的二维数组。关于这两种方式，下面说法错误的是（）。"
+        }
       ],
       "options": [
-        {"key": "A", "label": "`int arr[3][4]` 在栈上分配空间，适合数组较小的情况。"},
-        {"key": "B", "label": "`int* arr = new int[12]` 在堆上分配空间，数组较大时也适用。"},
-        {"key": "C", "label": "这两种方式申请的内存空间都是连续的。"},
-        {"key": "D", "label": "这两种方式申请的内存都能自动释放。"}
+        {
+          "key": "A",
+          "label": "`int arr[3][4]` 在栈上分配空间，适合数组较小的情况。"
+        },
+        {
+          "key": "B",
+          "label": "`int* arr = new int[12]` 在堆上分配空间，数组较大时也适用。"
+        },
+        {
+          "key": "C",
+          "label": "这两种方式申请的内存空间都是连续的。"
+        },
+        {
+          "key": "D",
+          "label": "这两种方式申请的内存都能自动释放。"
+        }
       ],
       "knowledge": "静态数组与动态内存分配"
     },
@@ -518,13 +1026,28 @@
       "type": "single-choice",
       "sourceNumber": 2,
       "stem": [
-        {"type": "text", "value": "以下哪种情况是使用插入排序的合适场景？"}
+        {
+          "type": "text",
+          "value": "以下哪种情况是使用插入排序的合适场景？"
+        }
       ],
       "options": [
-        {"key": "A", "label": "数据量非常大，且乱序严重"},
-        {"key": "B", "label": "希望获得稳定排序，但不要求实时性"},
-        {"key": "C", "label": "数据几乎有序，只需少量调整"},
-        {"key": "D", "label": "想在交换次数最少的前提下排好大数组"}
+        {
+          "key": "A",
+          "label": "数据量非常大，且乱序严重"
+        },
+        {
+          "key": "B",
+          "label": "希望获得稳定排序，但不要求实时性"
+        },
+        {
+          "key": "C",
+          "label": "数据几乎有序，只需少量调整"
+        },
+        {
+          "key": "D",
+          "label": "想在交换次数最少的前提下排好大数组"
+        }
       ],
       "knowledge": "插入排序的适用场景"
     },
@@ -533,14 +1056,37 @@
       "type": "single-choice",
       "sourceNumber": 3,
       "stem": [
-        {"type": "text", "value": "下述斐波那契数列计算的时间复杂度是（）。"},
-        {"type": "code", "language": "cpp", "value": "int fibonacci(int n) {\n    if (n == 0) return 0;\n    if (n == 1) return 1;\n    return fibonacci(n - 1) + fibonacci(n - 2);\n}"}
+        {
+          "type": "text",
+          "value": "下述斐波那契数列计算的时间复杂度是（）。"
+        },
+        {
+          "type": "code",
+          "language": "cpp",
+          "value": "int fibonacci(int n) {\n    if (n == 0) return 0;\n    if (n == 1) return 1;\n    return fibonacci(n - 1) + fibonacci(n - 2);\n}"
+        }
       ],
       "options": [
-        {"key": "A", "label": "O(n)", "code": true},
-        {"key": "B", "label": "O(n^2)", "code": true},
-        {"key": "C", "label": "O(n^3)", "code": true},
-        {"key": "D", "label": "O(2^n)", "code": true}
+        {
+          "key": "A",
+          "label": "O(n)",
+          "code": true
+        },
+        {
+          "key": "B",
+          "label": "O(n^2)",
+          "code": true
+        },
+        {
+          "key": "C",
+          "label": "O(n^3)",
+          "code": true
+        },
+        {
+          "key": "D",
+          "label": "O(2^n)",
+          "code": true
+        }
       ],
       "knowledge": "递归斐波那契的时间复杂度"
     },
@@ -549,13 +1095,28 @@
       "type": "single-choice",
       "sourceNumber": 1,
       "stem": [
-        {"type": "text", "value": "C++ 中，关于文件路径说法错误的是（）。"}
+        {
+          "type": "text",
+          "value": "C++ 中，关于文件路径说法错误的是（）。"
+        }
       ],
       "options": [
-        {"key": "A", "label": "\"GESP.txt\"：指定与当前工作目录中的程序文件同目录中的 GESP.txt 文件"},
-        {"key": "B", "label": "\"../data/GESP.txt\"：指定与当前工作目录的上一级目录下的 data 目录中的 GESP.txt 文件"},
-        {"key": "C", "label": "\"./data/GESP.txt\"：指定当前工作目录下的 data 目录中的 GESP.txt 文件"},
-        {"key": "D", "label": "\"GESP.txt\" 是绝对路径"}
+        {
+          "key": "A",
+          "label": "\"GESP.txt\"：指定与当前工作目录中的程序文件同目录中的 GESP.txt 文件"
+        },
+        {
+          "key": "B",
+          "label": "\"../data/GESP.txt\"：指定与当前工作目录的上一级目录下的 data 目录中的 GESP.txt 文件"
+        },
+        {
+          "key": "C",
+          "label": "\"./data/GESP.txt\"：指定当前工作目录下的 data 目录中的 GESP.txt 文件"
+        },
+        {
+          "key": "D",
+          "label": "\"GESP.txt\" 是绝对路径"
+        }
       ],
       "knowledge": "文件路径"
     },
@@ -564,13 +1125,28 @@
       "type": "single-choice",
       "sourceNumber": 2,
       "stem": [
-        {"type": "text", "value": "数组 `{45, 66, 23, 1, 10, 97, 52, 88, 5, 33}` 进行从小到大冒泡排序过程中，第一遍冒泡过后的序列是（）。"}
+        {
+          "type": "text",
+          "value": "数组 `{45, 66, 23, 1, 10, 97, 52, 88, 5, 33}` 进行从小到大冒泡排序过程中，第一遍冒泡过后的序列是（）。"
+        }
       ],
       "options": [
-        {"key": "A", "label": "{45, 23, 1, 10, 66, 52, 88, 5, 33, 97}"},
-        {"key": "B", "label": "{45, 66, 1, 23, 10, 97, 52, 88, 5, 33}"},
-        {"key": "C", "label": "{45, 66, 23, 1, 10, 52, 88, 5, 33, 97}"},
-        {"key": "D", "label": "{45, 66, 23, 1, 10, 97, 52, 88, 33, 5}"}
+        {
+          "key": "A",
+          "label": "{45, 23, 1, 10, 66, 52, 88, 5, 33, 97}"
+        },
+        {
+          "key": "B",
+          "label": "{45, 66, 1, 23, 10, 97, 52, 88, 5, 33}"
+        },
+        {
+          "key": "C",
+          "label": "{45, 66, 23, 1, 10, 52, 88, 5, 33, 97}"
+        },
+        {
+          "key": "D",
+          "label": "{45, 66, 23, 1, 10, 97, 52, 88, 33, 5}"
+        }
       ],
       "knowledge": "冒泡排序第一遍"
     },
@@ -579,14 +1155,37 @@
       "type": "single-choice",
       "sourceNumber": 3,
       "stem": [
-        {"type": "text", "value": "下面的排序算法程序中，横线处应该填入的是（）。"},
-        {"type": "code", "language": "cpp", "value": "int a[8] = {2,3,4,5,6,2,3,1};\nfor (int i=1;i<8;i++)\n{\n    int key = a[i];\n    int j=i-1;\n    while(a[j]>key && j>=0)\n    {\n        ______;\n        j -= 1;\n    }\n    a[j + 1] = key;\n}"}
+        {
+          "type": "text",
+          "value": "下面的排序算法程序中，横线处应该填入的是（）。"
+        },
+        {
+          "type": "code",
+          "language": "cpp",
+          "value": "int a[8] = {2,3,4,5,6,2,3,1};\nfor (int i=1;i<8;i++)\n{\n    int key = a[i];\n    int j=i-1;\n    while(a[j]>key && j>=0)\n    {\n        ______;\n        j -= 1;\n    }\n    a[j + 1] = key;\n}"
+        }
       ],
       "options": [
-        {"key": "A", "label": "a[j] = a[j-1];", "code": true},
-        {"key": "B", "label": "a[i] = a[j+1];", "code": true},
-        {"key": "C", "label": "a[j+1] = a[j-1];", "code": true},
-        {"key": "D", "label": "a[j+1] = a[j];", "code": true}
+        {
+          "key": "A",
+          "label": "a[j] = a[j-1];",
+          "code": true
+        },
+        {
+          "key": "B",
+          "label": "a[i] = a[j+1];",
+          "code": true
+        },
+        {
+          "key": "C",
+          "label": "a[j+1] = a[j-1];",
+          "code": true
+        },
+        {
+          "key": "D",
+          "label": "a[j+1] = a[j];",
+          "code": true
+        }
       ],
       "knowledge": "插入排序搬移语句"
     },
@@ -595,8 +1194,15 @@
       "type": "true-false",
       "sourceNumber": 1,
       "stem": [
-        {"type": "text", "value": "以下代码不能够正确执行。"},
-        {"type": "code", "language": "cpp", "value": "#include <iostream>\nusing namespace std;\nint main()\n{\n    int a = 20;\n    int& ra;\n    ra = &a;\n    cout << ra << endl;\n}"}
+        {
+          "type": "text",
+          "value": "以下代码不能够正确执行。"
+        },
+        {
+          "type": "code",
+          "language": "cpp",
+          "value": "#include <iostream>\nusing namespace std;\nint main()\n{\n    int a = 20;\n    int& ra;\n    ra = &a;\n    cout << ra << endl;\n}"
+        }
       ],
       "knowledge": "引用"
     },
@@ -605,7 +1211,10 @@
       "type": "true-false",
       "sourceNumber": 2,
       "stem": [
-        {"type": "text", "value": "引用是一个指针常量。"}
+        {
+          "type": "text",
+          "value": "引用是一个指针常量。"
+        }
       ],
       "knowledge": "引用与指针"
     },
@@ -614,8 +1223,15 @@
       "type": "true-false",
       "sourceNumber": 3,
       "stem": [
-        {"type": "text", "value": "下面代码输出的值等于 `0`。"},
-        {"type": "code", "language": "cpp", "value": "#include <iostream>\nusing namespace std;\nint main()\n{\n    int *p = NULL;\n    cout << p << endl;\n}"}
+        {
+          "type": "text",
+          "value": "下面代码输出的值等于 `0`。"
+        },
+        {
+          "type": "code",
+          "language": "cpp",
+          "value": "#include <iostream>\nusing namespace std;\nint main()\n{\n    int *p = NULL;\n    cout << p << endl;\n}"
+        }
       ],
       "knowledge": "指针与 NULL"
     },
@@ -624,13 +1240,32 @@
       "type": "single-choice",
       "sourceNumber": 1,
       "stem": [
-        {"type": "text", "value": "下面的描述中，哪一项正确定义了一个名为 `Person` 的结构体并正确初始化了一个 `Person` 结构体变量 `p`？"}
+        {
+          "type": "text",
+          "value": "下面的描述中，哪一项正确定义了一个名为 `Person` 的结构体并正确初始化了一个 `Person` 结构体变量 `p`？"
+        }
       ],
       "options": [
-        {"key": "A", "label": "struct Person {\n    string name;\n    int age;\n};\nPerson p(\"Yang\", 10);", "code": true},
-        {"key": "B", "label": "struct Person {\n    string name,\n    int age;\n};\nPerson p;\np.age = 10;\np.name = \"Yang\";", "code": true},
-        {"key": "C", "label": "struct Person {\n    string name;\n    int age;\n};\nPerson p = {\"Yang\", 10};", "code": true},
-        {"key": "D", "label": "struct Person {\n    string name;\n    int age;\n};\nPerson p = new Person(\"Yang\", 10);", "code": true}
+        {
+          "key": "A",
+          "label": "struct Person {\n    string name;\n    int age;\n};\nPerson p(\"Yang\", 10);",
+          "code": true
+        },
+        {
+          "key": "B",
+          "label": "struct Person {\n    string name,\n    int age;\n};\nPerson p;\np.age = 10;\np.name = \"Yang\";",
+          "code": true
+        },
+        {
+          "key": "C",
+          "label": "struct Person {\n    string name;\n    int age;\n};\nPerson p = {\"Yang\", 10};",
+          "code": true
+        },
+        {
+          "key": "D",
+          "label": "struct Person {\n    string name;\n    int age;\n};\nPerson p = new Person(\"Yang\", 10);",
+          "code": true
+        }
       ],
       "knowledge": "结构体聚合初始化"
     },
@@ -639,13 +1274,32 @@
       "type": "single-choice",
       "sourceNumber": 2,
       "stem": [
-        {"type": "text", "value": "下面哪种方式不能实现将字符串 `Happy Spring!` 的输出重定向到文件 `log.txt`？"}
+        {
+          "type": "text",
+          "value": "下面哪种方式不能实现将字符串 `Happy Spring!` 的输出重定向到文件 `log.txt`？"
+        }
       ],
       "options": [
-        {"key": "A", "label": "freopen(\"log.txt\", \"w\", stdout);\ncout << \"Happy Spring!\" << endl;\nfclose(stdout);", "code": true},
-        {"key": "B", "label": "std::ofstream outFile(\"log.txt\");\noutFile << \"Happy Spring!\" << std::endl;\noutFile.close();", "code": true},
-        {"key": "C", "label": "std::ofstream outFile(\"log.txt\");\ncout << \"Happy Spring!\" << endl;\noutFile.close();", "code": true},
-        {"key": "D", "label": "ofstream log_file(\"log.txt\");\nstreambuf* org_cout = std::cout.rdbuf();\ncout.rdbuf(log_file.rdbuf());\ncout << \"Happy Spring!\" << endl;\ncout.rdbuf(org_cout);", "code": true}
+        {
+          "key": "A",
+          "label": "freopen(\"log.txt\", \"w\", stdout);\ncout << \"Happy Spring!\" << endl;\nfclose(stdout);",
+          "code": true
+        },
+        {
+          "key": "B",
+          "label": "std::ofstream outFile(\"log.txt\");\noutFile << \"Happy Spring!\" << std::endl;\noutFile.close();",
+          "code": true
+        },
+        {
+          "key": "C",
+          "label": "std::ofstream outFile(\"log.txt\");\ncout << \"Happy Spring!\" << endl;\noutFile.close();",
+          "code": true
+        },
+        {
+          "key": "D",
+          "label": "ofstream log_file(\"log.txt\");\nstreambuf* org_cout = std::cout.rdbuf();\ncout.rdbuf(log_file.rdbuf());\ncout << \"Happy Spring!\" << endl;\ncout.rdbuf(org_cout);",
+          "code": true
+        }
       ],
       "knowledge": "输出重定向与文件流"
     },
@@ -654,7 +1308,10 @@
       "type": "true-false",
       "sourceNumber": 1,
       "stem": [
-        {"type": "text", "value": "未捕获异常会调用 `std::terminate` 终止程序。"}
+        {
+          "type": "text",
+          "value": "未捕获异常会调用 `std::terminate` 终止程序。"
+        }
       ],
       "knowledge": "未捕获异常的后果"
     },
@@ -662,12 +1319,29 @@
       "id": "l4-20260906-s1",
       "type": "single-choice",
       "sourceNumber": 1,
-      "stem": [{"type": "text", "value": "在 C++ 中，形参与实参的关系描述正确的是（）。"}],
+      "stem": [
+        {
+          "type": "text",
+          "value": "在 C++ 中，形参与实参的关系描述正确的是（）。"
+        }
+      ],
       "options": [
-        {"key": "A", "label": "形参在函数调用时指定，实参在函数定义时传递"},
-        {"key": "B", "label": "形参在函数定义时指定，实参在函数调用时传递"},
-        {"key": "C", "label": "形参和实参可以互换"},
-        {"key": "D", "label": "形参和实参必须是完全相同的类型，不能有任何差异"}
+        {
+          "key": "A",
+          "label": "形参在函数调用时指定，实参在函数定义时传递"
+        },
+        {
+          "key": "B",
+          "label": "形参在函数定义时指定，实参在函数调用时传递"
+        },
+        {
+          "key": "C",
+          "label": "形参和实参可以互换"
+        },
+        {
+          "key": "D",
+          "label": "形参和实参必须是完全相同的类型，不能有任何差异"
+        }
       ],
       "knowledge": "函数参数"
     },
@@ -675,12 +1349,38 @@
       "id": "l4-20260906-s2",
       "type": "single-choice",
       "sourceNumber": 2,
-      "stem": [{"type": "text", "value": "下面 C++ 代码执行后输出的是（）。"}, {"type": "code", "language": "cpp", "value": "int main()\n{\n    char *p=\"I love GESP!\";\n    cout << p+5 << endl;\n\n    cout << endl;\n    return 0;\n}"}],
+      "stem": [
+        {
+          "type": "text",
+          "value": "下面 C++ 代码执行后输出的是（）。"
+        },
+        {
+          "type": "code",
+          "language": "cpp",
+          "value": "int main()\n{\n    char *p=\"I love GESP!\";\n    cout << p+5 << endl;\n\n    cout << endl;\n    return 0;\n}"
+        }
+      ],
       "options": [
-        {"key": "A", "label": "e", "code": true},
-        {"key": "B", "label": "I lov", "code": true},
-        {"key": "C", "label": "e GESP!", "code": true},
-        {"key": "D", "label": "GESP!", "code": true}
+        {
+          "key": "A",
+          "label": "e",
+          "code": true
+        },
+        {
+          "key": "B",
+          "label": "I lov",
+          "code": true
+        },
+        {
+          "key": "C",
+          "label": "e GESP!",
+          "code": true
+        },
+        {
+          "key": "D",
+          "label": "GESP!",
+          "code": true
+        }
       ],
       "knowledge": "指针与地址"
     },
@@ -688,12 +1388,37 @@
       "id": "l4-20260906-s3",
       "type": "single-choice",
       "sourceNumber": 3,
-      "stem": [{"type": "text", "value": "在如下的 C++ 代码执行后，设第 11 和第 12 行的输出地址分别为 X 和 Y，则下面正确的是（）。"}, {"type": "code", "language": "cpp", "value": "struct pass{\n    int no;\n    char name[20];\n    int level;\n};\n\nint main()\n{\n    struct pass XiaoYang;\n    cout << \"&XiaoYang=\" << &XiaoYang << endl; //第11行\n    cout << \"&XiaoYang.no=\" << &(XiaoYang.no) << endl; //第12行\n    cout << endl;\n    return 0;\n}"}],
+      "stem": [
+        {
+          "type": "text",
+          "value": "在如下的 C++ 代码执行后，设第 11 和第 12 行的输出地址分别为 X 和 Y，则下面正确的是（）。"
+        },
+        {
+          "type": "code",
+          "language": "cpp",
+          "value": "struct pass{\n    int no;\n    char name[20];\n    int level;\n};\n\nint main()\n{\n    struct pass XiaoYang;\n    cout << \"&XiaoYang=\" << &XiaoYang << endl; //第11行\n    cout << \"&XiaoYang.no=\" << &(XiaoYang.no) << endl; //第12行\n    cout << endl;\n    return 0;\n}"
+        }
+      ],
       "options": [
-        {"key": "A", "label": "X>Y", "code": true},
-        {"key": "B", "label": "X==Y", "code": true},
-        {"key": "C", "label": "X<Y", "code": true},
-        {"key": "D", "label": "不确定"}
+        {
+          "key": "A",
+          "label": "X>Y",
+          "code": true
+        },
+        {
+          "key": "B",
+          "label": "X==Y",
+          "code": true
+        },
+        {
+          "key": "C",
+          "label": "X<Y",
+          "code": true
+        },
+        {
+          "key": "D",
+          "label": "不确定"
+        }
       ],
       "knowledge": "地址与结构体"
     },
@@ -701,12 +1426,38 @@
       "id": "l4-20260906-s4",
       "type": "single-choice",
       "sourceNumber": 4,
-      "stem": [{"type": "text", "value": "执行下列 C++ 代码时输出中的第 2 行是（）。"}, {"type": "code", "language": "cpp", "value": "int main()\n{\n    char *s[]={ (char*)\"2024\", (char*)\"3.16\", (char*)\"GESP\"};\n\n    for (int i=0; i<2; i++){\n        cout << *s+i << endl;\n    }\n\n    cout << endl;\n    return 0;\n}"}],
+      "stem": [
+        {
+          "type": "text",
+          "value": "执行下列 C++ 代码时输出中的第 2 行是（）。"
+        },
+        {
+          "type": "code",
+          "language": "cpp",
+          "value": "int main()\n{\n    char *s[]={ (char*)\"2024\", (char*)\"3.16\", (char*)\"GESP\"};\n\n    for (int i=0; i<2; i++){\n        cout << *s+i << endl;\n    }\n\n    cout << endl;\n    return 0;\n}"
+        }
+      ],
       "options": [
-        {"key": "A", "label": "2024", "code": true},
-        {"key": "B", "label": "3.16", "code": true},
-        {"key": "C", "label": "024", "code": true},
-        {"key": "D", "label": "3", "code": true}
+        {
+          "key": "A",
+          "label": "2024",
+          "code": true
+        },
+        {
+          "key": "B",
+          "label": "3.16",
+          "code": true
+        },
+        {
+          "key": "C",
+          "label": "024",
+          "code": true
+        },
+        {
+          "key": "D",
+          "label": "3",
+          "code": true
+        }
       ],
       "knowledge": "指针与地址"
     },
@@ -714,12 +1465,33 @@
       "id": "l4-20260906-s5",
       "type": "single-choice",
       "sourceNumber": 5,
-      "stem": [{"type": "text", "value": "C++ 语言中下面哪个关键字能够限定对象的作用域（）。"}],
+      "stem": [
+        {
+          "type": "text",
+          "value": "C++ 语言中下面哪个关键字能够限定对象的作用域（）。"
+        }
+      ],
       "options": [
-        {"key": "A", "label": "extern", "code": true},
-        {"key": "B", "label": "static", "code": true},
-        {"key": "C", "label": "inline", "code": true},
-        {"key": "D", "label": "public", "code": true}
+        {
+          "key": "A",
+          "label": "extern",
+          "code": true
+        },
+        {
+          "key": "B",
+          "label": "static",
+          "code": true
+        },
+        {
+          "key": "C",
+          "label": "inline",
+          "code": true
+        },
+        {
+          "key": "D",
+          "label": "public",
+          "code": true
+        }
       ],
       "knowledge": "作用域"
     },
@@ -727,22 +1499,183 @@
       "id": "l4-20260906-t1",
       "type": "true-false",
       "sourceNumber": 1,
-      "stem": [{"type": "text", "value": "指针的大小与其所指向的变量的数据类型的大小相同。"}],
+      "stem": [
+        {
+          "type": "text",
+          "value": "指针的大小与其所指向的变量的数据类型的大小相同。"
+        }
+      ],
       "knowledge": "指针"
     },
     {
       "id": "l4-20260906-t2",
       "type": "true-false",
       "sourceNumber": 2,
-      "stem": [{"type": "text", "value": "在 C++ 中，如果没有捕获到异常（没有匹配的 `catch` 块），程序会继续执行而不会终止。"}],
+      "stem": [
+        {
+          "type": "text",
+          "value": "在 C++ 中，如果没有捕获到异常（没有匹配的 `catch` 块），程序会继续执行而不会终止。"
+        }
+      ],
       "knowledge": "异常抛出与捕获"
     },
     {
       "id": "l4-20260906-t3",
       "type": "true-false",
       "sourceNumber": 3,
-      "stem": [{"type": "text", "value": "在 C++ 语言中，函数的参数为指针时，可以在函数内部修改该参数的值。"}],
+      "stem": [
+        {
+          "type": "text",
+          "value": "在 C++ 语言中，函数的参数为指针时，可以在函数内部修改该参数的值。"
+        }
+      ],
       "knowledge": "函数与引用传递"
+    },
+    {
+      "id": "l4-202611-s1",
+      "type": "single-choice",
+      "sourceNumber": 2,
+      "stem": [
+        {
+          "type": "text",
+          "value": "以下程序输出结果是（）。"
+        },
+        {
+          "type": "code",
+          "language": "cpp",
+          "value": "int x = 10;\nint &r = x;\nr = 25;\nint y = 60;\nr = y;\ncout << x;"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "label": "10",
+          "code": true
+        },
+        {
+          "key": "B",
+          "label": "25",
+          "code": true
+        },
+        {
+          "key": "C",
+          "label": "60",
+          "code": true
+        },
+        {
+          "key": "D",
+          "label": "不确定"
+        }
+      ],
+      "knowledge": "引用绑定规则"
+    },
+    {
+      "id": "l4-202611-s2",
+      "type": "single-choice",
+      "sourceNumber": 4,
+      "stem": [
+        {
+          "type": "text",
+          "value": "下边是二维数组初始化内容，则 grid[1][0] 的值为（）。"
+        },
+        {
+          "type": "code",
+          "language": "cpp",
+          "value": "int grid[3][2] = {1,3,5,7,9,11};\ncout << grid[1][0];"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "label": "1",
+          "code": true
+        },
+        {
+          "key": "B",
+          "label": "3",
+          "code": true
+        },
+        {
+          "key": "C",
+          "label": "5",
+          "code": true
+        },
+        {
+          "key": "D",
+          "label": "7",
+          "code": true
+        }
+      ],
+      "knowledge": "二维数组初始化"
+    },
+    {
+      "id": "l4-202611-s3",
+      "type": "single-choice",
+      "sourceNumber": 12,
+      "stem": [
+        {
+          "type": "text",
+          "value": "下面说法正确的是（）。"
+        },
+        {
+          "type": "code",
+          "language": "cpp",
+          "value": "#include <iostream>\nusing namespace std;\nint main()\n{\n    try\n    {\n        throw 1;\n    }\n    catch(...)\n    {\n        cout << \"all\";\n    }\n    catch(int a)\n    {\n        cout << \"int\";\n    }\n    return 0;\n}"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "label": "输出 int"
+        },
+        {
+          "key": "B",
+          "label": "输出 all"
+        },
+        {
+          "key": "C",
+          "label": "编译报错"
+        },
+        {
+          "key": "D",
+          "label": "没有输出"
+        }
+      ],
+      "knowledge": "异常抛出与捕获"
+    },
+    {
+      "id": "l4-202611-t1",
+      "type": "true-false",
+      "sourceNumber": 6,
+      "stem": [
+        {
+          "type": "text",
+          "value": "代码写法正确，可以正常访问成员。"
+        },
+        {
+          "type": "code",
+          "language": "cpp",
+          "value": "struct Node { int v; };\nNode st;\nNode *p = &st;\ncout << p.v;"
+        }
+      ],
+      "knowledge": "结构体指针与成员访问"
+    },
+    {
+      "id": "l4-202611-t2",
+      "type": "true-false",
+      "sourceNumber": 9,
+      "stem": [
+        {
+          "type": "text",
+          "value": "下边的程序输出 1。"
+        },
+        {
+          "type": "code",
+          "language": "cpp",
+          "value": "void f(int a[])\n{\n    a[0] = 999;\n}\nint main()\n{\n    int b[3] = {1,2,3};\n    f(b);\n    cout << b[0];\n}"
+        }
+      ],
+      "knowledge": "数组名与指针常量"
     }
   ]
 }
