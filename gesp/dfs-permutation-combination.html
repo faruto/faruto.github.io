@@ -1,0 +1,1369 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DFS 排列组合 · 小小探险家版 | GESP C++</title>
+<style>
+  :root{
+    --orange:#ff8a3d;
+    --orange-d:#e9681a;
+    --blue:#2f7dfa;
+    --blue-d:#1b5ed0;
+    --green:#20b26c;
+    --green-d:#158a53;
+    --purple:#8b5cf6;
+    --pink:#ff5a8a;
+    --ink:#1e2a3a;
+    --sub:#5d6f88;
+    --line:#e6edf7;
+    --soft:#f6f9fe;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Segoe UI",system-ui,-apple-system,sans-serif;
+    color:var(--ink);
+    background:linear-gradient(180deg,#fff8f0 0%,#f3f8ff 45%,#f7fbff 100%);
+    background-attachment:fixed;
+    line-height:1.75;
+    -webkit-font-smoothing:antialiased;
+    padding:0 0 80px;
+  }
+  .wrap{max-width:1060px;margin:0 auto;padding:0 20px;}
+
+  /* ---------- Hero ---------- */
+  .hero{text-align:center;padding:56px 0 34px;}
+  .badge{
+    display:inline-block;font-size:13px;letter-spacing:.5px;
+    background:#fff;border:1.5px solid #ffd9bd;color:var(--orange-d);
+    padding:6px 16px;border-radius:999px;font-weight:600;
+    box-shadow:0 4px 14px rgba(255,138,61,.14);
+  }
+  .hero h1{
+    font-size:42px;line-height:1.3;margin:20px 0 12px;font-weight:800;
+    letter-spacing:-.5px;
+  }
+  .hl{color:var(--orange);position:relative;}
+  .hl::after{
+    content:"";position:absolute;left:0;right:0;bottom:2px;height:10px;
+    background:rgba(255,138,61,.22);border-radius:4px;z-index:-1;
+  }
+  .hero p.sub{color:var(--sub);font-size:17px;margin:0;}
+
+  /* ---------- Card ---------- */
+  .card{
+    background:#fff;border-radius:24px;padding:30px 34px;margin-bottom:26px;
+    box-shadow:0 10px 30px rgba(30,42,58,.07);
+    border:1px solid rgba(230,237,247,.9);
+  }
+  .sec-head{display:flex;align-items:center;gap:14px;margin-bottom:8px;}
+  .sec-num{
+    flex:0 0 auto;width:38px;height:38px;border-radius:12px;
+    background:linear-gradient(135deg,#ffb37a,#ff8a3d);color:#fff;
+    display:flex;align-items:center;justify-content:center;
+    font-weight:800;font-size:17px;
+    box-shadow:0 5px 14px rgba(255,138,61,.35);
+  }
+  .sec-num.b{background:linear-gradient(135deg,#6fa8ff,#2f7dfa);box-shadow:0 5px 14px rgba(47,125,250,.32);}
+  .sec-num.g{background:linear-gradient(135deg,#4fd39a,#20b26c);box-shadow:0 5px 14px rgba(32,178,108,.3);}
+  .sec-num.p{background:linear-gradient(135deg,#b18cff,#8b5cf6);box-shadow:0 5px 14px rgba(139,92,246,.3);}
+  .sec-head h2{font-size:23px;margin:0;font-weight:800;letter-spacing:-.2px;}
+  .sec-head .tag{
+    margin-left:auto;font-size:12px;color:var(--sub);
+    background:var(--soft);padding:4px 12px;border-radius:999px;
+  }
+  .lead{color:var(--sub);font-size:15.5px;margin:6px 0 22px;}
+
+  /* ---------- 三步口诀 ---------- */
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+  @media(max-width:760px){.steps{grid-template-columns:1fr;}}
+  .step{
+    border:1.5px solid var(--line);border-radius:18px;padding:20px 18px;
+    background:linear-gradient(180deg,#fff,#fbfdff);position:relative;
+  }
+  .step .emo{font-size:28px;line-height:1;margin-bottom:8px;}
+  .step h3{margin:0 0 6px;font-size:16.5px;}
+  .step p{margin:0;font-size:14.5px;color:var(--sub);}
+  .step code{background:#eef4ff;color:var(--blue-d);padding:1px 6px;border-radius:5px;font-size:13px;}
+
+  /* 树比喻 */
+  .tree-talk{
+    margin-top:20px;background:linear-gradient(120deg,#fff6ec,#eef5ff);
+    border-radius:16px;padding:18px 22px;font-size:15px;color:#3d4f66;
+    border:1px dashed #ffd3b0;
+  }
+  .tree-talk b{color:var(--orange-d);}
+
+  /* ---------- 排列 vs 组合 ---------- */
+  .vs{display:grid;grid-template-columns:1fr 1fr;gap:18px;}
+  @media(max-width:760px){.vs{grid-template-columns:1fr;}}
+  .vs-box{border-radius:18px;padding:20px 22px;border:1.5px solid var(--line);}
+  .vs-box.a{background:linear-gradient(160deg,#fff6ee,#fffdfb);border-color:#ffd8b8;}
+  .vs-box.c{background:linear-gradient(160deg,#f1f6ff,#fbfdff);border-color:#c9dcff;}
+  .vs-box h3{margin:0 0 4px;font-size:17px;display:flex;align-items:center;gap:8px;}
+  .pill{font-size:11.5px;font-weight:700;padding:2px 9px;border-radius:999px;}
+  .pill.a{background:#ffe3cc;color:var(--orange-d);}
+  .pill.c{background:#dbe8ff;color:var(--blue-d);}
+  .vs-box .desc{font-size:14px;color:var(--sub);margin:0 0 12px;}
+  .chips{display:flex;flex-wrap:wrap;gap:7px;}
+  .chip{
+    font-family:Consolas,monospace;font-size:14px;font-weight:700;
+    background:#fff;border:1.5px solid #ffd8b8;color:var(--orange-d);
+    padding:3px 10px;border-radius:8px;
+  }
+  .vs-box.c .chip{border-color:#c9dcff;color:var(--blue-d);}
+  .chips .chip{animation:pop .3s ease;}
+  @keyframes pop{from{transform:scale(.86)}to{transform:scale(1)}}
+  .vs-note{margin-top:12px;font-size:13.5px;color:#7a8ba3;}
+
+  /* ---------- 演示区 ---------- */
+  .demo{border-radius:18px;background:var(--soft);padding:18px;border:1px solid var(--line);}
+  .mode-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;}
+  .mode-tabs button{
+    font-family:inherit;font-size:14px;font-weight:700;cursor:pointer;
+    border:1.5px solid var(--line);background:#fff;color:var(--sub);
+    padding:8px 16px;border-radius:11px;transition:.18s;
+  }
+  .mode-tabs button:hover{border-color:#c8d8ee;}
+  .mode-tabs button.on{
+    background:linear-gradient(135deg,#ff9d5c,#ff8a3d);color:#fff;border-color:transparent;
+    box-shadow:0 5px 14px rgba(255,138,61,.32);
+  }
+  .controls{display:flex;flex-wrap:wrap;gap:22px;align-items:center;margin-bottom:14px;}
+  .ctl{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:600;color:#41536b;}
+  .ctl input[type=range]{width:120px;accent-color:var(--orange);cursor:pointer;}
+  .ctl .val{
+    display:inline-flex;min-width:26px;justify-content:center;
+    background:#fff;border:1.5px solid var(--line);border-radius:7px;
+    padding:0 7px;font-family:Consolas,monospace;color:var(--orange-d);
+  }
+  .btns{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:14px;}
+  .btn{
+    font-family:inherit;font-size:14.5px;font-weight:700;cursor:pointer;
+    border:none;padding:10px 20px;border-radius:12px;transition:.18s;
+  }
+  .btn.primary{background:linear-gradient(135deg,#3d8bff,#2f7dfa);color:#fff;box-shadow:0 6px 16px rgba(47,125,250,.3);}
+  .btn.primary:hover{transform:translateY(-1px);box-shadow:0 9px 20px rgba(47,125,250,.36);}
+  .btn.ghost{background:#fff;color:#41536b;border:1.5px solid var(--line);}
+  .btn.ghost:hover{border-color:#c8d8ee;}
+  .btn:disabled{opacity:.45;cursor:not-allowed;transform:none!important;box-shadow:none;}
+  .btn.on{background:linear-gradient(135deg,#ff9d5c,#ff8a3d);color:#fff;}
+
+  .narrate{
+    background:#fff;border-radius:13px;padding:12px 16px;font-size:14.5px;
+    color:#3d4f66;border-left:4px solid var(--blue);min-height:48px;
+    display:flex;align-items:center;gap:8px;
+  }
+  .narrate.ok{border-left-color:var(--green);}
+  .narrate.back{border-left-color:#b9c9e0;}
+
+  /* 路径 */
+  .path-row{
+    display:flex;align-items:center;gap:8px;flex-wrap:wrap;
+    min-height:44px;padding:10px 4px 4px;
+  }
+  .path-label{font-size:13px;font-weight:700;color:#8496ad;margin-right:2px;}
+  .pchip{
+    font-family:Consolas,monospace;font-weight:700;font-size:16px;
+    width:38px;height:38px;border-radius:11px;display:flex;
+    align-items:center;justify-content:center;
+    background:#fff;border:2px solid #ffd8b8;color:var(--orange-d);
+    animation:pop .22s ease;
+  }
+  .pchip.empty{background:#f2f6fc;border-color:#e6edf7;color:#c3cfe0;}
+  .parrow{color:#d2dded;font-weight:700;}
+
+  /* 树 */
+  .tree-box{
+    margin-top:6px;background:#fff;border-radius:16px;padding:10px 8px;
+    border:1px solid var(--line);overflow:hidden;
+  }
+  svg#tree{width:100%;height:auto;display:block;}
+  .tedge{stroke:#e7eef8;stroke-width:1.6;transition:stroke .25s;}
+  .tedge.on{stroke:#ffb27a;}
+  .tnode{fill:#fff;stroke:#d5e0ef;stroke-width:1.6;transition:fill .22s,stroke .22s;}
+  .tnode.root{stroke:#c3d3e8;stroke-width:2;fill:#f8fbff;}
+  .tnode.on{fill:#ffdcc2;stroke:var(--orange);stroke-width:2.6;}
+  .tnode.cur{fill:#ff8a3d;stroke:#e9681a;stroke-width:2.6;}
+  .tnode.trail{fill:#dde9f9;stroke:#b9cdea;}
+  .tnode.win{fill:#20b26c;stroke:#158a53;stroke-width:2.6;}
+  .tlabel{
+    font-family:Consolas,monospace;font-size:13px;font-weight:700;
+    fill:#7b8da5;text-anchor:middle;pointer-events:none;
+    transition:fill .22s;
+  }
+  .tnode.cur + .tlabel{fill:#fff;}
+  .tnode.win + .tlabel{fill:#fff;}
+
+  /* 答案 */
+  .ans-wrap{margin-top:14px;background:#fff;border-radius:16px;padding:14px 16px;border:1px solid var(--line);}
+  .ans-head{font-size:14px;font-weight:700;color:#41536b;display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
+  .ans-count{color:var(--green-d);font-family:Consolas,monospace;font-size:16px;}
+  .ans-formula{font-size:12.5px;color:#8496ad;font-weight:600;margin-left:auto;}
+  .ans-list{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px;max-height:150px;overflow-y:auto;}
+  .achip{
+    font-family:Consolas,monospace;font-size:13.5px;font-weight:700;
+    background:#e9f9f1;color:var(--green-d);border:1.5px solid #b8ebd1;
+    padding:2px 9px;border-radius:7px;animation:pop .25s ease;
+  }
+  .hint{font-size:12.5px;color:#93a3b8;margin-top:9px;}
+
+  /* ---------- 表格 ---------- */
+  .tbl-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:12px;}
+  table{width:100%;border-collapse:separate;border-spacing:0;font-size:14.5px;min-width:640px;}
+  th,td{padding:12px 14px;text-align:left;border-bottom:1px solid var(--line);}
+  th{background:var(--soft);font-size:13px;color:#5a6d86;font-weight:700;}
+  th:first-child{border-top-left-radius:12px;}
+  th:last-child{border-top-right-radius:12px;}
+  tbody tr:last-child td{border-bottom:none;}
+  tbody tr:hover{background:#fbfdff;}
+  td.mono{font-family:Consolas,monospace;font-weight:700;color:var(--orange-d);}
+  td.mono.b{color:var(--blue-d);}
+  .kbd{
+    font-family:Consolas,monospace;background:#eef4ff;color:var(--blue-d);
+    padding:1px 7px;border-radius:5px;font-size:13px;font-weight:700;
+  }
+
+  /* ---------- 代码 ---------- */
+  .code-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:0;}
+  .code-tabs button{
+    font-family:inherit;font-size:13.5px;font-weight:700;cursor:pointer;
+    border:1.5px solid var(--line);border-bottom:none;background:#f7fafd;color:var(--sub);
+    padding:9px 16px;border-radius:11px 11px 0 0;transition:.18s;position:relative;top:1px;
+  }
+  .code-tabs button.on{background:#1e2a3a;color:#fff;border-color:#1e2a3a;}
+  .code-pane{position:relative;}
+  pre{
+    margin:0;background:#1e2a3a;border-radius:0 14px 14px 14px;
+    padding:52px 24px 24px;overflow-x:auto;font-size:13.5px;line-height:1.7;
+  }
+  code{
+    font-family:"Cascadia Code",Consolas,"Courier New",monospace;
+  }
+  pre code{color:#dbe6f5;white-space:pre;}
+  :not(pre) > code{
+    background:#eef4ff;color:var(--blue-d);
+    padding:1px 6px;border-radius:5px;font-size:13.5px;font-weight:600;
+  }
+  .cm{color:#7c8fa8;font-style:italic;}
+  .kw{color:#ff9d7a;}
+  .ty{color:#7fd1ff;}
+  .st{color:#9ee493;}
+  .fn{color:#ffd479;}
+  .copy{
+    position:absolute;top:12px;right:12px;font-size:12px;font-weight:700;
+    background:rgba(255,255,255,.12);color:#cfe0f4;border:none;
+    padding:6px 12px;border-radius:8px;cursor:pointer;font-family:inherit;
+    transition:.18s;
+  }
+  .copy:hover{background:rgba(255,255,255,.22);color:#fff;}
+
+  /* ---------- 坑 ---------- */
+  .traps{display:grid;gap:14px;}
+  .trap{
+    display:flex;gap:16px;padding:16px 18px;border-radius:16px;
+    background:#fffaf5;border:1.5px solid #ffe2cd;
+  }
+  .trap .n{
+    flex:0 0 30px;height:30px;border-radius:9px;background:#ff8a3d;color:#fff;
+    display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;
+  }
+  .trap h4{margin:0 0 3px;font-size:15.5px;}
+  .trap p{margin:0;font-size:14px;color:var(--sub);}
+  .trap code{background:#fff0e4;color:#c9560f;padding:1px 6px;border-radius:5px;font-size:13px;}
+
+  .kouju{
+    margin-top:22px;text-align:center;
+    background:linear-gradient(120deg,#fff1e2,#eaf3ff);
+    border-radius:18px;padding:24px;border:1.5px dashed #ffcfab;
+  }
+  .kouju .big{font-size:22px;font-weight:800;letter-spacing:2px;color:#3d4f66;}
+  .kouju .big span{color:var(--orange-d);}
+  .kouju .small{font-size:13.5px;color:#8496ad;margin-top:8px;}
+
+  /* ---------- 为什么不用回溯 ---------- */
+  .borrow{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:6px 0 4px;}
+  @media(max-width:760px){.borrow{grid-template-columns:1fr;}}
+  .borrow-col{border-radius:18px;padding:18px 20px;border:1.5px solid var(--line);}
+  .borrow-col.bad{background:linear-gradient(160deg,#fff5ee,#fffdfb);border-color:#ffd8b8;}
+  .borrow-col.good{background:linear-gradient(160deg,#f0f8f4,#fbfefc);border-color:#bfe8d3;}
+  .borrow-title{font-size:15px;margin-bottom:12px;color:#41536b;font-weight:600;}
+  .borrow-title b{color:var(--orange-d);}
+  .borrow-col.good .borrow-title b{color:var(--green-d);}
+  .board{
+    background:#22303f;border-radius:12px;padding:12px 16px;
+    font-family:Consolas,monospace;font-size:14px;color:#e8eef7;
+    margin-bottom:12px;box-shadow:inset 0 0 0 5px #2c3c4e;
+  }
+  .board-row{padding:2px 0;}
+  .board .dim{color:#8fa3bb;}
+  .board .t{color:#ff9d7a;font-weight:700;}
+  .board .f{color:#7fd1ff;font-weight:700;}
+  .note-card{
+    background:#fffbe8;border:1.5px solid #f0dfa8;border-radius:10px;
+    padding:11px 16px;margin-bottom:12px;transform:rotate(-1.5deg);
+    box-shadow:0 6px 14px rgba(200,170,60,.16);text-align:center;
+  }
+  .note-line{font-family:Consolas,monospace;font-size:17px;font-weight:700;color:#8a6a12;}
+  .note-sub{font-size:12px;color:#a89142;margin-top:2px;}
+  .borrow-col p{font-size:14px;color:var(--sub);margin:0;line-height:1.7;}
+  .borrow-col p b{color:var(--ink);}
+
+  td.yes{color:#c9560f;font-weight:800;}
+  td.no{color:var(--green-d);font-weight:800;}
+  .mini-h{margin:26px 0 10px;font-size:16px;font-weight:800;color:var(--ink);}
+
+  .stack-demo{margin-top:18px;background:#f6f9fe;border:1px solid var(--line);border-radius:18px;padding:16px;}
+  .stack-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px;}
+  .stack-title{font-size:15px;font-weight:800;color:#41536b;}
+  .stack-head .btns{margin-left:auto;margin-bottom:0;}
+  .stack-body{
+    max-height:340px;overflow-y:auto;background:#fff;border-radius:13px;
+    padding:14px;border:1px solid var(--line);min-height:96px;
+  }
+  .frame{
+    display:flex;align-items:center;gap:9px;flex-wrap:wrap;
+    background:linear-gradient(135deg,#fff6ee,#fffdfa);border:1.5px solid #ffd8b8;
+    border-radius:11px;padding:8px 12px;margin-bottom:8px;font-size:13.5px;
+    animation:pop .25s ease;transition:box-shadow .2s,background .25s;
+  }
+  .frame.flash{box-shadow:0 0 0 3px rgba(255,138,61,.42);}
+  .frame.ret{background:#f6f8fb;border-color:#e2eaf5;}
+  .frame.got{border-color:#8ddcb8;background:linear-gradient(135deg,#eefaf3,#fbfffd);}
+  .frame-lv{font-weight:800;color:var(--orange-d);background:#ffe9d8;padding:1px 8px;border-radius:6px;font-size:12px;white-space:nowrap;}
+  .frame.ret .frame-lv{color:#9fb0c5;background:#eef2f8;}
+  .frame-start{font-family:Consolas,monospace;font-weight:700;color:var(--blue-d);}
+  .frame-say{color:#7b8da5;font-size:12.5px;}
+  .frame-ret{margin-left:auto;font-size:12px;color:#a8b6c8;font-family:Consolas,monospace;}
+  .gchip{
+    font-family:Consolas,monospace;font-size:12.5px;font-weight:700;
+    background:#e9f9f1;color:var(--green-d);border:1px solid #b8ebd1;
+    padding:1px 7px;border-radius:6px;
+  }
+
+  .insight{
+    margin-top:16px;border-radius:16px;padding:16px 20px;font-size:14.5px;
+    color:#3d4f66;line-height:1.75;border:1.5px dashed #cfe0f5;
+    background:linear-gradient(120deg,#f4f9ff,#fbfdff);
+  }
+  .insight h4{margin:0 0 7px;font-size:15.5px;color:var(--ink);}
+  .insight b{color:var(--blue-d);}
+  .insight.warn{border-color:#ffcfab;background:linear-gradient(120deg,#fff6ec,#fffdfb);}
+  .insight.warn b{color:var(--orange-d);}
+  .insight p{margin:0 0 8px;}
+  .insight p:last-child{margin-bottom:0;}
+
+  .conclusion{
+    margin-top:18px;border-radius:16px;padding:18px 22px;font-size:15.5px;
+    background:linear-gradient(120deg,#eef7ff,#f4f0ff);border:1.5px solid #cfdffb;
+    color:#3d4f66;line-height:1.9;
+  }
+  .conclusion .formula{font-weight:800;font-size:16.5px;color:var(--blue-d);display:block;margin-bottom:6px;}
+
+  .bug-toggle{
+    display:flex;align-items:center;gap:7px;font-size:13.5px;font-weight:700;
+    color:#b84d0a;background:#fff2e6;border:1.5px dashed #ffc79a;
+    padding:7px 12px;border-radius:10px;cursor:pointer;user-select:none;
+  }
+  .bug-toggle input{accent-color:#ff8a3d;cursor:pointer;width:16px;height:16px;}
+
+
+  footer{text-align:center;color:#a8b6c8;font-size:13px;padding:34px 0 0;}
+
+  @media(max-width:560px){
+    .hero{padding:34px 0 22px;}
+    .hero h1{font-size:26px;line-height:1.35;}
+    .hero p.sub{font-size:14.5px;}
+    .badge{font-size:11.5px;padding:5px 12px;}
+    .card{padding:20px 16px;border-radius:18px;}
+    .sec-head h2{font-size:18.5px;}
+    .sec-head .tag{display:none;}
+    .lead{font-size:14px;}
+    .demo{padding:12px;}
+    .controls{gap:12px;}
+    .ctl{font-size:13px;}
+    .ctl input[type=range]{width:88px;}
+    .narrate{font-size:13.5px;}
+    .kouju .big{font-size:16px;letter-spacing:.5px;}
+    pre{font-size:12.5px;padding:50px 16px 18px;}
+    .code-tabs button{padding:8px 11px;font-size:12.5px;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <div class="badge">GESP C++ 考级 · 递归 / 搜索 专题</div>
+    <h1>用 DFS 走遍所有<span class="hl">排列</span>和<span class="hl">组合</span></h1>
+    <p class="sub">一条路走到黑，走不通就退一步 —— 四年级也能看懂的深度优先搜索</p>
+  </header>
+
+  <!-- ============ 1 ============ -->
+  <section class="card">
+    <div class="sec-head">
+      <div class="sec-num">1</div>
+      <h2>DFS 是什么？把它想成走迷宫</h2>
+      <div class="tag">深度优先搜索</div>
+    </div>
+    <p class="lead">你在一个有很多岔路的山洞里找宝藏。你不敢乱跑，所以只做一件事：<b>选一条岔路，一直走到不能再走；走不通了，就退回来一步，换下一条岔路。</b>这就是 DFS。</p>
+
+    <div class="steps">
+      <div class="step">
+        <div class="emo">🚶</div>
+        <h3>第一步：往前试一个</h3>
+        <p>这一层有 1、2、3 三个数可以选，先挑一个没被用过的，比如 <code>1</code>，往下走。</p>
+      </div>
+      <div class="step">
+        <div class="emo">📒</div>
+        <h3>第二步：做记号</h3>
+        <p>用 <code>used[i] = true</code> 在小本子上记一笔："1 已经用掉了"，这样后面就不会再选它。</p>
+      </div>
+      <div class="step">
+        <div class="emo">↩️</div>
+        <h3>第三步：退回来擦掉</h3>
+        <p>这条路走完了（或者走不通），退回来时一定要 <code>used[i] = false</code>，把记号擦干净，才不影响别的路。</p>
+      </div>
+    </div>
+
+    <div class="tree-talk">
+      💡 <b>为什么要"擦掉"？</b> 想象你在本子上记了"小明已经排进队伍了"。如果退回来的时候不擦，那小明的名字就一直挂在上面，别的队伍就再也排不进小明了 —— 这样会漏掉一大半答案。<b>"退回来时把做过的事撤销"这个动作，就叫回溯。</b>
+    </div>
+  </section>
+
+  <!-- ============ 2 ============ -->
+  <section class="card">
+    <div class="sec-head">
+      <div class="sec-num b">2</div>
+      <h2>排列和组合，只差一个字</h2>
+      <div class="tag">顺序重要吗？</div>
+    </div>
+    <p class="lead">这个问题想清楚了，两个模板就永远不会写混。</p>
+
+    <div class="vs">
+      <div class="vs-box a">
+        <h3>排列 A <span class="pill a">讲顺序</span></h3>
+        <p class="desc">A、B、C 三个小朋友排成一排照相。<br>站的位置不一样，就是不一样的照片。</p>
+        <div class="chips">
+          <span class="chip" style="animation-delay:.02s">ABC</span>
+          <span class="chip" style="animation-delay:.06s">ACB</span>
+          <span class="chip" style="animation-delay:.10s">BAC</span>
+          <span class="chip" style="animation-delay:.14s">BCA</span>
+          <span class="chip" style="animation-delay:.18s">CAB</span>
+          <span class="chip" style="animation-delay:.22s">CBA</span>
+        </div>
+        <div class="vs-note">一共 <b>6</b> 种 = 3! = A(3,3)</div>
+      </div>
+      <div class="vs-box c">
+        <h3>组合 C <span class="pill c">不讲顺序</span></h3>
+        <p class="desc">A、B、C 里挑 2 个人去打扫卫生。<br>先叫 A 后叫 B，和先叫 B 后叫 A，是同一队人。</p>
+        <div class="chips">
+          <span class="chip" style="animation-delay:.02s">AB</span>
+          <span class="chip" style="animation-delay:.06s">AC</span>
+          <span class="chip" style="animation-delay:.10s">BC</span>
+        </div>
+        <div class="vs-note">只有 <b>3</b> 种 = C(3,2)，AB 和 BA 只算一次</div>
+      </div>
+    </div>
+
+    <div class="tree-talk" style="border-color:#c9dcff;background:linear-gradient(120deg,#eef5ff,#f4f9ff);">
+      🔑 <b>代码上唯一的区别：</b>排列要给每个位置都试一遍 1~n（用 <code>used</code> 数组防止重复）；组合只要多一个 <code>start</code> 参数，让<b>下一层只能从比上一层更大的数里挑</b>，这样 {1,2} 只会按 1→2 的顺序出现一次，天然去重。
+    </div>
+  </section>
+
+  <!-- ============ 3 交互 ============ -->
+  <section class="card" id="playground">
+    <div class="sec-head">
+      <div class="sec-num g">3</div>
+      <h2>动手玩：看这棵树一节一节长出来</h2>
+      <div class="tag">点"下一步"慢慢看</div>
+    </div>
+    <p class="lead">每一层圆圈 = 选了一个数。<b>橙色</b>是现在走的路，<b>浅蓝</b>是走过的回头看的路，<b>绿色</b>是找到一个答案。</p>
+
+    <div class="demo">
+      <div class="mode-tabs" id="modeTabs">
+        <button data-mode="nn" class="on">A(n,n) 全排列</button>
+        <button data-mode="nm">A(n,m) 排列</button>
+        <button data-mode="comb">C(n,m) 组合</button>
+      </div>
+
+      <div class="controls">
+        <div class="ctl">
+          <span>一共有几个数 n</span>
+          <input type="range" id="rngN" min="2" max="5" value="3">
+          <span class="val" id="valN">3</span>
+        </div>
+        <div class="ctl" id="ctlM">
+          <span>要挑几个 m</span>
+          <input type="range" id="rngM" min="1" max="3" value="2">
+          <span class="val" id="valM">2</span>
+        </div>
+        <label class="bug-toggle" id="bugWrap">
+          <input type="checkbox" id="chkBug">
+          🪲 故意忘记 used[i] = false
+        </label>
+      </div>
+
+      <div class="btns">
+        <button class="btn primary" id="btnPlay">▶ 自动播放</button>
+        <button class="btn ghost" id="btnStep">下一步 ▸</button>
+        <button class="btn ghost" id="btnReset">↺ 重来</button>
+        <button class="btn ghost" id="btnEnd">⏭ 直接看结果</button>
+      </div>
+
+      <div class="narrate" id="narrate">按「下一步」，我们开始走迷宫 🚶</div>
+    </div>
+
+    <div class="path-row" id="pathRow">
+      <span class="path-label">现在的路：</span>
+    </div>
+
+    <div class="tree-box">
+      <svg id="tree" viewBox="0 0 900 260" xmlns="http://www.w3.org/2000/svg"></svg>
+    </div>
+    <div class="hint">📐 n 越大，这棵树会越长越胖 —— 这就是为什么 DFS 只能处理小数据（n 到了 10 以上，电脑也算不完）。</div>
+
+    <div class="ans-wrap">
+      <div class="ans-head">
+        <span>✅ 已经找到的答案</span>
+        <span class="ans-count" id="ansCount">0</span>
+        <span>个</span>
+        <span class="ans-formula" id="ansFormula"></span>
+      </div>
+      <div class="ans-list" id="ansList"></div>
+    </div>
+  </section>
+
+  <!-- ============ 4 ============ -->
+  <!-- ============ 4 为什么不用回溯 ============ -->
+  <section class="card" id="whyback">
+    <div class="sec-head">
+      <div class="sec-num p">4</div>
+      <h2>为什么 C(n,m) 不用回溯？</h2>
+      <div class="tag">最容易想不通的一点</div>
+    </div>
+    <p class="lead">一句话答案：<b>因为组合模板里没有任何"借来的东西"要还。</b>回溯不是 DFS 的固定动作，它只是"把改过的、大家都能看到的东西改回去"。既然什么都没改，就没什么好回的。</p>
+
+    <div class="borrow">
+      <div class="borrow-col bad">
+        <div class="borrow-title">排列：写在<b>全班共用的黑板</b>上</div>
+        <div class="board">
+          <div class="board-row"><span class="dim">used[1] = </span><span class="t">true</span></div>
+          <div class="board-row"><span class="dim">used[2] = </span><span class="t">true</span></div>
+          <div class="board-row"><span class="dim">used[3] = </span><span class="f">false</span></div>
+        </div>
+        <p>这块黑板整个程序<b>只有一块</b>，第 1 层、第 2 层、第 3 层看到的都是同一块。你在第 2 层划掉了 1 号，第 1 层的下一轮循环<b>立刻就看见</b>"1 号没了"。<br>所以走之前必须擦掉 —— <b>擦掉这个动作，就叫回溯。</b></p>
+      </div>
+      <div class="borrow-col good">
+        <div class="borrow-title">组合：写在<b>自己手里的纸条</b>上</div>
+        <div class="note-card">
+          <div class="note-line">start = 3</div>
+          <div class="note-sub">这一层从 3 号开始试</div>
+        </div>
+        <p><code>start</code> 是<b>函数参数</b>。每进一层新的 dfs，电脑就新发一张纸条给这一层，写着它自己的 start；这一层结束时，纸条跟着它一起消失。<br><b>外面那一层的纸条从头到尾没被碰过一下</b>，所以不用还。</p>
+      </div>
+    </div>
+
+    <div class="tree-talk" style="margin-top:16px;">
+      👀 记住这两句话：<b>写在黑板上的字，别人看得见 → 走的时候要擦；写在纸条上的字，只有自己看得见 → 走的时候自己带走。</b>
+    </div>
+
+    <h3 class="mini-h">把组合模板里会变的东西全列出来，一项都不用还原</h3>
+    <div class="tbl-wrap">
+      <table>
+        <thead>
+          <tr><th style="width:24%">你在模板里写过什么</th><th style="width:30%">它存在哪里</th><th>离开这一层时要还原吗</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="mono">used[i] = true</td>
+            <td>全局数组 → 全班一块黑板</td>
+            <td class="yes">✅ 必须还原 → 这就是回溯</td>
+          </tr>
+          <tr>
+            <td class="mono b">start</td>
+            <td>函数参数 → 每层自己一张纸条</td>
+            <td class="no">❌ 不用，函数一返回就自动消失</td>
+          </tr>
+          <tr>
+            <td class="mono b">i（循环变量）</td>
+            <td>当前这一层的 for 循环</td>
+            <td class="no">❌ 不用，下一轮自动变成新数字</td>
+          </tr>
+          <tr>
+            <td class="mono b">path[step]</td>
+            <td>全局数组，当草稿纸用</td>
+            <td class="no">❌ 不用，下一轮直接覆盖写</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 class="mini-h">看动画：每层的 start 都是自己的，回去也不影响别人</h3>
+    <div class="stack-demo">
+      <div class="stack-head">
+        <span class="stack-title">🔍 调用栈现场直播 · C(4,2)</span>
+        <div class="btns">
+          <button class="btn primary" id="sPlay">▶ 播放</button>
+          <button class="btn ghost" id="sStep">下一步 ▸</button>
+          <button class="btn ghost" id="sReset">↺ 重来</button>
+        </div>
+      </div>
+      <div class="stack-body" id="stackBody"></div>
+      <div class="narrate" id="stackNarr" style="margin-top:12px;">按「下一步」，看看每一层的 start 是不是各管各的</div>
+    </div>
+    <div class="hint">每一行 = 一次 dfs 调用，越往右缩进越深。变灰的是已经结束、把纸条带走的那一层；绿框的那层输出过一个答案。</div>
+
+    <div class="insight">
+      <h4>那 <code>path[step]</code> 为什么也不用清零？</h4>
+      <p>因为它是<b>"覆盖写"</b>，不是<b>"查询"</b>。下一轮循环执行 <code>path[step] = i</code> 时，会直接把那个位置上的旧数字<b>盖掉</b> —— 就像在草稿纸上重新写字，不用先擦干净。</p>
+      <p>而 <code>used[i]</code> 是拿来<b>查询</b>的（<code>if (used[i]) continue;</code>），旧值会被读到，一读错就漏掉一整个分支。这才是它必须被擦掉的原因。</p>
+    </div>
+
+    <div class="insight warn">
+      <h4>反过来验证：排列里如果忘了 <code>used[i] = false</code></h4>
+      <p>回到上面第 3 节，勾选「🪲 故意忘记 used[i] = false」，再点「直接看结果」。</p>
+      <p>以 A(3,3) 为例：第一次走完 1 → 2 → 3 输出 <code>1 2 3</code> 之后，黑板上 1、2、3 全是 true，一个都没擦。回到最外层再试 1、试 2、试 3，<b>全被自己的记号挡住了</b> —— 整棵树塌成一条线，答案从 <b>6 个变成 1 个</b>。</p>
+      <p><b>有借有还，才能继续往下走。</b></p>
+    </div>
+
+    <div class="conclusion">
+      <span class="formula">回溯 = 把借来的东西还回去</span>
+      排列借了 <code>used</code> 这块全班共用的黑板 → <b>必须还</b>（<code>used[i] = false</code>）<br>
+      组合只用了自己的参数 <code>start</code> → <b>没借，不用还</b>
+    </div>
+  </section>
+
+  <!-- ============ 5 ============ -->
+  <section class="card">
+    <div class="sec-head">
+      <div class="sec-num b">5</div>
+      <h2>四种情况，一张表记牢</h2>
+      <div class="tag">背这个就够</div>
+    </div>
+    <p class="lead">其实只有 <b>两个模板</b>：排列用 <span class="kbd">used</span>，组合用 <span class="kbd">start</span>。另外两个都是"把 m 换成 n"的特例。</p>
+
+    <div class="tbl-wrap">
+    <table>
+      <thead>
+        <tr><th style="width:14%">写法</th><th style="width:26%">一句话意思</th><th style="width:24%">DFS 关键点</th><th style="width:20%">个数公式</th><th>例子</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="mono">A(n,n)</td>
+          <td>n 个数全部排一排</td>
+          <td>used 数组，选到第 <b>n</b> 层收工</td>
+          <td>n! = n×(n-1)×…×1</td>
+          <td>A(3,3) = 6</td>
+        </tr>
+        <tr>
+          <td class="mono b">A(n,m)</td>
+          <td>n 个里挑 m 个排一排</td>
+          <td>used 数组，选到第 <b>m</b> 层收工</td>
+          <td>n!/(n-m)!</td>
+          <td>A(4,2) = 12</td>
+        </tr>
+        <tr>
+          <td class="mono">C(n,m)</td>
+          <td>n 个里挑 m 个组队</td>
+          <td>传入 <b>start</b>，下一层从 i+1 开始</td>
+          <td>n!/(m!(n-m)!)</td>
+          <td>C(5,2) = 10</td>
+        </tr>
+        <tr>
+          <td class="mono b">C(n,n)</td>
+          <td>n 个全都要</td>
+          <td>就是 C(n,m) 里令 m = n</td>
+          <td>1（只有"全选"一种）</td>
+          <td>C(5,5) = 1</td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+
+    <div class="tree-talk" style="border-color:#d9ccff;background:linear-gradient(120deg,#f4efff,#f8f4ff);">
+      ⚠️ <b>C(n,n) 不用单独写函数。</b> 考试时如果题目问"从 n 个里选 n 个有几种"，答案就是 1，写 <code>cout &lt;&lt; 1;</code> 就行。如果一定要用 DFS 跑一遍，就把组合模板的 m 设成 n，它也只会输出一条路（1 2 3 … n），正好 1 个答案 —— 这刚好证明了答案是 1。
+    </div>
+  </section>
+
+  <!-- ============ 5 代码 ============ -->
+  <section class="card">
+    <div class="sec-head">
+      <div class="sec-num g">6</div>
+      <h2>C++ 函数模板（可直接抄）</h2>
+      <div class="tag">点标签切换 · 右上角复制</div>
+    </div>
+    <p class="lead">四个模板结构完全一样，只有三处会变：<b>终点是 n 还是 m</b>、<b>循环从 1 开始还是从 start 开始</b>、<b>要不要 used 数组</b>。</p>
+
+    <div class="code-tabs" id="codeTabs">
+      <button data-pane="p1" class="on">A(n,n) 全排列</button>
+      <button data-pane="p2">A(n,m) 排列</button>
+      <button data-pane="p3">C(n,m) 组合</button>
+      <button data-pane="p4">C(n,n) 组合</button>
+    </div>
+
+    <div class="code-pane" id="p1">
+      <button class="copy" data-copy="p1">复制</button>
+      <pre><code><span class="cm">// A(n,n)：把 1~n 排成一排，顺序不同算不同，共 n! 种</span>
+<span class="kw">int</span> n, path[<span class="st">20</span>];
+<span class="ty">bool</span> used[<span class="st">20</span>];
+
+<span class="kw">void</span> <span class="fn">dfs</span>(<span class="kw">int</span> step) {          <span class="cm">// step = 已经排好了几个数</span>
+    <span class="kw">if</span> (step == n) {              <span class="cm">// 排满 n 个 → 找到一个答案</span>
+        <span class="kw">for</span> (<span class="kw">int</span> i = <span class="st">0</span>; i &lt; n; i++) cout &lt;&lt; path[i] &lt;&lt; <span class="st">" "</span>;
+        cout &lt;&lt; <span class="st">"\n"</span>;
+        <span class="kw">return</span>;                     <span class="cm">// 一定要 return！</span>
+    }
+    <span class="kw">for</span> (<span class="kw">int</span> i = <span class="st">1</span>; i &lt;= n; i++) {   <span class="cm">// 每个数都试着放进来</span>
+        <span class="kw">if</span> (used[i]) <span class="kw">continue</span>;      <span class="cm">// 用过了，换下一个</span>
+        used[i] = <span class="kw">true</span>;             <span class="cm">// 做记号</span>
+        path[step] = i;              <span class="cm">// 放在第 step 位</span>
+        <span class="fn">dfs</span>(step + <span class="st">1</span>);             <span class="cm">// 往下走一层</span>
+        used[i] = <span class="kw">false</span>;            <span class="cm">// 【回溯】擦掉记号</span>
+    }
+}
+<span class="cm">// 调用：dfs(0);   →  n=3 时输出 123 132 213 231 312 321</span></code></pre>
+    </div>
+
+    <div class="code-pane" id="p2" style="display:none">
+      <button class="copy" data-copy="p2">复制</button>
+      <pre><code><span class="cm">// A(n,m)：从 1~n 里挑 m 个排成一排，顺序不同算不同</span>
+<span class="cm">// 个数 = n×(n-1)×…×(n-m+1) = n!/(n-m)!</span>
+<span class="cm">// 和 A(n,n) 只差一个地方：终点从 n 改成 m</span>
+<span class="kw">int</span> n, m, path[<span class="st">20</span>];
+<span class="ty">bool</span> used[<span class="st">20</span>];
+
+<span class="kw">void</span> <span class="fn">dfs</span>(<span class="kw">int</span> step) {
+    <span class="kw">if</span> (step == m) {              <span class="cm">// 只排满 m 个就收工</span>
+        <span class="kw">for</span> (<span class="kw">int</span> i = <span class="st">0</span>; i &lt; m; i++) cout &lt;&lt; path[i] &lt;&lt; <span class="st">" "</span>;
+        cout &lt;&lt; <span class="st">"\n"</span>;
+        <span class="kw">return</span>;
+    }
+    <span class="kw">for</span> (<span class="kw">int</span> i = <span class="st">1</span>; i &lt;= n; i++) {
+        <span class="kw">if</span> (used[i]) <span class="kw">continue</span>;
+        used[i] = <span class="kw">true</span>;
+        path[step] = i;
+        <span class="fn">dfs</span>(step + <span class="st">1</span>);
+        used[i] = <span class="kw">false</span>;            <span class="cm">// 【回溯】</span>
+    }
+}
+<span class="cm">// 调用：dfs(0);   →  n=4, m=2 时输出 12 13 14 21 23 24 31 32 …（共12个）</span></code></pre>
+    </div>
+
+    <div class="code-pane" id="p3" style="display:none">
+      <button class="copy" data-copy="p3">复制</button>
+      <pre><code><span class="cm">// C(n,m)：从 1~n 里挑 m 个，不讲顺序，{1,2} 和 {2,1} 算同一种</span>
+<span class="cm">// 个数 = n!/(m!(n-m)!)</span>
+<span class="cm">// 关键：多一个 start 参数，下一层只能从比上一层更大的数里挑 → 天然去重</span>
+<span class="kw">int</span> n, m, path[<span class="st">20</span>];
+
+<span class="kw">void</span> <span class="fn">dfs</span>(<span class="kw">int</span> start, <span class="kw">int</span> step) {   <span class="cm">// start = 这一层最小能选几</span>
+    <span class="kw">if</span> (step == m) {
+        <span class="kw">for</span> (<span class="kw">int</span> i = <span class="st">0</span>; i &lt; m; i++) cout &lt;&lt; path[i] &lt;&lt; <span class="st">" "</span>;
+        cout &lt;&lt; <span class="st">"\n"</span>;
+        <span class="kw">return</span>;
+    }
+    <span class="cm">// i &lt;= n - (m - step) + 1 是剪枝：剩下的数不够填满后面几层就别试了</span>
+    <span class="kw">for</span> (<span class="kw">int</span> i = start; i &lt;= n - (m - step) + <span class="st">1</span>; i++) {
+        path[step] = i;
+        <span class="fn">dfs</span>(i + <span class="st">1</span>, step + <span class="st">1</span>);          <span class="cm">// 下一层从 i+1 开始，只往大的选</span>
+    }
+    <span class="cm">// 这里既不需要 used 数组，也不需要"撤销"：start 是参数、i 是循环变量，</span>
+    <span class="cm">// 它们都不是"全班共用"的东西，函数返回时自己就没了（原理见第 4 节）</span>
+}
+<span class="cm">// 调用：dfs(1, 0);   →  n=5, m=2 时输出 12 13 14 15 23 24 25 34 35 45（共10个）</span></code></pre>
+    </div>
+
+    <div class="code-pane" id="p4" style="display:none">
+      <button class="copy" data-copy="p4">复制</button>
+      <pre><code><span class="cm">// C(n,n)：从 n 个里挑 n 个 —— 只能"全都要"，所以答案永远是 1 种</span>
+<span class="cm">// 考场上直接：</span>
+cout &lt;&lt; <span class="st">1</span> &lt;&lt; endl;
+
+<span class="cm">// 如果一定要用 DFS 验证一遍，就把组合模板的 m 设成 n：</span>
+<span class="kw">int</span> n = <span class="st">5</span>, m = <span class="st">5</span>, path[<span class="st">20</span>];      <span class="cm">// 注意 m = n</span>
+
+<span class="kw">void</span> <span class="fn">dfs</span>(<span class="kw">int</span> start, <span class="kw">int</span> step) {
+    <span class="kw">if</span> (step == m) {
+        <span class="kw">for</span> (<span class="kw">int</span> i = <span class="st">0</span>; i &lt; m; i++) cout &lt;&lt; path[i] &lt;&lt; <span class="st">" "</span>;
+        cout &lt;&lt; <span class="st">"\n"</span>;
+        <span class="kw">return</span>;
+    }
+    <span class="kw">for</span> (<span class="kw">int</span> i = start; i &lt;= n - (m - step) + <span class="st">1</span>; i++) {
+        path[step] = i;
+        <span class="fn">dfs</span>(i + <span class="st">1</span>, step + <span class="st">1</span>);
+    }
+}
+<span class="cm">// 调用 dfs(1, 0) 只会输出一条：1 2 3 4 5  →  确实只有 1 个答案</span></code></pre>
+    </div>
+
+    <div class="hint" style="margin-top:16px">📄 完整可编译的四合一模板（含公式验证、main 函数）见同目录文件：<a href="gesp_dfs_perm_comb.cpp" download><b>gesp_dfs_perm_comb.cpp</b></a></div>
+  </section>
+
+  <!-- ============ 6 ============ -->
+  <section class="card">
+    <div class="sec-head">
+      <div class="sec-num">7</div>
+      <h2>三个最容易丢分的坑</h2>
+      <div class="tag">考前默念一遍</div>
+    </div>
+
+    <div class="traps">
+      <div class="trap">
+        <div class="n">1</div>
+        <div>
+          <h4>忘了写 used[i] = false（回溯没做）</h4>
+          <p>结果会少一大半，甚至只有一个答案。因为记号没擦掉，后面的分支全被挡住了。<b>口诀：有 true 就必须有 false，而且紧跟在递归后面。</b>（想看"树塌成一条线"的现场，回第 4 节勾那个 🪲 开关）</p>
+        </div>
+      </div>
+      <div class="trap">
+        <div class="n">2</div>
+        <div>
+          <h4>组合不用 start，结果全是重复的</h4>
+          <p>会输出 <code>1 2</code>、<code>2 1</code>、<code>1 3</code>、<code>3 1</code>… 全部翻倍。组合的下一层一定从 <code>i + 1</code> 开始，不能从 <code>1</code> 开始。</p>
+        </div>
+      </div>
+      <div class="trap">
+        <div class="n">3</div>
+        <div>
+          <h4>终点条件写错，或者忘了 return</h4>
+          <p>A(n,n) 的终点是 <code>step == n</code>，A(n,m) 和 C(n,m) 的终点是 <code>step == m</code>。写完 <code>if</code> 一定要 <code>return;</code>，不然递归停不下来。</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="kouju">
+      <div class="big">选一个 · 做记号 · 往下走 · <span>退一步擦干净</span></div>
+      <div class="small">排列加 <b>used</b>　｜　组合加 <b>start</b>　｜　终点看 <b>n 还是 m</b></div>
+    </div>
+  </section>
+
+  <footer>GESP C++ 考级复习材料 · 用浏览器打开即可离线使用</footer>
+</div>
+
+<script>
+(function () {
+  'use strict';
+  const $ = function (id) { return document.getElementById(id); };
+  const NS = 'http://www.w3.org/2000/svg';
+
+  /* ---------------- 数学工具 ---------------- */
+  function fact(k) { let r = 1; for (let i = 2; i <= k; i++) r *= i; return r; }
+  function Anm(a, b) { let r = 1; for (let i = 0; i < b; i++) r *= (a - i); return r; }
+  function Cnm(a, b) { return Anm(a, b) / fact(b); }
+
+  /* ---------------- 状态 ---------------- */
+  const S = {
+    mode: 'nn',
+    n: 3,
+    m: 2,
+    events: [],
+    idx: -1,
+    answers: [],
+    playing: false,
+    timer: null,
+    lastCur: null,
+    noReset: false
+  };
+
+  let nodeEls = {};
+  let edgeEls = {};
+
+  function target() { return S.mode === 'nn' ? S.n : S.m; }
+
+  /* ---------------- 构建搜索树 + 事件序列 ---------------- */
+  function build() {
+    const n = S.n, m = S.m, mode = S.mode, T = target();
+    let idc = 0;
+    const nodes = [];
+    const root = { id: idc++, val: 0, level: 0, children: [], parent: null };
+    nodes.push(root);
+    const events = [];
+
+    (function rec(node, level, start) {
+      if (level === T) { events.push({ t: 'found', id: node.id, val: node.val, level: level }); return; }
+      const need = T - level;
+      for (let i = (mode === 'comb' ? start : 1); i <= n; i++) {
+        if (mode !== 'comb' && usedArr[i]) continue;
+        if (mode === 'comb' && (n - i + 1) < need) break;
+        const child = { id: idc++, val: i, level: level + 1, children: [], parent: node };
+        node.children.push(child);
+        nodes.push(child);
+        events.push({ t: 'visit', id: child.id, pid: node.id, val: i, level: level + 1 });
+        if (mode !== 'comb') usedArr[i] = true;
+        rec(child, level + 1, i + 1);
+        if (mode !== 'comb' && !S.noReset) usedArr[i] = false;
+        events.push({ t: 'back', id: child.id, pid: node.id, val: i, level: level + 1 });
+      }
+    })(root, 0, 1);
+
+    return { root: root, nodes: nodes, events: events, T: T };
+  }
+  var usedArr = [];
+
+  /* ---------------- 画树 ---------------- */
+  function render(tree) {
+    const svg = $('tree');
+    svg.innerHTML = '';
+    nodeEls = {};
+    edgeEls = {};
+    S.lastCur = null;
+
+    let leaf = 0;
+    (function lay(nd) {
+      if (nd.children.length === 0) { nd.x = leaf++; }
+      else {
+        for (let k = 0; k < nd.children.length; k++) lay(nd.children[k]);
+        nd.x = (nd.children[0].x + nd.children[nd.children.length - 1].x) / 2;
+      }
+    })(tree.root);
+
+    const leaves = Math.max(1, leaf);
+    const spacing = Math.max(16, Math.min(42, 1400 / leaves));
+    const contentW = (leaves - 1) * spacing;
+    const W = Math.max(680, contentW + 150);
+    const offX = (W - contentW) / 2;
+    const rowH = 70;
+    const H = Math.max(150, tree.T * rowH + 80);
+
+    const px = function (nd) { return offX + nd.x * spacing; };
+    const py = function (nd) { return 46 + nd.level * rowH; };
+
+    svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+
+    // 连线
+    tree.nodes.forEach(function (nd) {
+      if (!nd.parent) return;
+      const l = document.createElementNS(NS, 'line');
+      l.setAttribute('x1', px(nd.parent)); l.setAttribute('y1', py(nd.parent));
+      l.setAttribute('x2', px(nd)); l.setAttribute('y2', py(nd));
+      l.setAttribute('class', 'tedge');
+      svg.appendChild(l);
+      edgeEls[nd.id] = l;
+    });
+
+    // 节点
+    tree.nodes.forEach(function (nd) {
+      const c = document.createElementNS(NS, 'circle');
+      c.setAttribute('cx', px(nd)); c.setAttribute('cy', py(nd));
+      c.setAttribute('r', nd.parent ? 16 : 19);
+      c.setAttribute('class', 'tnode' + (nd.parent ? '' : ' root'));
+      svg.appendChild(c);
+
+      const t = document.createElementNS(NS, 'text');
+      t.setAttribute('x', px(nd)); t.setAttribute('y', py(nd) + 5);
+      t.setAttribute('class', 'tlabel');
+      t.textContent = nd.parent ? String(nd.val) : '起';
+      svg.appendChild(t);
+
+      nodeEls[nd.id] = c;
+      nd.el = c;
+    });
+  }
+
+  /* ---------------- 路径显示 ---------------- */
+  function renderPath(arr) {
+    const row = $('pathRow');
+    const label = '<span class="path-label">现在的路：</span>';
+    let html = label;
+    if (arr.length === 0) {
+      html += '<span class="pchip empty">?</span>';
+    } else {
+      arr.forEach(function (v, k) {
+        if (k > 0) html += '<span class="parrow">→</span>';
+        html += '<span class="pchip">' + v + '</span>';
+      });
+      const T = target();
+      for (let k = arr.length; k < T; k++) {
+        html += '<span class="parrow">→</span><span class="pchip empty">?</span>';
+      }
+    }
+    row.innerHTML = html;
+  }
+
+  /* ---------------- 答案显示 ---------------- */
+  function renderAnswers() {
+    const list = $('ansList');
+    list.innerHTML = S.answers.map(function (a) { return '<span class="achip">' + a.join('-') + '</span>'; }).join('');
+    $('ansCount').textContent = S.answers.length;
+    list.scrollTop = list.scrollHeight;
+  }
+
+  function theory() {
+    const n = S.n, m = S.m;
+    if (S.mode === 'nn') return { v: fact(n), txt: n + '! = ' + fact(n) + ' 个' };
+    if (S.mode === 'nm') return { v: Anm(n, m), txt: 'A(' + n + ',' + m + ') = ' + Anm(n, m) + ' 个' };
+    return { v: Cnm(n, m), txt: 'C(' + n + ',' + m + ') = ' + Cnm(n, m) + ' 个' };
+  }
+
+  /* ---------------- 旁白 ---------------- */
+  function say(text, cls) {
+    const box = $('narrate');
+    box.className = 'narrate' + (cls ? ' ' + cls : '');
+    box.textContent = text;
+  }
+
+  /* ---------------- 执行一个事件 ---------------- */
+  function apply(ev) {
+    if (ev.t === 'visit') {
+      const el = nodeEls[ev.id];
+      el.classList.remove('trail');
+      el.classList.add('on', 'cur');
+      if (S.lastCur && S.lastCur !== el) S.lastCur.classList.remove('cur');
+      S.lastCur = el;
+      const e2 = edgeEls[ev.id];
+      if (e2) e2.classList.add('on');
+      say('第 ' + ev.level + ' 层：试着选 ' + ev.val + ' → 路变成 ' + S.pathArr.join(' → '));
+    } else if (ev.t === 'back') {
+      const el = nodeEls[ev.id];
+      el.classList.remove('cur', 'on');
+      el.classList.add('trail');
+      const e2 = edgeEls[ev.id];
+      if (e2) e2.classList.remove('on');
+      const pel = nodeEls[ev.pid];
+      if (pel) { pel.classList.add('cur'); S.lastCur = pel; }
+      say('走不通 / 走完了，退回去：擦掉 ' + ev.val + '，换下一个数试试', 'back');
+    } else if (ev.t === 'found') {
+      nodeEls[ev.id].classList.add('win');
+      nodeEls[ev.id].classList.remove('cur');
+      S.answers.push(S.pathArr.slice());
+      renderAnswers();
+      say('🎉 找到第 ' + S.answers.length + ' 个答案：' + S.pathArr.join(' '), 'ok');
+    }
+  }
+
+  /* ---------------- 单步 ---------------- */
+  function stepOnce() {
+    if (S.idx + 1 >= S.events.length) {
+      finish();
+      return false;
+    }
+    S.idx++;
+    const ev = S.events[S.idx];
+    if (ev.t === 'visit') S.pathArr.push(ev.val);
+    if (ev.t === 'back') S.pathArr.pop();
+    apply(ev);
+    renderPath(S.pathArr);
+    if (S.idx + 1 >= S.events.length) { finish(); return false; }
+    return true;
+  }
+
+  function finish() {
+    stop();
+    // 收尾：把"当前所在"的高亮去掉，免得误导
+    Object.keys(nodeEls).forEach(function (k) { nodeEls[k].classList.remove('cur'); });
+    S.lastCur = null;
+    const th = theory();
+    const ok = S.answers.length === th.v;
+    if (ok) {
+      say('全部走完！DFS 一共找到 ' + S.answers.length + ' 个答案，公式算出 ' + th.txt.split(' = ')[1] +
+          ' —— 一模一样 ✔', 'ok');
+    } else if (S.noReset) {
+      say('🪲 只找到 ' + S.answers.length + ' 个，公式应该是 ' + th.v +
+          ' 个。因为 used 的记号一直没擦，后面的分支全被自己堵死了 —— 树塌成了一条线。这就是回溯不能省的原因。', 'back');
+    } else {
+      say('全部走完，找到 ' + S.answers.length + ' 个，和公式对不上，检查一下参数。', 'back');
+    }
+    $('btnPlay').textContent = '▶ 自动播放';
+    $('btnPlay').classList.remove('on');
+    $('btnStep').disabled = true;
+  }
+
+  /* ---------------- 播放控制 ---------------- */
+  function stop() {
+    S.playing = false;
+    if (S.timer) { clearInterval(S.timer); S.timer = null; }
+    $('btnPlay').textContent = '▶ 自动播放';
+    $('btnPlay').classList.remove('on');
+  }
+
+  function play() {
+    if (S.idx + 1 >= S.events.length) return;
+    S.playing = true;
+    $('btnPlay').textContent = '⏸ 暂停';
+    $('btnPlay').classList.add('on');
+    S.timer = setInterval(function () {
+      const more = stepOnce();
+      if (!more) stop();
+    }, S.speed);
+  }
+
+  S.speed = 430;
+
+  /* ---------------- 重置 ---------------- */
+  function reset() {
+    stop();
+    usedArr = new Array(S.n + 2);
+    for (let i = 0; i < usedArr.length; i++) usedArr[i] = false;
+
+    const tree = build();
+    S.events = tree.events;
+    S.idx = -1;
+    S.pathArr = [];
+    S.answers = [];
+    render(tree);
+    renderPath([]);
+    renderAnswers();
+    $('btnStep').disabled = false;
+
+    const th = theory();
+    $('ansFormula').textContent = th.txt;
+    if (S.noReset) {
+      say('🪲 已开启「忘记回溯」：used 的记号写了就不擦。点「直接看结果」，看看树会变成什么样。');
+    } else if (S.mode === 'comb') {
+      say('组合模式：这一整棵树里没有 used，也没有哪一步叫"擦掉" —— 按「下一步」亲眼确认一下 👀');
+    } else {
+      say('按「下一步」，我们开始走迷宫 🚶');
+    }
+  }
+
+  /* ---------------- UI 同步 ---------------- */
+  function syncRange() {
+    const rngN = $('rngN'), rngM = $('rngM');
+    if (S.mode === 'comb') rngN.max = 6; else rngN.max = 5;
+    if (S.n > Number(rngN.max)) S.n = Number(rngN.max);
+    rngN.value = S.n;
+    $('valN').textContent = S.n;
+
+    rngM.max = (S.mode === 'nn') ? S.n : S.n;
+    if (S.m > S.n) S.m = S.n;
+    rngM.value = S.m;
+    $('valM').textContent = (S.mode === 'nn') ? S.n : S.m;
+
+    $('ctlM').style.display = (S.mode === 'nn') ? 'none' : 'flex';
+    if (S.mode === 'nn') S.m = S.n;
+
+    // 组合模式没有 used，这个开关没意义，藏起来
+    const bw = $('bugWrap');
+    if (S.mode === 'comb') {
+      bw.style.display = 'none';
+      $('chkBug').checked = false;
+      S.noReset = false;
+    } else {
+      bw.style.display = 'flex';
+    }
+  }
+
+  /* ---------------- 模式切换 ---------------- */
+  const tabs = $('modeTabs').querySelectorAll('button');
+  Array.prototype.forEach.call(tabs, function (b) {
+    b.addEventListener('click', function () {
+      Array.prototype.forEach.call(tabs, function (x) { x.classList.remove('on'); });
+      b.classList.add('on');
+      S.mode = b.getAttribute('data-mode');
+      if (S.mode === 'nn') S.m = S.n;
+      if (S.mode === 'nm' && S.m === S.n) S.m = Math.max(1, S.n - 1);
+      if (S.mode === 'comb') { S.n = 5; S.m = 2; }
+      syncRange();
+      reset();
+    });
+  });
+
+  /* ---------------- 滑块 ---------------- */
+  $('rngN').addEventListener('input', function (e) {
+    S.n = Number(e.target.value);
+    if (S.m > S.n) S.m = S.n;
+    if (S.mode === 'nn') S.m = S.n;
+    syncRange();
+    reset();
+  });
+
+  $('rngM').addEventListener('input', function (e) {
+    S.m = Number(e.target.value);
+    if (S.m > S.n) S.m = S.n;
+    syncRange();
+    reset();
+  });
+
+  /* ---------------- 按钮 ---------------- */
+  $('btnPlay').addEventListener('click', function () {
+    if (S.playing) { stop(); return; }
+    play();
+  });
+  $('btnStep').addEventListener('click', function () { stop(); stepOnce(); });
+  $('btnReset').addEventListener('click', reset);
+  $('btnEnd').addEventListener('click', function () {
+    stop();
+    let guard = 0;
+    while (S.idx + 1 < S.events.length && guard < 20000) { stepOnce(); guard++; }
+    finish();
+  });
+
+  /* ---------------- 兜底开关：故意忘记回溯 ---------------- */
+  $('chkBug').addEventListener('change', function (e) {
+    S.noReset = e.target.checked;
+    reset();
+  });
+
+  /* ================= 调用栈演示：为什么 C(n,m) 不用回溯 ================= */
+  (function () {
+    const N = 4, M = 2;
+    const bodyEl = $('stackBody');
+    const narrEl = $('stackNarr');
+    let events = [], idx = -1, playing = false, timer = null;
+    const SPEED = 780;
+    const DEPTH_COLOR = ['#ff8a3d', '#2f7dfa', '#8b5cf6'];
+    const frameAt = [], infoAt = [];
+
+    function buildTrace() {
+      const ev = [];
+      const path = [];
+      let id = 0;
+      (function dfs(start, step, depth) {
+        ev.push({ t: 'call', start: start, step: step, depth: depth, id: id++ });
+        if (step === M) {
+          ev.push({ t: 'out', path: path.slice(), depth: depth });
+          ev.push({ t: 'ret', start: start, step: step, depth: depth });
+          return;
+        }
+        for (let i = start; i <= N - (M - step) + 1; i++) {
+          path.push(i);
+          dfs(i + 1, step + 1, depth + 1);
+          path.pop();
+        }
+        ev.push({ t: 'ret', start: start, step: step, depth: depth });
+      })(1, 0, 0);
+      return ev;
+    }
+
+    function say2(text, cls) {
+      narrEl.className = 'narrate' + (cls ? ' ' + cls : '');
+      narrEl.textContent = text;
+    }
+
+    function apply(ev) {
+      if (ev.t === 'call') {
+        const el = document.createElement('div');
+        el.className = 'frame';
+        el.style.marginLeft = (ev.depth * 42) + 'px';
+        el.style.borderLeftColor = DEPTH_COLOR[ev.depth] || '#c9d8ec';
+        el.style.borderLeftWidth = '5px';
+        el.innerHTML = '<span class="frame-lv">第 ' + ev.step + ' 层</span>' +
+                       '<span class="frame-start">start = ' + ev.start + '</span>' +
+                       '<span class="frame-say">从 ' + ev.start + ' 号开始试</span>';
+        bodyEl.appendChild(el);
+        frameAt[ev.depth] = el;
+        infoAt[ev.depth] = { start: ev.start, step: ev.step };
+        bodyEl.scrollTop = bodyEl.scrollHeight;
+        if (ev.depth === 0) {
+          say2('最外层 dfs(1, 0) 开始：从 1 号开始试，step = 0 表示一个都还没挑。');
+        } else {
+          say2('进入第 ' + ev.step + ' 层 dfs(start = ' + ev.start + ', step = ' + ev.step +
+               ')。这张写着 ' + ev.start + ' 的纸条是刚发的新纸条，和上面那层手里那张没关系。');
+        }
+      } else if (ev.t === 'out') {
+        const el = frameAt[ev.depth];
+        el.classList.add('got');
+        const chip = document.createElement('span');
+        chip.className = 'gchip';
+        chip.textContent = ev.path.join('-');
+        el.appendChild(chip);
+        bodyEl.scrollTop = bodyEl.scrollHeight;
+        say2('step 到了 ' + M + '，凑够 ' + M + ' 个数 → 输出答案 ' + ev.path.join(' ') + '，然后立刻 return。', 'ok');
+      } else {
+        const el = frameAt[ev.depth];
+        if (el) {
+          el.classList.add('ret');
+          const tag = document.createElement('span');
+          tag.className = 'frame-ret';
+          tag.textContent = 'return';
+          el.appendChild(tag);
+        }
+        const p = infoAt[ev.depth - 1];
+        if (ev.depth > 0 && p) {
+          const pel = frameAt[ev.depth - 1];
+          if (pel) {
+            pel.classList.add('flash');
+            setTimeout(function () { pel.classList.remove('flash'); }, 720);
+          }
+          say2('第 ' + ev.step + ' 层结束，它那张 start = ' + ev.start + ' 的纸条跟着这一层一起消失 → 回到上一层，' +
+               '上一层的 start 还是 ' + p.start + '，一个数字都没变。', 'back');
+        } else {
+          say2('最外层也返回了，整棵树走完。全程没有一行代码去"擦掉"什么 —— 因为压根就没有共用的黑板。', 'ok');
+        }
+      }
+    }
+
+    function step() {
+      if (idx + 1 >= events.length) { stop2(); return false; }
+      idx++;
+      apply(events[idx]);
+      if (idx + 1 >= events.length) { stop2(); return false; }
+      return true;
+    }
+
+    function stop2() {
+      playing = false;
+      if (timer) { clearInterval(timer); timer = null; }
+      const b = $('sPlay');
+      if (b) { b.textContent = '▶ 播放'; b.classList.remove('on'); }
+    }
+
+    function play() {
+      if (idx + 1 >= events.length) return;
+      playing = true;
+      $('sPlay').textContent = '⏸ 暂停';
+      $('sPlay').classList.add('on');
+      timer = setInterval(function () { if (!step()) stop2(); }, SPEED);
+    }
+
+    function reset2() {
+      stop2();
+      bodyEl.innerHTML = '';
+      events = buildTrace();
+      idx = -1;
+      frameAt.length = 0;
+      infoAt.length = 0;
+      say2('按「下一步」，看看每一层的 start 是不是各管各的');
+    }
+
+    $('sPlay').addEventListener('click', function () { if (playing) { stop2(); return; } play(); });
+    $('sStep').addEventListener('click', function () { stop2(); step(); });
+    $('sReset').addEventListener('click', reset2);
+
+    reset2();
+  })();
+
+  /* ---------------- 代码 tab ---------------- */
+  const ctabs = $('codeTabs').querySelectorAll('button');
+  Array.prototype.forEach.call(ctabs, function (b) {
+    b.addEventListener('click', function () {
+      Array.prototype.forEach.call(ctabs, function (x) { x.classList.remove('on'); });
+      b.classList.add('on');
+      ['p1', 'p2', 'p3', 'p4'].forEach(function (id) {
+        $(id).style.display = (id === b.getAttribute('data-pane')) ? 'block' : 'none';
+      });
+    });
+  });
+
+  /* ---------------- 复制 ---------------- */
+  Array.prototype.forEach.call(document.querySelectorAll('.copy'), function (btn) {
+    btn.addEventListener('click', function () {
+      const pane = $(btn.getAttribute('data-copy'));
+      const code = pane.querySelector('code').innerText;
+      const done = function () {
+        btn.textContent = '已复制 ✔';
+        setTimeout(function () { btn.textContent = '复制'; }, 1400);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(code).then(done, function () { fallback(code, done); });
+      } else { fallback(code, done); }
+    });
+  });
+
+  function fallback(text, cb) {
+    const ta = document.createElement('textarea');
+    ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); } catch (e) {}
+    document.body.removeChild(ta); cb();
+  }
+
+  /* ---------------- 启动 ---------------- */
+  syncRange();
+  reset();
+})();
+</script>
+</body>
+</html>
