@@ -1,0 +1,1329 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GESP 4 级编程题快查手册 · 小葵冲刺版 | Faruto</title>
+<meta name="description" content="GESP 4 级编程题占 50 分。按题型整理的可直接抄的 C++ 模板、碎片速查表、扣分点和考场时间轴，考前快速过一遍。">
+<link rel="canonical" href="https://www.faruto.com/gesp/gesp4-review.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="GESP 4 级编程题快查手册 · 小葵冲刺版">
+<meta property="og:description" content="2 道编程题 50 分，目标 1.5 道。按题型给的模板 + 碎片速查，考前 30 分钟能过一遍。">
+<style>
+  :root {
+    --ink: #172118;
+    --muted: #5d695f;
+    --paper: #f7f2e8;
+    --leaf: #1f7a4d;
+    --leaf-dark: #14513a;
+    --leaf-soft: #e4f0e7;
+    --chalk: #fffdf8;
+    --amber: #c8891c;
+    --amber-soft: #fbeed3;
+    --red: #b2402f;
+    --red-soft: #fae5e0;
+    --line: rgba(23, 33, 24, 0.14);
+    --mono: "Cascadia Code", "JetBrains Mono", Consolas, "SFMono-Regular", Menlo, monospace;
+    --sans: "Trebuchet MS", "Noto Sans SC", "Microsoft YaHei", system-ui, sans-serif;
+    --serif: "Palatino Linotype", "Book Antiqua", "Noto Serif SC", "Source Han Serif SC", serif;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    margin: 0;
+    color: var(--ink);
+    font-family: var(--serif);
+    line-height: 1.72;
+    background:
+      linear-gradient(90deg, rgba(31, 122, 77, 0.045) 1px, transparent 1px),
+      linear-gradient(0deg, rgba(31, 122, 77, 0.035) 1px, transparent 1px),
+      radial-gradient(circle at 12% 6%, rgba(200, 137, 28, 0.15), transparent 28%),
+      radial-gradient(circle at 92% 3%, rgba(31, 122, 77, 0.12), transparent 26%),
+      var(--paper);
+    background-size: 44px 44px, 44px 44px, auto, auto, auto;
+  }
+
+  a { color: inherit; text-decoration: none; }
+
+  .wrap { width: min(1180px, calc(100% - 32px)); margin: 0 auto; }
+
+  /* ---------- 顶栏 ---------- */
+  .topbar {
+    position: sticky; top: 0; z-index: 60;
+    background: rgba(247, 242, 232, 0.93);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .topbar-inner {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 14px; padding: 10px 0;
+  }
+
+  .brand { display: flex; align-items: baseline; gap: 9px; font-family: Georgia, serif; }
+  .brand strong { font-size: 19px; }
+  .brand span { font-family: var(--sans); font-size: 12.5px; color: var(--muted); }
+
+  .countdown {
+    display: flex; align-items: center; gap: 7px;
+    font-family: var(--sans); font-size: 13px; color: var(--leaf-dark);
+    background: var(--leaf-soft); border: 1px solid rgba(31, 122, 77, 0.22);
+    border-radius: 999px; padding: 6px 14px; white-space: nowrap;
+  }
+
+  .countdown b { font-size: 17px; font-variant-numeric: tabular-nums; }
+  .countdown.is-soon { background: var(--amber-soft); border-color: rgba(200, 137, 28, 0.34); color: #7d4f07; }
+
+  /* ---------- 布局：侧栏 + 正文 ---------- */
+  .shell {
+    display: grid;
+    grid-template-columns: 206px minmax(0, 1fr);
+    gap: 34px;
+    align-items: start;
+    padding: 22px 0 50px;
+  }
+
+  .side {
+    position: sticky; top: 64px;
+    font-family: var(--sans); font-size: 13px;
+    border-left: 1px solid var(--line);
+    padding-left: 14px;
+  }
+
+  .side p {
+    margin: 0 0 8px; font-size: 11px; letter-spacing: .13em;
+    text-transform: uppercase; color: var(--muted);
+  }
+
+  .side a {
+    display: block; padding: 5px 0; color: var(--leaf-dark);
+    border-radius: 6px; transition: color .15s ease, padding-left .15s ease;
+  }
+
+  .side a:hover { color: var(--leaf); padding-left: 4px; }
+  .side a.sub { padding-left: 10px; font-size: 12.3px; color: var(--muted); }
+  .side a.sub:hover { color: var(--leaf); }
+
+  /* ---------- Hero ---------- */
+  .hero { padding: 6px 0 30px; }
+
+  .eyebrow {
+    font-family: var(--sans); font-size: 11.5px; letter-spacing: .15em;
+    text-transform: uppercase; color: var(--amber); margin: 0 0 10px;
+  }
+
+  .hero h1 { font-size: clamp(26px, 3.6vw, 38px); line-height: 1.24; margin: 0 0 14px; }
+  .hero h1 em { font-style: normal; color: var(--leaf); }
+
+  .hero .lead { font-size: 16px; color: #3d4a40; margin: 0 0 22px; }
+
+  /* ---------- 得分账本 ---------- */
+  .ledger {
+    background: var(--chalk); border: 1px solid var(--line);
+    border-radius: 14px; overflow: hidden;
+    box-shadow: 0 12px 32px rgba(27, 44, 31, 0.07);
+  }
+
+  .table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  table { width: 100%; min-width: 520px; border-collapse: collapse; font-family: var(--sans); font-size: 13.8px; }
+
+  th, td { padding: 10px 14px; text-align: left; border-bottom: 1px solid var(--line); }
+  thead th { background: rgba(31, 122, 77, 0.07); font-size: 12.5px; color: var(--leaf-dark); }
+  tbody tr:last-child td { border-bottom: 0; }
+  td.num { font-variant-numeric: tabular-nums; }
+  tr.hl td { background: var(--amber-soft); font-weight: 600; }
+  tr.prog td { background: rgba(31, 122, 77, 0.06); }
+
+  .ledger-note {
+    padding: 12px 16px; font-size: 13.5px; color: #6b4708;
+    background: var(--amber-soft); border-top: 1px solid rgba(200, 137, 28, 0.22);
+  }
+
+  /* ---------- 区块 ---------- */
+  section { padding: 30px 0; border-top: 1px solid var(--line); }
+  .sec-head { margin-bottom: 20px; }
+  .sec-num {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 25px; height: 25px; border-radius: 7px;
+    background: var(--leaf); color: #fff; font-family: var(--sans);
+    font-size: 12.5px; font-weight: 700; margin-right: 8px; vertical-align: 3px;
+  }
+  .sec-head h2 { font-size: clamp(20px, 2.5vw, 25px); margin: 0 0 6px; display: inline; }
+  .sec-head > p { margin: 8px 0 0; color: var(--muted); font-size: 14.5px; }
+
+  /* ---------- 策略卡 ---------- */
+  .strategy { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 12px; }
+
+  .strategy article {
+    background: var(--chalk); border: 1px solid var(--line);
+    border-radius: 12px; padding: 15px 17px;
+    border-top: 3px solid var(--leaf);
+  }
+
+  .strategy article.warn { border-top-color: var(--red); }
+  .strategy article.note { border-top-color: var(--amber); }
+
+  .strategy h3 { margin: 0 0 6px; font-size: 15.5px; }
+  .strategy p { margin: 0 0 6px; font-size: 14px; color: #3d4a40; }
+  .strategy p:last-child { margin-bottom: 0; }
+  .strategy b { color: var(--leaf-dark); }
+
+  .timeline-strip {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: 8px; margin-top: 14px; font-family: var(--sans);
+  }
+
+  .timeline-strip div {
+    background: var(--chalk); border: 1px solid var(--line);
+    border-radius: 10px; padding: 10px 12px; text-align: center;
+  }
+
+  .timeline-strip span { display: block; font-size: 11.5px; color: var(--muted); }
+  .timeline-strip b { font-size: 15px; }
+
+  /* ---------- 题型卡 ---------- */
+  .type-card {
+    background: var(--chalk); border: 1px solid var(--line);
+    border-radius: 14px; padding: 16px 18px; margin-bottom: 14px;
+    scroll-margin-top: 72px;
+  }
+
+  .type-top { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  .type-top h3 { margin: 0; font-size: 18.5px; }
+  .type-top h3 .no {
+    font-family: var(--sans); font-size: 12px; font-weight: 500; color: var(--muted);
+    margin-right: 7px;
+  }
+
+  .stars { font-size: 12px; color: var(--amber); letter-spacing: 1px; white-space: nowrap; }
+
+  .type-card .scene { margin: 6px 0 10px; font-size: 14.2px; color: #3d4a40; }
+
+  .signal {
+    display: inline-block; font-family: var(--sans); font-size: 12px;
+    background: var(--leaf-soft); color: var(--leaf-dark);
+    border-radius: 6px; padding: 3px 9px; margin: 0 0 10px;
+  }
+
+  .signal b { font-weight: 700; }
+
+  pre {
+    margin: 0; overflow-x: auto;
+    background: #1d2621; color: #e8f0e9;
+    border-radius: 10px; padding: 14px 16px;
+    font-family: var(--mono); font-size: 12.9px; line-height: 1.6;
+    border: 1px solid rgba(0, 0, 0, 0.18);
+    tab-size: 4;
+  }
+
+  pre code { font-family: inherit; }
+
+  .care {
+    margin-top: 9px; font-size: 13.8px; color: #6b4708;
+    background: var(--amber-soft); border-radius: 8px; padding: 8px 12px;
+  }
+
+  .care b { color: #4d3305; }
+
+  .copy {
+    font-family: var(--sans); font-size: 11.5px; cursor: pointer;
+    border: 1px solid var(--line); background: var(--paper);
+    color: var(--leaf-dark); border-radius: 7px; padding: 4px 10px;
+    transition: all .15s ease; margin-top: 9px;
+  }
+
+  .copy:hover { border-color: var(--leaf); background: var(--leaf-soft); }
+  .copy.done { background: var(--leaf); color: #fff; border-color: var(--leaf); }
+
+  /* ---------- 碎片速查 ---------- */
+  .bits { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 8px; }
+
+  .bit {
+    background: var(--chalk); border: 1px solid var(--line);
+    border-radius: 9px; padding: 9px 12px;
+    display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap;
+    font-size: 13.5px;
+  }
+
+  .bit span:first-child { font-family: var(--sans); font-size: 12.5px; color: var(--muted); flex: none; }
+  .bit code {
+    font-family: var(--mono); font-size: 12.4px; background: rgba(23, 33, 24, 0.07);
+    border-radius: 5px; padding: 2px 7px; margin-left: auto;
+  }
+
+  /* ---------- 扣分点 ---------- */
+  .loss { display: grid; grid-template-columns: repeat(auto-fit, minmax(275px, 1fr)); gap: 10px; }
+
+  .loss article {
+    background: var(--chalk); border: 1px solid var(--line);
+    border-left: 4px solid var(--red); border-radius: 10px; padding: 12px 15px;
+  }
+
+  .loss h4 { margin: 0 0 4px; font-size: 14.8px; }
+  .loss p { margin: 0; font-size: 13.8px; color: #3d4a40; }
+
+  /* ---------- 易错点 ---------- */
+  .pit-grid { display: grid; gap: 8px; }
+
+  details.pit { background: var(--chalk); border: 1px solid var(--line); border-radius: 10px; }
+  details.pit[open] { border-color: rgba(31, 122, 77, 0.30); }
+
+  details.pit summary {
+    cursor: pointer; padding: 11px 15px; list-style: none;
+    display: flex; align-items: center; gap: 9px;
+    font-family: var(--sans); font-size: 14px; font-weight: 600;
+  }
+
+  details.pit summary::-webkit-details-marker { display: none; }
+  details.pit summary::before {
+    content: "+"; flex: none; width: 19px; height: 19px; border-radius: 5px;
+    background: var(--leaf-soft); color: var(--leaf-dark);
+    display: inline-flex; align-items: center; justify-content: center; font-size: 13px;
+  }
+  details.pit[open] summary::before { content: "−"; }
+
+  details.pit summary .cnt {
+    margin-left: auto; font-size: 11px; font-weight: 400; color: var(--red);
+    background: var(--red-soft); border-radius: 999px; padding: 2px 8px;
+  }
+
+  .pit-body { padding: 0 15px 14px 43px; font-size: 14px; }
+  .pit-body dl { margin: 0; display: grid; gap: 7px; }
+  .pit-body dt {
+    font-family: var(--sans); font-size: 11px; letter-spacing: .05em;
+    color: var(--muted); margin: 0;
+  }
+  .pit-body dd { margin: 0; }
+
+  .wrong-idea { color: #8d2e1f; background: var(--red-soft); border-radius: 6px; padding: 6px 10px; display: block; }
+  .right-idea { color: #10512e; background: var(--leaf-soft); border-radius: 6px; padding: 6px 10px; display: block; }
+  .memo { margin: 0; font-size: 13.6px; color: #6b4708; background: var(--amber-soft); border-radius: 6px; padding: 7px 10px; }
+  .memo b { color: #4d3305; }
+
+  .pit-body code, .bit code, .care code, .scene code {
+    font-family: var(--mono); font-size: 12.4px;
+    background: rgba(23, 33, 24, 0.07); border-radius: 5px; padding: 1px 6px;
+  }
+
+  /* ---------- 计划 ---------- */
+  .plan { display: grid; gap: 0; }
+
+  .day { display: grid; grid-template-columns: 88px 1fr; gap: 14px; padding: 11px 0; border-bottom: 1px dashed var(--line); }
+  .day:last-child { border-bottom: 0; }
+  .day .when { font-family: var(--sans); font-size: 12.5px; color: var(--leaf-dark); }
+  .day .when b { display: block; font-size: 15.5px; color: var(--ink); }
+  .day .when i { font-style: normal; color: var(--muted); font-size: 11.5px; }
+  .day .what { font-size: 14.2px; }
+  .day .what strong { display: block; margin-bottom: 1px; }
+  .day .what span { color: var(--muted); font-size: 13.3px; }
+  .day.key { background: var(--amber-soft); border-radius: 9px; padding: 11px 11px; }
+
+  /* ---------- 清单 ---------- */
+  .checklist { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 7px; }
+
+  .checklist label {
+    display: flex; align-items: flex-start; gap: 9px;
+    background: var(--chalk); border: 1px solid var(--line);
+    border-radius: 9px; padding: 10px 13px; font-size: 13.8px;
+    cursor: pointer;
+  }
+
+  .checklist input { margin: 4px 0 0; width: 15px; height: 15px; accent-color: var(--leaf); flex: none; }
+  .checklist input:checked + span { color: var(--muted); text-decoration: line-through; }
+
+  /* ---------- 链接 ---------- */
+  .links { display: grid; grid-template-columns: repeat(auto-fit, minmax(215px, 1fr)); gap: 9px; }
+
+  .links a {
+    background: var(--chalk); border: 1px solid var(--line);
+    border-radius: 10px; padding: 12px 14px; display: block;
+    transition: transform .15s ease, border-color .15s ease, box-shadow .15s ease;
+  }
+
+  .links a:hover {
+    transform: translateY(-2px); border-color: rgba(31, 122, 77, 0.34);
+    box-shadow: 0 10px 24px rgba(27, 44, 31, 0.09);
+  }
+
+  .links b { display: block; font-size: 14.5px; margin-bottom: 1px; }
+  .links span { font-size: 12.6px; color: var(--muted); }
+
+  footer {
+    border-top: 1px solid var(--line); padding: 20px 0 42px;
+    font-family: var(--sans); font-size: 12.6px; color: var(--muted);
+    display: flex; flex-wrap: wrap; gap: 8px; justify-content: space-between;
+  }
+
+  @media (max-width: 900px) {
+    .shell { grid-template-columns: minmax(0, 1fr); gap: 0; }
+    .side { display: none; }
+  }
+
+  @media (max-width: 640px) {
+    .brand span { display: none; }
+    .timeline-strip { grid-template-columns: repeat(2, 1fr); }
+    .day { grid-template-columns: 72px 1fr; gap: 9px; }
+    .pit-body { padding-left: 15px; }
+    pre { font-size: 12.1px; padding: 12px 13px; }
+    section { padding: 24px 0; }
+    th, td { padding: 8px 10px; }
+    table { font-size: 12.8px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <div class="topbar-inner">
+      <a class="brand" href="/gesp.html">
+        <strong>GESP 4 级编程题快查</strong>
+        <span>小葵冲刺版 · 12.26 应考</span>
+      </a>
+      <div class="countdown" id="countdown">
+        <span>距考试</span><b id="days">—</b><span>天</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="shell">
+
+    <aside class="side" aria-label="目录">
+      <p>目录</p>
+      <a href="#ledger">得分账本</a>
+      <a href="#strategy">两道题的拿分路线</a>
+      <a href="#handbook">编程题快查手册</a>
+      <a class="sub" href="#t1">1 数组统计</a>
+      <a class="sub" href="#t2">2 排序输出</a>
+      <a class="sub" href="#t3">3 结构体排序</a>
+      <a class="sub" href="#t4">4 二维邻域</a>
+      <a class="sub" href="#t5">5 字符串处理</a>
+      <a class="sub" href="#t6">6 模拟过程</a>
+      <a class="sub" href="#t7">7 递推</a>
+      <a class="sub" href="#t8">8 计数数组</a>
+      <a class="sub" href="#t9">9 查找二分</a>
+      <a class="sub" href="#t10">10 前缀和</a>
+      <a class="sub" href="#t11">11 双指针合并</a>
+      <a class="sub" href="#t12">12 文件读写</a>
+      <a href="#bits">碎片速查表</a>
+      <a href="#loss">12 个扣分点</a>
+      <a href="#pitfalls">客观题易错点</a>
+      <a href="#plan">12 天计划</a>
+      <a href="#checklist">考场清单</a>
+      <a href="#more">相关专题</a>
+    </aside>
+
+    <main>
+
+      <section class="hero">
+        <p class="eyebrow">Level 4 · 编程题 50 分 · 2026-12-26</p>
+        <h1>两道编程题，<em>才是过线的关键</em></h1>
+        <p class="lead">
+          GESP 4 级满分 100，60 分及格。客观题 50 分，编程题 50 分——编程题占了一半，而且它是「会写就全拿、不会就全丢」的题。这份手册按题型整理成可直接抄的模板，考前 30 分钟能从头翻到尾。
+        </p>
+
+        <div class="ledger" id="ledger">
+          <div class="table-scroll">
+          <table>
+            <thead>
+              <tr><th>部分</th><th class="num">题数</th><th class="num">每题</th><th class="num">小计</th><th class="num">目标分</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>单选题</td><td class="num">15</td><td class="num">2</td><td class="num">30</td><td class="num">24</td></tr>
+              <tr><td>判断题</td><td class="num">10</td><td class="num">2</td><td class="num">20</td><td class="num">14</td></tr>
+              <tr class="prog"><td>编程题</td><td class="num">2</td><td class="num">25</td><td class="num">50</td><td class="num">37.5</td></tr>
+              <tr class="hl"><td>合计</td><td class="num">—</td><td class="num">—</td><td class="num">100</td><td class="num">75.5</td></tr>
+            </tbody>
+          </table>
+          </div>
+          <p class="ledger-note">
+            <b>这张表的算法：</b>编程题对 1.5 道 = 37.5 分，客观题拿 38 分，总分 75.5，稳过 60 线。反过来说——如果编程题只对 1 道（25 分），客观题就必须拿 35 分以上才刚好 60，容错空间几乎为零。<b>所以两道编程题至少要吃下 1.5 道。</b>
+          </p>
+        </div>
+      </section>
+
+      <section id="strategy">
+        <div class="sec-head">
+          <span class="sec-num">1</span><h2>两道题的拿分路线</h2>
+          <p>考试 120 分钟。别把时间平均分给两种题，编程题只有写完才有分，客观题蒙也有 25% 概率。</p>
+        </div>
+
+        <div class="strategy">
+          <article>
+            <h3>第一题：走满分路线</h3>
+            <p>第一题通常是<b>简单模拟 / 数组统计 / 排序</b>，是保命题。</p>
+            <p>做法：读完题先把骨架敲进去 → 写输入输出 → 跑样例 → 再补逻辑。宁可多花 10 分钟检查，也不能丢。</p>
+          </article>
+          <article class="warn">
+            <h3>第二题：走阶梯路线</h3>
+            <p>第二题会难一些，但<b>部分分也是分</b>。</p>
+            <p>先把「暴力能过小数据」的版本交上去，拿到部分分；再考虑优化。别一上来就想最优解，最后时间不够交白卷。</p>
+          </article>
+          <article class="note">
+            <h3>时间怎么切</h3>
+            <p>客观题 <b>25～30 分钟</b> 做完（不会的先标记，别死磕）。</p>
+            <p>编程题留 <b>75 分钟</b>：第一题 30 分钟，第二题 35 分钟，最后 10 分钟检查格式。</p>
+          </article>
+        </div>
+
+        <div class="timeline-strip">
+          <div><span>0 — 30 分钟</span><b>客观题</b></div>
+          <div><span>30 — 60 分钟</span><b>编程第一题</b></div>
+          <div><span>60 — 105 分钟</span><b>编程第二题</b></div>
+          <div><span>105 — 120 分钟</span><b>检查格式</b></div>
+        </div>
+      </section>
+
+      <section id="handbook">
+        <div class="sec-head">
+          <span class="sec-num">2</span><h2>编程题快查手册：按题型抄模板</h2>
+          <p>12 个高频题型，从「题目长什么样」到「代码怎么写」再到「哪里会翻车」。看懂一题就能套一类。星星越多，4 级出现得越频繁。</p>
+        </div>
+
+        <article class="type-card" id="t1">
+          <div class="type-top">
+            <h3><span class="no">题型 1</span>数组统计：求和 / 最值 / 计数</h3>
+            <div class="stars">★★★</div>
+          </div>
+          <p class="scene">「给出 n 个数，求它们的和 / 最大值 / 有多少个满足条件的数。」——这是 4 级最基础也最常出现的一类，几乎是其他题的地基。</p>
+          <p class="signal"><b>看到这些词就用：</b>求和、平均、最大、最小、有多少个、不超过、偶数、倍数</p>
+<pre><code>#include &lt;iostream&gt;
+using namespace std;
+
+const int N = 1005;      // 永远比题目上限大一点
+int n, a[N];
+
+int main() {
+    cin &gt;&gt; n;
+    for (int i = 0; i &lt; n; i++) cin &gt;&gt; a[i];
+
+    long long sum = 0;   // 求和用 long long
+    int mx = a[0], mn = a[0];
+    int cnt = 0;
+
+    for (int i = 0; i &lt; n; i++) {
+        sum += a[i];
+        if (a[i] &gt; mx) mx = a[i];
+        if (a[i] &lt; mn) mn = a[i];
+        if (a[i] % 2 == 0) cnt++;      // 换成你的判断条件
+    }
+
+    cout &lt;&lt; sum &lt;&lt; " " &lt;&lt; mx &lt;&lt; " " &lt;&lt; mn &lt;&lt; " " &lt;&lt; cnt &lt;&lt; endl;
+    return 0;
+}</code></pre>
+          <p class="care"><b>翻车点：</b>① <code>mx</code> 必须用 <code>a[0]</code> 初始化，写 0 会让全是负数的数据算错；② 求和用 <code>int</code> 会溢出，1000 个 100 万就爆了；③ 数组开在 <code>main</code> 外面，别开在里面。</p>
+          <button class="copy" type="button">复制代码</button>
+        </article>
+
+        <article class="type-card" id="t2">
+          <div class="type-top">
+            <h3><span class="no">题型 2</span>排序输出：从小到大 / 从大到小</h3>
+            <div class="stars">★★★</div>
+          </div>
+          <p class="scene">「把 n 个数排序后输出」「输出前三名」「去掉重复的再排序」。4 级只考冒泡、选择、插入三种，用 <code>sort</code> 也行，但有的题会要求你手写某一种。</p>
+          <p class="signal"><b>看到这些词就用：</b>排序、从小到大、从大到小、排名、第 k 大</p>
+<pre><code>#include &lt;iostream&gt;
+#include &lt;algorithm&gt;     // sort 和 swap 都在这里
+using namespace std;
+
+int n, a[1005];
+
+int main() {
+    cin &gt;&gt; n;
+    for (int i = 0; i &lt; n; i++) cin &gt;&gt; a[i];
+
+    // 写法一：冒泡（题目要求手写时用）
+    for (int i = 0; i &lt; n - 1; i++)
+        for (int j = 0; j &lt; n - 1 - i; j++)
+            if (a[j] &gt; a[j + 1]) swap(a[j], a[j + 1]);
+
+    // 写法二：直接调用（题目不限制时更快）
+    // sort(a, a + n);              // 升序
+    // sort(a, a + n, greater&lt;int&gt;()); // 降序
+
+    for (int i = 0; i &lt; n; i++) cout &lt;&lt; a[i] &lt;&lt; " ";
+    cout &lt;&lt; endl;
+    return 0;
+}</code></pre>
+          <p class="care"><b>翻车点：</b>① 冒泡内层是 <code>j &lt; n - 1 - i</code>，写成 <code>j &lt; n - i</code> 会越界；② 降序不是改 <code>&gt;</code> 为 <code>&lt;</code> 就完事，要整组想清楚；③ 输出末尾空格一般可以，但样例要求严格时最后一格不要带空格。</p>
+          <button class="copy" type="button">复制代码</button>
+        </article>
+
+        <article class="type-card" id="t3">
+          <div class="type-top">
+            <h3><span class="no">题型 3</span>结构体 + 多关键字排序</h3>
+            <div class="stars">★★★</div>
+          </div>
+          <p class="scene">「每个学生有学号和成绩，按成绩从高到低排，成绩相同按学号从小到大。」——一句话里出现两个排序条件，就用这个模板。</p>
+          <p class="signal"><b>看到这些词就用：</b>每个……有……、按……排序、相同则按……、排名、名单</p>
+<pre><code>#include &lt;iostream&gt;
+#include &lt;algorithm&gt;
+using namespace std;
+
+struct Stu {
+    int id;
+    int score;
+};
+
+Stu s[105];
+
+// 返回 true 表示 x 应该排在 y 前面
+bool cmp(const Stu &amp;x, const Stu &amp;y) {
+    if (x.score != y.score) return x.score &gt; y.score;  // 分高的在前
+    return x.id &lt; y.id;                                 // 同分学号小的在前
+}
+
+int main() {
+    int n;
+    cin &gt;&gt; n;
+    for (int i = 0; i &lt; n; i++) cin &gt;&gt; s[i].id &gt;&gt; s[i].score;
+
+    sort(s, s + n, cmp);
+
+    for (int i = 0; i &lt; n; i++)
+        cout &lt;&lt; s[i].id &lt;&lt; " " &lt;&lt; s[i].score &lt;&lt; endl;
+    return 0;
+}</code></pre>
+          <p class="care"><b>翻车点：</b>① <code>cmp</code> 里第一个条件千万不能写成 <code>if (x.score &gt; y.score) return true;</code> 然后直接 <code>return x.id &lt; y.id;</code>——分相同的分支要显式判断；② <code>sort(s, s + n, cmp)</code> 的区间是左闭右开，别写 <code>s + n + 1</code>；③ 结构体数组开在全局。</p>
+          <button class="copy" type="button">复制代码</button>
+        </article>
+
+        <article class="type-card" id="t4">
+          <div class="type-top">
+            <h3><span class="no">题型 4</span>二维数组 + 邻域计数（扫雷类）</h3>
+            <div class="stars">★★★</div>
+          </div>
+          <p class="scene">「给一个 n 行 m 列的 0/1 矩阵，统计每个格子周围有几个 1。」——方向数组能把 8 个 <code>if</code> 压成 3 行，别一个个手写。</p>
+          <p class="signal"><b>看到这些词就用：</b>n 行 m 列、矩阵、周围、相邻、上下左右、八个方向、扫雷、地图</p>
+<pre><code>#include &lt;iostream&gt;
+using namespace std;
+
+int n, m;
+int a[105][105];
+
+// 8 个方向：左上 上 右上 左 右 左下 下 右下
+int dx[8] = {-1, -1, -1, 0, 0, 1, 1, 1};
+int dy[8] = {-1, 0, 1, -1, 1, -1, 0, 1};
+
+int main() {
+    cin &gt;&gt; n &gt;&gt; m;
+    for (int i = 0; i &lt; n; i++)
+        for (int j = 0; j &lt; m; j++)
+            cin &gt;&gt; a[i][j];
+
+    for (int i = 0; i &lt; n; i++) {
+        for (int j = 0; j &lt; m; j++) {
+            int cnt = 0;
+            for (int d = 0; d &lt; 8; d++) {
+                int ni = i + dx[d];
+                int nj = j + dy[d];
+                if (ni &gt;= 0 &amp;&amp; ni &lt; n &amp;&amp; nj &gt;= 0 &amp;&amp; nj &lt; m &amp;&amp; a[ni][nj] == 1)
+                    cnt++;
+            }
+            cout &lt;&lt; cnt &lt;&lt; " ";
+        }
+        cout &lt;&lt; endl;
+    }
+    return 0;
+}</code></pre>
+          <p class="care"><b>翻车点：</b>① 边界四个条件必须写全，少一个就会读到下一行；② 只要上下左右就把 <code>d &lt; 8</code> 改成 <code>d &lt; 4</code>，并把 dx/dy 换成 4 个方向；③ 行和列的下标别写反，<code>a[i][j]</code> 的 i 是行。</p>
+          <button class="copy" type="button">复制代码</button>
+        </article>
+
+        <article class="type-card" id="t5">
+          <div class="type-top">
+            <h3><span class="no">题型 5</span>字符串处理：统计 / 反转 / 判断</h3>
+            <div class="stars">★★</div>
+          </div>
+          <p class="scene">「给定一个字符串，统计其中大写字母 / 数字 / 某个字符的个数」「判断是不是回文」。4 级只考基础遍历，不需要复杂函数。</p>
+          <p class="signal"><b>看到这些词就用：</b>字符串、单词、字母、数字字符、回文、反转、大小写</p>
+<pre><code>#include &lt;iostream&gt;
+#include &lt;cstring&gt;
+using namespace std;
+
+char s[1005];
+
+int main() {
+    cin &gt;&gt; s;                      // 读到空格或换行为止
+    int len = strlen(s);
+
+    int upper = 0, digit = 0;
+    for (int i = 0; i &lt; len; i++) {
+        if (s[i] &gt;= 'A' &amp;&amp; s[i] &lt;= 'Z') upper++;
+        if (s[i] &gt;= '0' &amp;&amp; s[i] &lt;= '9') digit++;
+    }
+
+    // 反转
+    for (int i = 0; i &lt; len / 2; i++) {
+        char t = s[i];
+        s[i] = s[len - 1 - i];
+        s[len - 1 - i] = t;
+    }
+
+    cout &lt;&lt; upper &lt;&lt; " " &lt;&lt; digit &lt;&lt; " " &lt;&lt; s &lt;&lt; endl;
+    return 0;
+}</code></pre>
+          <p class="care"><b>翻车点：</b>① <code>cin &gt;&gt; s</code> 读到空格就停，题目要整行就得用 <code>getline(cin, line)</code>；② 前面刚用过 <code>cin &gt;&gt; n</code> 再 <code>getline</code>，会读到空串，要加 <code>cin.ignore()</code>；③ 反转只循环到 <code>len / 2</code>，写 <code>len</code> 会转回来。</p>
+          <button class="copy" type="button">复制代码</button>
+        </article>
+
+        <article class="type-card" id="t6">
+          <div class="type-top">
+            <h3><span class="no">题型 6</span>模拟过程：按规则一步步走</h3>
+            <div class="stars">★★</div>
+          </div>
+          <p class="scene">「蜗牛白天爬 3 米晚上滑 1 米，第几天爬出井口」「按规则报数，报到 3 的倍数跳过」。这类题没有公式，就是把规则翻译成循环。</p>
+          <p class="signal"><b>看到这些词就用：</b>第几天、经过多少轮、每次、如果……就、直到、过程</p>
+<pre><code>#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int n;
+    cin &gt;&gt; n;              // 井深
+
+    int pos = 0;           // 当前位置
+    int day = 0;
+
+    while (true) {
+        day++;
+        pos += 3;          // 白天爬 3
+        if (pos &gt;= n) break;   // 爬出去了
+        pos -= 1;          // 晚上滑 1
+    }
+
+    cout &lt;&lt; day &lt;&lt; endl;
+    return 0;
+}</code></pre>
+          <p class="care"><b>翻车点：</b>① 判断「爬出去了」要放在滑落<b>之前</b>，顺序反了答案差一天；② <code>while (true)</code> 一定要有 <code>break</code> 条件，别写成死循环；③ 天数是先加还是后加，跟着题目走。</p>
+          <button class="copy" type="button">复制代码</button>
+        </article>
+
+        <article class="type-card" id="t7">
+          <div class="type-top">
+            <h3><span class="no">题型 7</span>递推：后一项依赖前几项</h3>
+            <div class="stars">★★</div>
+          </div>
+          <p class="scene">「斐波那契数列」「爬楼梯，每次 1 阶或 2 阶，有多少种走法」「兔子繁殖」。特点是一句话就能写出递推式。</p>
+          <p class="signal"><b>看到这些词就用：</b>斐波那契、爬楼梯、方案数、第 n 项、每一项等于</p>
+<pre><code>#include &lt;iostream&gt;
+using namespace std;
+
+long long f[105];        // 一定用 long long
+
+int main() {
+    int n;
+    cin &gt;&gt; n;
+
+    f[1] = 1;
+    f[2] = 2;
+    for (int i = 3; i &lt;= n; i++)
+        f[i] = f[i - 1] + f[i - 2];
+
+    cout &lt;&lt; f[n] &lt;&lt; endl;
+    return 0;
+}</code></pre>
+          <p class="care"><b>翻车点：</b>① 用 <code>int</code> 到第 47 项就变成负数；② 初始值 <code>f[1] f[2]</code> 要按题目给的数列定，别照抄；③ n = 1 或 2 时循环进不去，要保证初始值就是答案。</p>
+          <button class="copy" type="button">复制代码</button>
+        </article>
+
+        <article class="type-card" id="t8">
+          <div class="type-top">
+            <h3><span class="no">题型 8</span>计数数组（桶）：统计出现次数</h3>
+            <div class="stars">★★</div>
+          </div>
+          <p class="scene">「统计每个数字出现了几次」「找出出现次数最多的数」「去重后按顺序输出」。当数据范围不大（比如 0～1000）时，用数组当下标直接计数，比排序简单。</p>
+          <p class="signal"><b>看到这些词就用：</b>出现次数、频率、最多、去重、统计每种、排名</p>
+<pre><code>#include &lt;iostream&gt;
+using namespace std;
+
+int cnt[1005];          // cnt[v] = 数值 v 出现了几次
+
+int main() {
+    int n;
+    cin &gt;&gt; n;
+
+    for (int i = 0; i &lt; n; i++) {
+        int x;
+        cin &gt;&gt; x;
+        cnt[x]++;
+    }
+
+    // 从小到大输出去重后的结果
+    for (int v = 0; v &lt;= 1000; v++)
+        if (cnt[v] &gt; 0) cout &lt;&lt; v &lt;&lt; " ";
+
+    // 找出现次数最多的数
+    int best = 0;
+    for (int v = 0; v &lt;= 1000; v++)
+        if (cnt[v] &gt; cnt[best]) best = v;
+    cout &lt;&lt; endl &lt;&lt; best &lt;&lt; endl;
+
+    return 0;
+}</code></pre>
+          <p class="care"><b>翻车点：</b>① 数组大小要覆盖数据最大值，题目说数值 ≤ 1000 就开 1005；② 全局数组自动为 0，写在 <code>main</code> 里要手动 <code>= {0}</code>；③ 输出循环范围是「数值范围」不是 <code>n</code>，别混。</p>
+          <button class="copy" type="button">复制代码</button>
+        </article>
+
+        <article class="type-card" id="t9">
+          <div class="type-top">
+            <h3><span class="no">题型 9</span>查找：顺序查找 / 二分查找</h3>
+            <div class="stars">★★</div>
+          </div>
+          <p class="scene">「在数组里找某个数第一次出现的位置」「在有序数组里查这个数在不在」。数据小用顺序查找，题目强调「已排序」或者数据很大就用二分。</p>
+          <p class="signal"><b>看到这些词就用：</b>查找、是否存在、第几个位置、有序数组、二分</p>
+<pre><code>#include &lt;iostream&gt;
+using namespace std;
+
+int n, a[1005];
+
+int main() {
+    int x;
+    cin &gt;&gt; n &gt;&gt; x;
+    for (int i = 0; i &lt; n; i++) cin &gt;&gt; a[i];
+
+    // 顺序查找：不要求有序
+    int pos = -1;
+    for (int i = 0; i &lt; n; i++) {
+        if (a[i] == x) { pos = i; break; }
+    }
+
+    // 二分查找：数组必须已经从小到大排好
+    int L = 0, R = n - 1, ans = -1;
+    while (L &lt;= R) {
+        int mid = (L + R) / 2;
+        if (a[mid] == x) { ans = mid; break; }
+        else if (a[mid] &lt; x) L = mid + 1;
+        else R = mid - 1;
+    }
+
+    cout &lt;&lt; pos &lt;&lt; " " &lt;&lt; ans &lt;&lt; endl;
+    return 0;
+}</code></pre>
+          <p class="care"><b>翻车点：</b>① 二分前必须排序，没排序直接用答案是错的；② 循环条件是 <code>L &lt;= R</code> 不是 <code>L &lt; R</code>，写错了会漏掉最后一个；③ <code>mid</code> 用 <code>(L + R) / 2</code> 就够，别写成 <code>mid + 1</code> 之外的花样。</p>
+          <button class="copy" type="button">复制代码</button>
+        </article>
+
+        <article class="type-card" id="t10">
+          <div class="type-top">
+            <h3><span class="no">题型 10</span>前缀和：多次问区间和</h3>
+            <div class="stars">★</div>
+          </div>
+          <p class="scene">「给 n 个数，再有 m 次询问，每次问第 l 个到第 r 个的和」。如果每次都用循环加一遍，m 大了会超时；预处理一次前缀和，每次 O(1) 出答案。</p>
+          <p class="signal"><b>看到这些词就用：</b>区间和、第 l 到第 r、多次询问、连续一段</p>
+<pre><code>#include &lt;iostream&gt;
+using namespace std;
+
+int n, m;
+long long a[1005];
+long long pre[1005];      // pre[i] = a[1] + a[2] + ... + a[i]
+
+int main() {
+    cin &gt;&gt; n &gt;&gt; m;
+    for (int i = 1; i &lt;= n; i++) cin &gt;&gt; a[i];
+
+    for (int i = 1; i &lt;= n; i++)
+        pre[i] = pre[i - 1] + a[i];
+
+    for (int k = 1; k &lt;= m; k++) {
+        int l, r;
+        cin &gt;&gt; l &gt;&gt; r;
+        cout &lt;&lt; pre[r] - pre[l - 1] &lt;&lt; endl;   // 关键：减 l-1
+    }
+
+    return 0;
+}</code></pre>
+          <p class="care"><b>翻车点：</b>① 下标从 1 开始，<code>pre[0] = 0</code> 是哨兵，这样 <code>l = 1</code> 也不越界；② 一定要减 <code>pre[l - 1]</code>，写 <code>pre[l]</code> 会把第 l 个也多算进去；③ 前缀和数组用 <code>long long</code>。</p>
+          <button class="copy" type="button">复制代码</button>
+        </article>
+
+        <article class="type-card" id="t11">
+          <div class="type-top">
+            <h3><span class="no">题型 11</span>双指针：合并两个有序数组</h3>
+            <div class="stars">★</div>
+          </div>
+          <p class="scene">「把两个已经排好序的数组合并成一个有序数组，重复的只留一个」。两个指针各管一个数组，谁小先输出谁。</p>
+          <p class="signal"><b>看到这些词就用：</b>两个数组、合并、有序、去重、交集、并集</p>
+<pre><code>#include &lt;iostream&gt;
+using namespace std;
+
+int n, m;
+int a[505], b[505];
+
+int main() {
+    cin &gt;&gt; n &gt;&gt; m;
+    for (int i = 0; i &lt; n; i++) cin &gt;&gt; a[i];
+    for (int j = 0; j &lt; m; j++) cin &gt;&gt; b[j];
+
+    int i = 0, j = 0;
+    while (i &lt; n &amp;&amp; j &lt; m) {
+        if (a[i] &lt; b[j])      cout &lt;&lt; a[i++] &lt;&lt; " ";
+        else if (a[i] &gt; b[j])  cout &lt;&lt; b[j++] &lt;&lt; " ";
+        else { cout &lt;&lt; a[i] &lt;&lt; " "; i++; j++; }   // 相等只输出一个
+    }
+    while (i &lt; n) cout &lt;&lt; a[i++] &lt;&lt; " ";
+    while (j &lt; m) cout &lt;&lt; b[j++] &lt;&lt; " ";
+    cout &lt;&lt; endl;
+
+    return 0;
+}</code></pre>
+          <p class="care"><b>翻车点：</b>① 两个数组都必须<b>已经有序</b>，没排序要先用 <code>sort</code>；② 主循环结束后一定有「谁先走完」的情况，两个 <code>while</code> 收尾不能漏；③ 去重是「相等时只输出一次并且两个都往前走」，别只走一个。</p>
+          <button class="copy" type="button">复制代码</button>
+        </article>
+
+        <article class="type-card" id="t12">
+          <div class="type-top">
+            <h3><span class="no">题型 12</span>文件读写：题目要求读文件写文件</h3>
+            <div class="stars">★★</div>
+          </div>
+          <p class="scene">题干里出现「文件名为 xxx.in / xxx.out」「从文件读入」时，必须真的打开文件，否则本地看着对、评测直接 0 分。最省事的办法是 <code>freopen</code>，代码其他部分一个字都不用改。</p>
+          <p class="signal"><b>看到这些词就用：</b>读入文件、输出到文件、xxx.in、xxx.out、数据文件</p>
+<pre><code>#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    // 两行搞定，文件名换成题目给的
+    freopen("data.in", "r", stdin);     // 之后 cin 都从这个文件读
+    freopen("data.out", "w", stdout);   // 之后 cout 都写进这个文件
+
+    int n;
+    cin &gt;&gt; n;
+    cout &lt;&lt; n * 2 &lt;&lt; endl;
+
+    fclose(stdin);
+    fclose(stdout);
+    return 0;
+}</code></pre>
+          <p class="care"><b>翻车点：</b>① 文件名一字不能差，<code>data.in</code> 和 <code>input.in</code> 是两个文件；② <code>"w"</code> 会清空原文件，要追加才用 <code>"a"</code>；③ 交卷前本地建一个同名 <code>.in</code> 文件测一遍，确认读得到。</p>
+          <button class="copy" type="button">复制代码</button>
+        </article>
+
+      </section>
+
+      <section id="bits">
+        <div class="sec-head">
+          <span class="sec-num">3</span><h2>碎片速查表：写不下去时扫一眼</h2>
+          <p>这些不是完整模板，是「突然想不起来怎么写」的那一行。左边是想干什么，右边是直接抄的代码。</p>
+        </div>
+
+        <div class="bits">
+          <div class="bit"><span>读 n 个数</span><code>for (int i = 0; i &lt; n; i++) cin &gt;&gt; a[i];</code></div>
+          <div class="bit"><span>读一整行</span><code>getline(cin, s);</code></div>
+          <div class="bit"><span>读前吃掉换行</span><code>cin.ignore();</code></div>
+          <div class="bit"><span>保留两位小数</span><code>fixed &lt;&lt; setprecision(2)</code></div>
+          <div class="bit"><span>四舍五入取整</span><code>int r = (int)(x + 0.5);</code></div>
+          <div class="bit"><span>交换两个数</span><code>swap(a, b);</code></div>
+          <div class="bit"><span>数组清零</span><code>memset(a, 0, sizeof(a));</code></div>
+          <div class="bit"><span>字符转数字</span><code>int d = s[i] - '0';</code></div>
+          <div class="bit"><span>数字转字符</span><code>char c = d + '0';</code></div>
+          <div class="bit"><span>转大写 / 小写</span><code>toupper(c) / tolower(c)</code></div>
+          <div class="bit"><span>字符串长度</span><code>strlen(s) / s.size()</code></div>
+          <div class="bit"><span>绝对值</span><code>abs(x)</code></div>
+          <div class="bit"><span>向上取整除法</span><code>(n + m - 1) / m</code></div>
+          <div class="bit"><span>取个位</span><code>x % 10</code></div>
+          <div class="bit"><span>取十位</span><code>x / 10 % 10</code></div>
+          <div class="bit"><span>判断闰年</span><code>(y % 4 == 0 &amp;&amp; y % 100 != 0) || y % 400 == 0</code></div>
+          <div class="bit"><span>最大公约数</span><code>辗转相除 while (b) { t = a % b; a = b; b = t; }</code></div>
+          <div class="bit"><span>判断质数</span><code>for (i = 2; i * i &lt;= x; i++) if (x % i == 0) 合数</code></div>
+          <div class="bit"><span>数组整体逆序</span><code>reverse(a, a + n);</code></div>
+          <div class="bit"><span>string 拼接</span><code>s = s + c; / s += c;</code></div>
+        </div>
+
+        <p class="care" style="margin-top:14px"><b>头文件别忘：</b><code>&lt;iostream&gt;</code> 负责输入输出；<code>&lt;algorithm&gt;</code> 给 <code>sort / swap / reverse</code>；<code>&lt;cstring&gt;</code> 给 <code>strlen / memset</code>；<code>&lt;iomanip&gt;</code> 给 <code>setprecision</code>。<b>少一个头文件，编译器就报「找不到函数」。</b></p>
+      </section>
+
+      <section id="loss">
+        <div class="sec-head">
+          <span class="sec-num">4</span><h2>12 个扣分点：会做也可能丢分</h2>
+          <p>这一节比模板更重要。上次没过，很可能不是「不会」，而是「会但写错」。写完代码逐条扫一遍。</p>
+        </div>
+
+        <div class="loss">
+        <article>
+          <h4>① 数组开太小</h4>
+          <p>题目说 n ≤ 1000，就开 1005。开正好 1000 时，循环写 <code>i &lt;= n</code> 就会越界，本地样例还不一定报错。</p>
+        </article>
+        <article>
+          <h4>② 多组数据没清零</h4>
+          <p>如果有多组测试，每组开始前要把 <code>sum</code>、<code>cnt</code>、数组全部归零，否则上一组的结果会累加进来。</p>
+        </article>
+        <article>
+          <h4>③ 输出格式差一格</h4>
+          <p>样例里数字之间是空格还是换行，必须完全一致。交卷前逐字对着样例比。</p>
+        </article>
+        <article>
+          <h4>④ 该 long long 用了 int</h4>
+          <p><code>int</code> 最大约 21 亿。求和、阶乘、递推、斐波那契，一律 <code>long long</code>。</p>
+        </article>
+        <article>
+          <h4>⑤ 循环边界写错</h4>
+          <p><code>i &lt; n</code> 才对。<code>i &lt;= n</code> 多读一个，冒泡内层 <code>j &lt; n - 1 - i</code> 写成 <code>j &lt; n - i</code> 会越界。</p>
+        </article>
+        <article>
+          <h4>⑥ 数组忘了开在全局</h4>
+          <p>开在 <code>main</code> 里的数组不会自动清零，而且大数组会爆栈。全部开到全局。</p>
+        </article>
+        <article>
+          <h4>⑦ 下标从 0 还是 1 混乱</h4>
+          <p>普通数组习惯从 0；前缀和、图的题习惯从 1。选定一种，从头到尾不要混。</p>
+        </article>
+        <article>
+          <h4>⑧ 变量名写错</h4>
+          <p><code>cnt</code> 写成 <code>cut</code>、<code>a[i]</code> 写成 <code>a[j]</code>，编译器不报错但结果全错。写完扫一眼。</p>
+        </article>
+        <article>
+          <h4>⑨ 忘记输出换行</h4>
+          <p>该换行时没换行，多个测试点的输出会连成一行，直接判错。</p>
+        </article>
+        <article>
+          <h4>⑩ 文件题漏了 freopen</h4>
+          <p>题目要求读写文件却没写，本地正常、评测 0 分。看到 .in/.out 先写这两行。</p>
+        </article>
+        <article>
+          <h4>⑪ 复制粘贴没改全</h4>
+          <p>从上一题复制过来，<code>n</code> 改成 <code>m</code> 了但循环里还是 <code>n</code>。</p>
+        </article>
+        <article>
+          <h4>⑫ 没跑样例就交</h4>
+          <p>样例是最低要求。样例都不过，一定 0 分。</p>
+        </article>
+        </div>
+      </section>
+
+      <section id="pitfalls">
+        <div class="sec-head">
+          <span class="sec-num">5</span><h2>客观题易错点：次要，但不能白丢</h2>
+          <p>客观题 50 分，目标 38 分。这些坑全部来自小葵真实错过的题。编程题练累了翻一翻，当休息。</p>
+        </div>
+
+        <div class="pit-grid">
+
+          <details class="pit" open>
+            <summary>坑 1 · 数组名能不能自增<span class="cnt">指针</span></summary>
+            <div class="pit-body">
+              <dl>
+                <dt>当时的想法</dt>
+                <dd><span class="wrong-idea">数组名就是指针，<code>a++</code> 能让它指向下一个元素。</span></dd>
+                <dt>正确说法</dt>
+                <dd><span class="right-idea">数组名在表达式里会退化成首元素地址，但它本身是<b>常量</b>，<code>a++</code> 编译就报错。要用指针移动，先写 <code>int *p = a;</code> 再 <code>p++</code>。</span></dd>
+                <dt>一句话记</dt>
+                <dd><p class="memo">数组名是门牌号，能看不能改；指针是写着门牌号的纸条，能改。</p></dd>
+              </dl>
+            </div>
+          </details>
+
+          <details class="pit">
+            <summary>坑 2 · <code>p++</code> 到底走多远<span class="cnt">指针</span></summary>
+            <div class="pit-body">
+              <dl>
+                <dt>当时的想法</dt>
+                <dd><span class="wrong-idea">指针加 1 就是地址加 1 个字节。</span></dd>
+                <dt>正确说法</dt>
+                <dd><span class="right-idea"><code>int *p</code> 执行 <code>p++</code>，地址加 <code>sizeof(int)</code> = 4 字节；<code>char *p</code> 才加 1 字节。地址 <code>0x6ffe14</code> 加 1 后是 <code>0x6ffe18</code>。</span></dd>
+                <dt>一句话记</dt>
+                <dd><p class="memo">指针加 1 = 跨过「一个它指向的东西」，跨多大由类型决定。</p></dd>
+              </dl>
+            </div>
+          </details>
+
+          <details class="pit">
+            <summary>坑 3 · 指针大小跟指向类型有关吗<span class="cnt">指针</span></summary>
+            <div class="pit-body">
+              <dl>
+                <dt>当时的想法</dt>
+                <dd><span class="wrong-idea">指向 int 的指针比指向 char 的指针大。</span></dd>
+                <dt>正确说法</dt>
+                <dd><span class="right-idea">指针只存一个地址。64 位程序里所有指针都是 8 字节，32 位里都是 4 字节，跟指向什么类型无关。</span></dd>
+                <dt>一句话记</dt>
+                <dd><p class="memo">指针只记门牌号，不记房子多大。</p></dd>
+              </dl>
+            </div>
+          </details>
+
+          <details class="pit">
+            <summary>坑 4 · 引用能不能换绑<span class="cnt">引用</span></summary>
+            <div class="pit-body">
+              <dl>
+                <dt>当时的想法</dt>
+                <dd><span class="wrong-idea"><code>int &amp;r = x; r = y;</code> 之后 r 就改成引用 y 了。</span></dd>
+                <dt>正确说法</dt>
+                <dd><span class="right-idea">引用一旦初始化就永远绑在原变量上。<code>r = y</code> 只是把 y 的值<b>赋给</b> x，所以 x 变成 y 的值。</span></dd>
+                <dt>一句话记</dt>
+                <dd><p class="memo">引用是别名不是指针，起名之后不能再换个东西叫这名。</p></dd>
+              </dl>
+            </div>
+          </details>
+
+          <details class="pit">
+            <summary>坑 5 · 排序跑完第一轮长什么样<span class="cnt">排序</span></summary>
+            <div class="pit-body">
+              <dl>
+                <dt>当时的想法</dt>
+                <dd><span class="wrong-idea">冒泡跑一轮，最小的跑到最前面了。</span></dd>
+                <dt>正确说法</dt>
+                <dd><span class="right-idea">冒泡是相邻比较，一轮下来<b>最大值沉到末尾</b>。选择排序才是每轮把最小值换到<b>前面</b>。</span></dd>
+                <dt>一句话记</dt>
+                <dd><p class="memo">冒泡往后沉（大的去尾），选择往前挑（小的去头）。</p></dd>
+              </dl>
+            </div>
+          </details>
+
+          <details class="pit">
+            <summary>坑 6 · 稳定性到底谁稳定<span class="cnt">排序</span></summary>
+            <div class="pit-body">
+              <dl>
+                <dt>当时的想法</dt>
+                <dd><span class="wrong-idea">选择排序也稳定，因为它只挑最小的放前面。</span></dd>
+                <dt>正确说法</dt>
+                <dd><span class="right-idea">选择排序的<b>交换</b>会把远处元素直接扔到前面，打乱相等元素的相对顺序，所以<b>不稳定</b>。冒泡和插入只做相邻移动，<b>稳定</b>。</span></dd>
+                <dt>一句话记</dt>
+                <dd><p class="memo">稳定：冒泡、插入；不稳定：选择。（口诀：选不稳）</p></dd>
+              </dl>
+            </div>
+          </details>
+
+          <details class="pit">
+            <summary>坑 7 · 二维数组的内存怎么算<span class="cnt">二维数组</span></summary>
+            <div class="pit-body">
+              <dl>
+                <dt>当时的想法</dt>
+                <dd><span class="wrong-idea"><code>a[1][2]</code> 下一个是 <code>a[2][1]</code>；<code>char s[100][10]</code> 是 10 个长 99 的字符串。</span></dd>
+                <dt>正确说法</dt>
+                <dd><span class="right-idea">二维数组<b>按行连续存放</b>，<code>a[1][2]</code> 后面是 <code>a[2][0]</code>，再才是 <code>a[2][1]</code>，相差 2 个 int = 8 字节。<code>char s[100][10]</code> 是 100 行、每行 10 个字符。</span></dd>
+                <dt>一句话记</dt>
+                <dd><p class="memo">前面是「几行」，后面才是「每行多长」。别写反。</p></dd>
+              </dl>
+            </div>
+          </details>
+
+          <details class="pit">
+            <summary>坑 8 · 文件里写一个 6 占几字节<span class="cnt">文件</span></summary>
+            <div class="pit-body">
+              <dl>
+                <dt>当时的想法</dt>
+                <dd><span class="wrong-idea"><code>fout &lt;&lt; 6;</code> 是把 int 的 4 字节写进文件。</span></dd>
+                <dt>正确说法</dt>
+                <dd><span class="right-idea"><code>&lt;&lt;</code> 对整数是<b>格式化文本输出</b>，只写字符 <code>'6'</code>，占 <b>1 字节</b>。写 8 个 <code>'A'</code> 加一个 <code>'6'</code>，文件共 9 字节。</span></dd>
+                <dt>一句话记</dt>
+                <dd><p class="memo">文件输出是写成文字，不是把内存倒进去。</p></dd>
+              </dl>
+            </div>
+          </details>
+
+        </div>
+      </section>
+
+      <section id="plan">
+        <div class="sec-head">
+          <span class="sec-num">6</span><h2>12 天计划：每天 40 分钟</h2>
+          <p>不贪多。原则是：先补错得最多的，最后两天只复习不学新东西。</p>
+        </div>
+
+      <div class="plan">
+      <div class="day">
+        <div class="when"><b>12/14</b><i>周一</i></div>
+        <div class="what"><strong>指针与数组</strong><span>题型 1 + 模板⑧的五条事实。手算 <code>p++</code> 后地址、<code>a[i][j]</code> 差几个字节。</span></div>
+      </div>
+      <div class="day">
+        <div class="when"><b>12/15</b><i>周二</i></div>
+        <div class="what"><strong>排序三件套</strong><span>题型 2。冒泡 / 选择 / 插入各手写一遍，再手算「跑完第一轮」的结果。</span></div>
+      </div>
+      <div class="day">
+        <div class="when"><b>12/16</b><i>周三</i></div>
+        <div class="what"><strong>结构体排序</strong><span>题型 3。自己编数据：同分不同学号，看排序对不对。</span></div>
+      </div>
+      <div class="day">
+        <div class="when"><b>12/17</b><i>周四</i></div>
+        <div class="what"><strong>二维邻域</strong><span>题型 4。写一遍扫雷，再把 8 方向改成 4 方向。</span></div>
+      </div>
+      <div class="day">
+        <div class="when"><b>12/18</b><i>周五</i></div>
+        <div class="what"><strong>数组统计 + 计数数组</strong><span>题型 1、8。这两类占了简单题的大半。</span></div>
+      </div>
+      <div class="day">
+        <div class="when"><b>12/19</b><i>周六</i></div>
+        <div class="what"><strong>字符串 + 模拟 + 递推</strong><span>题型 5、6、7。各写一道，重点练边界判断。</span></div>
+      </div>
+      <div class="day key">
+        <div class="when"><b>12/20</b><i>周日</i></div>
+        <div class="what"><strong>第一轮整套模拟（限时）</strong><span>按 120 分钟做一套真题。记录编程题卡在哪一步。</span></div>
+      </div>
+      <div class="day">
+        <div class="when"><b>12/21</b><i>周一</i></div>
+        <div class="what"><strong>错题本「只练错题」</strong><span>去错题本勾「只练错题」，64 道过一遍，标出还错的。</span></div>
+      </div>
+      <div class="day key">
+        <div class="when"><b>12/22</b><i>周二</i></div>
+        <div class="what"><strong>第二轮模拟 + 补漏</strong><span>再限时一套。两次都错的点，回到本页找对应题型。</span></div>
+      </div>
+      <div class="day key">
+        <div class="when"><b>12/23</b><i>周三</i></div>
+        <div class="what"><strong>模板默写</strong><span>不看页面手写：骨架 + 排序 + 结构体排序 + 文件四行。写不出的就是明天重点。</span></div>
+      </div>
+      <div class="day">
+        <div class="when"><b>12/24</b><i>周四</i></div>
+        <div class="what"><strong>扣分点 + 碎片速查</strong><span>第 3、4 节各读两遍。今天之后不再做新题。</span></div>
+      </div>
+      <div class="day">
+        <div class="when"><b>12/25</b><i>周五</i></div>
+        <div class="what"><strong>只看不写，早睡</strong><span>只翻模板骨架和考场清单。不动手写代码，保证睡眠。</span></div>
+      </div>
+      <div class="day key">
+        <div class="when"><b>12/26</b><i>考试日</i></div>
+        <div class="what"><strong>进考场</strong><span>先做客观题，再编程第一题拿满分，第二题先交暴力版。</span></div>
+      </div>
+      </div>
+      </section>
+
+      <section id="checklist">
+        <div class="sec-head">
+          <span class="sec-num">7</span><h2>交卷前检查清单</h2>
+          <p>每做完一题就点一遍。可以直接勾。</p>
+        </div>
+
+        <div class="checklist">
+        <label><input type="checkbox"><span>头文件齐全（iostream / algorithm / cstring / iomanip）</span></label>
+        <label><input type="checkbox"><span>数组开在全局，大小比上限多 5～10</span></label>
+        <label><input type="checkbox"><span>循环从 0 开始，条件是 <code>i &lt; n</code></span></label>
+        <label><input type="checkbox"><span>多组数据：每组开始重新归零</span></label>
+        <label><input type="checkbox"><span>求和 / 递推用了 <code>long long</code></span></label>
+        <label><input type="checkbox"><span>输出格式和样例一字不差</span></label>
+        <label><input type="checkbox"><span>文件题写了 <code>freopen</code> 和 <code>fclose</code></span></label>
+        <label><input type="checkbox"><span>排序题的升序 / 降序没搞反</span></label>
+        <label><input type="checkbox"><span>二维数组边界四个条件写全</span></label>
+        <label><input type="checkbox"><span>代码里没有残留的 <code>cout</code> 调试输出</span></label>
+        <label><input type="checkbox"><span>样例跑过了，结果对得上</span></label>
+        <label><input type="checkbox"><span>不会的题也交了一版暴力解，拿到部分分</span></label>
+        </div>
+      </section>
+
+      <section id="more">
+        <div class="sec-head">
+          <span class="sec-num">8</span><h2>配套专题：哪里不会点哪里</h2>
+          <p>本页是考前的快查索引。想深入某个点，去对应的完整专题页。</p>
+        </div>
+
+        <div class="links">
+          <a href="/gesp/wrong-book/level-4/" target="_blank" rel="noopener noreferrer">
+            <b>错题本 · 只练错题</b>
+            <span>64 道真题化错题，勾「只练错题」精准复刷</span>
+          </a>
+          <a href="/gesp/pointers.html" target="_blank" rel="noopener noreferrer">
+            <b>C++ 指针专题</b>
+            <span>地址、解引用、数组与指针传参，20 道练习</span>
+          </a>
+          <a href="/gesp/file-io.html" target="_blank" rel="noopener noreferrer">
+            <b>文件读写专题</b>
+            <span>ifstream / ofstream / freopen / rdbuf 全覆盖</span>
+          </a>
+          <a href="/gesp/matrix-neighborhood-practice.html" target="_blank" rel="noopener noreferrer">
+            <b>二维矩阵邻域 10 题</b>
+            <span>扫雷题型、八邻域、方向数组专项</span>
+          </a>
+          <a href="/gesp/two-pointers.html" target="_blank" rel="noopener noreferrer">
+            <b>双指针专题</b>
+            <span>快慢指针、对撞指针、滑动窗口三种模型</span>
+          </a>
+          <a href="/gesp/fast-food-allocation.html" target="_blank" rel="noopener noreferrer">
+            <b>分配快餐：贪心</b>
+            <span>贪心思想 + 双指针配合的完整例题</span>
+          </a>
+          <a href="/gesp/dfs-permutation-combination.html" target="_blank" rel="noopener noreferrer">
+            <b>DFS 排列组合</b>
+            <span>递归搜索模板，四合一代码</span>
+          </a>
+          <a href="/gesp/daniel-coding-guide.html" target="_blank" rel="noopener noreferrer">
+            <b>Daniel 编程宝典</b>
+            <span>做题检查步骤与常见踩坑清单</span>
+          </a>
+        </div>
+      </section>
+
+    </main>
+  </div>
+</div>
+
+<footer class="wrap">
+  <span>Faruto / FQuantStudio · GESP 4 级编程题快查手册</span>
+  <span>数据来源：小葵 4 级错题本 64 题 · 分值结构按 GESP 官方公开样卷</span>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+
+  // ---------- 倒计时 ----------
+  var exam = new Date("2026-12-26T09:00:00+08:00");
+  var daysEl = document.getElementById("days");
+  var cd = document.getElementById("countdown");
+  var days = Math.ceil((exam - new Date()) / 86400000);
+  if (days < 0) days = 0;
+  if (daysEl) daysEl.textContent = days;
+  if (days <= 7 && cd) cd.classList.add("is-soon");
+
+  // ---------- 复制代码 ----------
+  var buttons = document.querySelectorAll(".copy");
+  Array.prototype.forEach.call(buttons, function (btn) {
+    btn.addEventListener("click", function () {
+      var card = btn.closest(".type-card");
+      var codeEl = card ? card.querySelector("pre code") : null;
+      if (!codeEl) return;
+      var text = codeEl.textContent;
+
+      function ok() {
+        btn.classList.add("done");
+        btn.textContent = "已复制";
+        setTimeout(function () {
+          btn.classList.remove("done");
+          btn.textContent = "复制代码";
+        }, 1600);
+      }
+
+      function fallback() {
+        var ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.top = "-1000px";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand("copy");
+          ok();
+        } catch (err) {
+          btn.textContent = "请手动选中复制";
+        }
+        document.body.removeChild(ta);
+      }
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(ok, fallback);
+      } else {
+        fallback();
+      }
+    });
+  });
+
+  // ---------- 锚点平滑滚动 ----------
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  Array.prototype.forEach.call(document.querySelectorAll('.side a[href^="#"]'), function (a) {
+    a.addEventListener("click", function (e) {
+      var target = document.getElementById(a.getAttribute("href").slice(1));
+      if (!target) return;
+      e.preventDefault();
+      target.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+      history.replaceState(null, "", a.getAttribute("href"));
+    });
+  });
+})();
+</script>
+
+</body>
+</html>
