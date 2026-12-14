@@ -1,0 +1,924 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>双指针专题 · GESP 4级算法讲解</title>
+<style>
+:root{
+  --bg:#f3f6fb; --card:#fff; --ink:#2a2a2a; --muted:#74808f;
+  --blue:#2f6fed; --orange:#f08a24; --green:#2e9e5b; --red:#e5484d;
+  --purple:#7a5af8; --teal:#0f9aa8; --line:#e2e8f1; --soft:#f8fafd;
+  --shadow:0 2px 12px rgba(40,60,100,.08);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:"Microsoft YaHei","PingFang SC","Hiragino Sans GB",sans-serif;
+  font-size:17px; line-height:1.75;
+}
+header{background:linear-gradient(135deg,#4facfe,#00c2a8); color:#fff; padding:36px 20px 30px; text-align:center}
+header h1{margin:0 0 8px; font-size:34px; letter-spacing:2px}
+header p{margin:0; opacity:.95}
+.tags{margin-top:14px; display:flex; gap:8px; justify-content:center; flex-wrap:wrap}
+.tags span{background:rgba(255,255,255,.25); padding:3px 12px; border-radius:999px; font-size:14px}
+nav{position:sticky; top:0; z-index:20; background:rgba(255,255,255,.93); backdrop-filter:blur(6px);
+  border-bottom:1px solid var(--line); display:flex; gap:6px; justify-content:center; flex-wrap:wrap; padding:8px 10px}
+nav a{text-decoration:none; color:var(--ink); font-size:15px; padding:5px 13px; border-radius:999px;
+  border:1px solid var(--line); background:#fff}
+nav a:hover{background:#eaf3ff; border-color:#a9c8ff}
+main{max-width:1180px; margin:0 auto; padding:22px 16px 60px}
+section{background:var(--card); border:1px solid var(--line); border-radius:16px; padding:24px 26px; margin:20px 0; box-shadow:var(--shadow)}
+h2{margin:0 0 14px; font-size:24px; display:flex; align-items:center; gap:10px}
+h2 .num{background:#2f8fff; color:#fff; width:32px; height:32px; border-radius:10px;
+  display:inline-flex; align-items:center; justify-content:center; font-size:18px}
+h3{font-size:19px; margin:20px 0 8px; color:#0b6f7d}
+code{font-family:Consolas,"Courier New",monospace; background:#eaf3ff; padding:1px 6px; border-radius:5px; font-size:.95em; color:#0b4fa8}
+.big{font-size:20px; font-weight:bold; color:#0b6f7d}
+.note{border-left:5px solid var(--green); background:#f0fbf4; padding:12px 16px; border-radius:8px; margin:12px 0}
+.warn{border-left:5px solid var(--red); background:#fff4f4; padding:12px 16px; border-radius:8px; margin:12px 0}
+.tip{border-left:5px solid var(--blue); background:#f1f6ff; padding:12px 16px; border-radius:8px; margin:12px 0}
+table{border-collapse:collapse; width:100%; margin:10px 0; font-size:16px}
+th,td{border:1px solid var(--line); padding:8px 12px; text-align:left}
+th{background:#eaf3ff}
+/* 静态格子 */
+.row-demo{display:flex; gap:8px; justify-content:center; margin:14px 0; flex-wrap:wrap}
+.sq{width:58px; height:58px; border:2px solid var(--line); border-radius:12px; background:#fff;
+  display:flex; align-items:center; justify-content:center; font-size:22px; font-weight:bold; position:relative}
+.sq.zero{color:#9aa5b5}
+.sq.one{color:var(--blue)}
+.sq .ii{position:absolute; top:-20px; font-size:12px; color:var(--muted); font-weight:normal}
+.sq .pp{position:absolute; bottom:-24px; font-size:13px; font-weight:bold; white-space:nowrap}
+.pp.b{color:var(--blue)} .pp.o{color:var(--orange)} .pp.p{color:var(--purple)}
+/* 朴素 vs 双指针 */
+.cmp{display:grid; grid-template-columns:1fr 1fr; gap:16px; margin:14px 0}
+@media (max-width:760px){ .cmp{grid-template-columns:1fr} }
+.cmp .col{border:1px solid var(--line); border-radius:12px; padding:14px; background:var(--soft)}
+.cmp h4{margin:0 0 8px; font-size:17px}
+.meter{height:26px; border-radius:8px; background:#eceff5; overflow:hidden; margin:6px 0}
+.meter>div{height:100%; width:0; transition:width .4s; display:flex; align-items:center; padding-left:8px;
+  color:#fff; font-size:14px; font-weight:bold; white-space:nowrap}
+.meter .slow{background:#e5484d} .meter .fast{background:#2e9e5b}
+.slider{width:100%; margin:8px 0}
+.sumgrid{border-collapse:collapse; margin:12px auto; font-size:15px}
+.sumgrid td{width:44px; height:36px; text-align:center; border:1px solid var(--line); font-family:Consolas,monospace}
+.sumgrid td.excl{background:#f1f1f4; color:#c2c7d0; text-decoration:line-through}
+.sumgrid td.path{background:#ffe9c7; color:#a1480f; font-weight:bold}
+.sumgrid td.hit{background:#2e9e5b; color:#fff; font-weight:bold}
+.sumgrid td.blank{border:none; background:transparent}
+.sumgrid th{background:#eaf3ff; text-align:center; font-size:13px; padding:4px}
+.cap{text-align:center; color:var(--muted); font-size:14px; margin-top:6px}
+/* 模型卡片 */
+.models{display:grid; grid-template-columns:repeat(3,1fr); gap:14px}
+@media (max-width:900px){ .models{grid-template-columns:1fr} }
+.model{border:2px solid var(--line); border-radius:14px; padding:16px; background:var(--soft)}
+.model h4{margin:0 0 6px; font-size:19px}
+.model .tag{display:inline-block; font-size:13px; padding:1px 9px; border-radius:999px; color:#fff; margin-bottom:8px}
+.model.a .tag{background:var(--orange)} .model.b .tag{background:var(--blue)} .model.c .tag{background:var(--purple)}
+/* 动画区 */
+.tabs{display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px}
+button{font-family:inherit; font-size:15px; cursor:pointer; border-radius:10px; border:1px solid var(--line);
+  background:#fff; padding:7px 14px; color:var(--ink)}
+button:hover{background:#eaf3ff}
+button.primary{background:#2f8fff; color:#fff; border-color:#2f8fff; font-weight:bold}
+button.primary:hover{background:#1f78e6}
+button.tab.active{background:#0b6f7d; color:#fff; border-color:#0b6f7d}
+button.preset.active{background:var(--blue); color:#fff; border-color:var(--blue)}
+.toolbar{display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin:10px 0}
+input.arr{font-family:Consolas,monospace; font-size:15px; padding:7px 10px; width:250px;
+  border:1px solid var(--line); border-radius:10px}
+input.num{font-family:Consolas,monospace; font-size:15px; padding:7px 8px; width:70px;
+  border:1px solid var(--line); border-radius:10px}
+#msg{color:var(--red); font-size:14px}
+.anim-grid{display:grid; grid-template-columns:1.3fr 1fr; gap:18px; margin-top:12px}
+@media (max-width:980px){ .anim-grid{grid-template-columns:1fr} }
+.stage{background:var(--soft); border:1px solid var(--line); border-radius:14px; padding:16px}
+.statebar{display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px}
+.chip{background:#fff; border:1px solid var(--line); border-radius:999px; padding:3px 12px; font-size:15px}
+.chip b{font-family:Consolas,monospace; font-size:17px}
+.legend{display:flex; gap:14px; flex-wrap:wrap; font-size:13.5px; color:var(--muted); margin-bottom:6px}
+.legend i{display:inline-block; width:12px; height:12px; border-radius:4px; margin-right:5px; vertical-align:-1px}
+.cells{display:flex; gap:8px; overflow-x:auto; padding:26px 2px 44px}
+.cell{flex:0 0 auto; width:66px; border:2px solid var(--line); border-radius:12px; background:#fff;
+  text-align:center; padding:6px 4px 8px; position:relative;
+  transition:transform .25s, background .25s, border-color .25s, opacity .25s}
+.cell .idx{font-size:11.5px; color:var(--muted)}
+.cell .val{font-family:Consolas,monospace; font-size:21px; font-weight:bold}
+.cell .ptrs{position:absolute; left:0; right:0; bottom:-38px; display:flex; flex-direction:column; gap:2px; align-items:center}
+.cell .pt{font-size:12px; font-weight:bold; padding:0 6px; border-radius:6px; color:#fff; white-space:nowrap}
+.pt.b{background:var(--blue)} .pt.o{background:var(--orange)} .pt.p{background:var(--purple)} .pt.g{background:var(--green)}
+.cell.win{background:#eef4ff; border-color:#a9c8ff}
+.cell.keep{background:#eafaf0; border-color:#9fd8b4}
+.cell.dup{opacity:.38; background:#f1f1f4}
+.cell.match{background:#fff3d6; border-color:#ffb347; transform:scale(1.08)}
+.cell.outside{opacity:.45}
+.cell.pop{animation:pop .45s ease}
+@keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.15)}100%{transform:scale(1)}}
+.explain{background:#fff; border:1px solid var(--line); border-left:5px solid #2f8fff;
+  border-radius:10px; padding:12px 14px; min-height:76px; font-size:16.5px; margin-top:14px}
+.controls{display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-top:12px}
+.progress{margin-top:10px; display:flex; align-items:center; gap:10px; font-size:13.5px; color:var(--muted)}
+.bar{flex:1; height:8px; background:#e4e9f2; border-radius:99px; overflow:hidden}
+.bar>div{height:100%; background:#2f8fff; width:0; transition:width .25s}
+.codewrap{background:#1f2430; border-radius:14px; padding:14px 12px; overflow:auto; max-height:600px}
+pre{margin:0; font-family:Consolas,"Courier New",monospace; font-size:14px; line-height:1.65; color:#d7dce5}
+pre .ln{display:block; padding:1px 6px; border-radius:6px; white-space:pre}
+pre .ln .no{display:inline-block; width:28px; color:#5d6678; text-align:right; margin-right:12px; user-select:none}
+pre .ln.hl{background:#ffb347; color:#1f2430; font-weight:bold}
+pre .ln.hl .no{color:#7a4a12}
+pre .cm{color:#7f8aa0}
+/* 练习 */
+.prob{border:1px solid var(--line); border-radius:12px; padding:14px 16px; margin:12px 0; background:var(--soft)}
+.prob h4{margin:0 0 6px; font-size:18px}
+.prob .lv{font-size:13px; color:#fff; background:#f08a24; border-radius:999px; padding:1px 9px; margin-right:8px}
+.prob pre{background:#1f2430; border-radius:10px; padding:12px; margin-top:8px; font-size:13.5px; overflow:auto}
+.prob .ans{display:none; margin-top:8px; color:var(--green)}
+.prob.open .ans{display:block}
+.quiz .q{border:1px solid var(--line); border-radius:12px; padding:12px 16px; margin:10px 0; background:var(--soft)}
+.quiz .q p{margin:0 0 8px; font-weight:bold}
+.quiz .a{display:none; color:var(--green); margin-top:6px}
+.quiz .q.open .a{display:block}
+.checklist li{margin:6px 0}
+footer{text-align:center; color:var(--muted); font-size:14px; padding:20px}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>🎯 双指针专题</h1>
+  <p>GESP 4 级 · 让两个小箭头帮你一遍扫完数组（给四年级小朋友）</p>
+  <div class="tags">
+    <span>线性扫描</span><span>贪心好搭档</span><span>模拟题利器</span><span>时间复杂度 O(n)</span>
+  </div>
+</header>
+
+<nav>
+  <a href="#what">① 是什么</a>
+  <a href="#why">② 为什么快</a>
+  <a href="#models">③ 三种模型</a>
+  <a href="#anim">④ 动画演示</a>
+  <a href="#tpl">⑤ 模板代码</a>
+  <a href="#practice">⑥ 练习题</a>
+  <a href="#quiz">⑦ 小测验</a>
+</nav>
+
+<main>
+
+<!-- ============ 1 ============ -->
+<section id="what">
+  <h2><span class="num">1</span>双指针是什么？两个小箭头一起走</h2>
+  <p>把数组想象成一排小格子，每个格子里放一个数。我们请出<b>两个小箭头</b>，让它们分别站在不同格子上，
+     互相配合着走完整个数组——这就叫<b>双指针</b>。</p>
+
+  <div class="row-demo">
+    <div class="sq"><span class="ii">0</span>1</div>
+    <div class="sq"><span class="ii">1</span>3</div>
+    <div class="sq"><span class="ii">2</span>5</div>
+    <div class="sq"><span class="ii">3</span>8</div>
+    <div class="sq"><span class="ii">4</span>12</div>
+    <div class="sq"><span class="ii">5</span>15<span class="pp b">▲ L</span></div>
+  </div>
+  <div class="cap">（示意图：指针 L 站在第 5 位，下面我们会看到它怎么动）</div>
+
+  <h3>记住三句话</h3>
+  <ul class="checklist">
+    <li><b>两个箭头</b>：一个叫 <code>i</code>/<code>L</code>，一个叫 <code>j</code>/<code>R</code>/<code>fast</code>，名字随便起，但意思要清楚。</li>
+    <li><b>各走各的、绝不回头</b>：两个指针都只会往前走（或者一个往前、一个往后），不会退回原位重新来。</li>
+    <li><b>一起扫完一遍</b>：两个指针加起来最多走 <span class="big">n</span> 步，所以总时间是 <span class="big">O(n)</span>。</li>
+  </ul>
+
+  <div class="note">
+    <b>为什么「不回头」这么重要？</b><br>
+    如果每遇到一个新情况都从头再数一遍，那就要走 n×n 步（O(n²)）；n 是 10 万的时候，n² 是 100 亿次，电脑要算好几十秒，肯定超时。
+    双指针让每个格子<b>最多被看一两次</b>，所以只要一万步，眨眼就完。
+  </div>
+</section>
+
+<!-- ============ 2 ============ -->
+<section id="why">
+  <h2><span class="num">2</span>为什么双指针快？拖一拖下面的滑块</h2>
+  <p>任务：在<b>从小到大排好序</b>的数组里，找出<b>两个数加起来等于 K</b> 的那一对下标。</p>
+  <div class="cmp">
+    <div class="col">
+      <h4>😓 笨办法：两两都试一遍</h4>
+      <div class="meter"><div class="slow" id="m1"></div></div>
+      <div id="t1" style="font-size:15px;color:var(--muted)"></div>
+      <pre style="background:#1f2430;border-radius:10px;padding:10px;margin-top:8px;font-size:13.5px">for (int i = 0; i &lt; n; i++)
+  for (int j = i+1; j &lt; n; j++)
+    if (a[i] + a[j] == K) ...</pre>
+    </div>
+    <div class="col">
+      <h4>😎 双指针：一左一右往中间夹</h4>
+      <div class="meter"><div class="fast" id="m2"></div></div>
+      <div id="t2" style="font-size:15px;color:var(--muted)"></div>
+      <pre style="background:#1f2430;border-radius:10px;padding:10px;margin-top:8px;font-size:13.5px">int L = 0, R = n-1;
+while (L &lt; R) {
+  int s = a[L] + a[R];
+  if (s == K) break;
+  else if (s &lt; K) L++;
+  else R--;
+}</pre>
+    </div>
+  </div>
+  <label style="font-weight:bold">数组长度 n = <span id="nv">10</span>　（拖动试试）</label>
+  <input type="range" id="nsl" class="slider" min="2" max="200" value="10">
+
+  <h3>双指针凭什么能「跳过一大片」？</h3>
+  <p>关键在于<b>数组已经排好序</b>。以 <code>a = [1, 3, 5, 8, 12, 15]</code>、<code>K = 20</code> 为例：</p>
+  <p>先看 <code>a[0] + a[5] = 1 + 15 = 16</code>，比 20 <b>小</b>。这说明什么？</p>
+  <div class="tip">
+    1 是数组里<b>最小</b>的数，它和最大的 15 加起来都不到 20，那它和数组里<b>任何数</b>加起来都不到 20。
+    所以 <b>1 这个数彻底没戏了</b>——<b>整整一行</b>都不用再试！左指针 <code>L</code> 往右走一格，一次排除 5 种可能。
+  </div>
+  <table class="sumgrid" id="sumgrid"></table>
+  <div class="cap">橙色 = 双指针实际走过的格子（只走了 3 步）；灰色划掉 = 一次排除掉的一大片</div>
+  <div class="note">
+    笨办法要试 15 种组合，双指针只试 3 次。<b>「一次排除一大片」就是双指针快的秘密。</b><br>
+    口诀：<b>和太小，左边往右挪（要更大的数）；和太大，右边往左挪（要更小的数）。</b>
+  </div>
+</section>
+
+<!-- ============ 3 ============ -->
+<section id="models">
+  <h2><span class="num">3</span>三种常见模型（考试就考这三种）</h2>
+  <div class="models">
+    <div class="model a">
+      <span class="tag">模型 A</span>
+      <h4>同向 · 快慢指针</h4>
+      <p>两个指针<b>都往右走</b>。慢指针 <code>slow</code> 负责「记位置」，快指针 <code>fast</code> 负责「找新东西」。</p>
+      <p><b>经典题：</b>有序数组去掉重复数字、合并两个有序数组、数组移位。</p>
+      <p><b>信号：</b>题目要「原地删除 / 去重 / 移动」，或者要统计一段连续的东西。</p>
+    </div>
+    <div class="model b">
+      <span class="tag">模型 B</span>
+      <h4>对撞 · 左右夹击</h4>
+      <p><code>L = 0</code> 站在最左，<code>R = n-1</code> 站在最右，<b>两个往中间靠</b>，直到相遇。</p>
+      <p><b>经典题：</b>有序数组两数之和、判断回文串、数组反转。</p>
+      <p><b>信号：</b>数组<b>已经有序</b>，或者要「左右两头对着看」。</p>
+    </div>
+    <div class="model c">
+      <span class="tag">模型 C</span>
+      <h4>滑动窗口 · 一段区间</h4>
+      <p><code>L</code> 和 <code>R</code> 圈出一段连续区间：<code>R</code> 往右<b>扩大</b>窗口，不满足条件时 <code>L</code> 往右<b>缩小</b>窗口。</p>
+      <p><b>经典题：</b>最长连续全 1 的段、最短满足条件的子串、和不超过 K 的最长连续段。</p>
+      <p><b>信号：</b>题目说「连续的」「最长的」「最短的」。</p>
+    </div>
+  </div>
+  <div class="warn">
+    <b>注意：</b>模型 C（滑动窗口）属于稍难的内容，GESP 4 级可能只考到模型 A 和 B。
+    但它和模型 A 长得非常像——都是「两个指针往右走」，只是多了一个「左边缩回去」的动作。
+    现在先认识一下，以后学到 5 级会轻松很多。
+  </div>
+</section>
+
+<!-- ============ 4 ============ -->
+<section id="anim">
+  <h2><span class="num">4</span>动画演示：三个模型各跑一遍</h2>
+  <p>先选一个模型，再点「播放」。格子下面的彩色标签就是指针。</p>
+  <div class="tabs">
+    <button class="tab active" data-d="dedup">模型 A · 有序数组去重</button>
+    <button class="tab" data-d="twosum">模型 B · 两数之和</button>
+    <button class="tab" data-d="window">模型 C · 最长全 1 段</button>
+  </div>
+
+  <div class="stage">
+    <div class="toolbar" id="presets"></div>
+    <div class="toolbar">
+      <span style="font-size:14.5px;color:var(--muted)">数组（逗号分隔）</span>
+      <input class="arr" id="arr">
+      <span id="kwrap"><span style="font-size:14.5px;color:var(--muted)">K = </span><input class="num" id="kval"></span>
+      <button id="run" class="primary">运行 ▶</button>
+      <span id="msg"></span>
+    </div>
+    <div class="legend" id="legend"></div>
+    <div class="statebar" id="statebar"></div>
+    <div class="cells" id="cells"></div>
+    <div class="explain" id="explain">点「播放」或「下一步」开始看动画！</div>
+    <div class="controls">
+      <button id="prev">◀ 上一步</button>
+      <button id="play" class="primary">▶ 播放</button>
+      <button id="next">下一步 ▶</button>
+      <button id="reset">⟲ 回到开头</button>
+      <label style="font-size:14px;color:var(--muted)">速度
+        <select id="speed" style="font-size:14px;padding:4px 6px;border-radius:8px;border:1px solid var(--line)">
+          <option value="2200">慢</option><option value="1300" selected>中</option><option value="650">快</option>
+        </select>
+      </label>
+      <span style="font-size:13.5px;color:var(--muted)">键盘：← → 空格</span>
+    </div>
+    <div class="progress"><div class="bar"><div id="bar"></div></div><span id="stepno">0 / 0</span></div>
+  </div>
+
+  <div class="anim-grid">
+    <div class="stage" style="background:#fff">
+      <h3 style="margin-top:0">这个模型在干什么</h3>
+      <div id="modelText"></div>
+    </div>
+    <div class="codewrap"><pre id="code"></pre></div>
+  </div>
+</section>
+
+<!-- ============ 5 ============ -->
+<section id="tpl">
+  <h2><span class="num">5</span>模板代码：三段话背下来</h2>
+  <h3>模型 A：同向快慢（去重）</h3>
+  <pre style="background:#1f2430;border-radius:12px;padding:14px;font-size:14.5px">int slow = 0;                    // slow：下一个「新数字」该放的位置
+for (int fast = 1; fast &lt; n; fast++) {
+    if (a[fast] != a[slow]) {    // 发现了新的数字
+        slow++;
+        a[slow] = a[fast];       // 搬到前面来
+    }
+}
+cout &lt;&lt; slow + 1 &lt;&lt; endl;      // 前 slow+1 个就是不重复的</pre>
+  <div class="note"><b>为什么比较 <code>a[fast]</code> 和 <code>a[slow]</code>？</b>
+    因为 <code>a[slow]</code> 永远是「上一个保留下来的数字」，用它当尺子量一量就知道 <code>fast</code> 手里的数是不是新的。</div>
+
+  <h3>模型 B：对撞（两数之和）</h3>
+  <pre style="background:#1f2430;border-radius:12px;padding:14px;font-size:14.5px">int L = 0, R = n - 1;
+bool found = false;
+while (L &lt; R) {                  // 相遇就停
+    int sum = a[L] + a[R];
+    if (sum == K) { cout &lt;&lt; L &lt;&lt; " " &lt;&lt; R &lt;&lt; endl; found = true; break; }
+    else if (sum &lt; K) L++;       // 和太小：左边换更大的数
+    else R--;                    // 和太大：右边换更小的数
+}
+if (!found) cout &lt;&lt; -1 &lt;&lt; endl;</pre>
+  <div class="note"><b>为什么是 <code>while (L &lt; R)</code> 而不是 <code>L &lt;= R</code>？</b>
+    因为我们要找<b>两个不同的数</b>，自己和自己加不算数。写成 <code>L &lt;= R</code> 会让两个指针指着同一个格子。</div>
+
+  <h3>模型 C：滑动窗口（最长全 1 段）</h3>
+  <pre style="background:#1f2430;border-radius:12px;padding:14px;font-size:14.5px">int L = 0, zero = 0, ans = 0;
+for (int R = 0; R &lt; n; R++) {    // R 负责把窗口拉长
+    if (a[R] == 0) zero++;       // 窗口里多了一个 0
+    while (zero &gt; K) {           // 0 太多了，L 把窗口收短
+        if (a[L] == 0) zero--;
+        L++;
+    }
+    ans = max(ans, R - L + 1);   // 现在窗口合法，更新答案
+}
+cout &lt;&lt; ans &lt;&lt; endl;</pre>
+  <div class="note"><b>窗口长度公式：</b>从 <code>L</code> 到 <code>R</code> 一共 <code>R − L + 1</code> 个数，别忘了 <b>+1</b>！</div>
+</section>
+
+<!-- ============ 6 ============ -->
+<section id="practice">
+  <h2><span class="num">6</span>练习题：照着模板改一改</h2>
+
+  <div class="prob">
+    <h4><span class="lv">练习 1</span>判断回文串（模型 B）</h4>
+    <p>给一个字符串 <code>s</code>，判断它是不是「正着读和倒着读一样」（例如 <code>abcba</code>）。是输出 <code>YES</code>，不是输出 <code>NO</code>。</p>
+    <p><b>思路：</b>左指针从最前面、右指针从最后面，两头往中间比。只要有一对不一样，就直接说 NO。</p>
+    <button class="show">看核心代码</button>
+    <div class="ans">
+<pre>int L = 0, R = s.size() - 1;
+bool ok = true;
+while (L &lt; R) {
+    if (s[L] != s[R]) { ok = false; break; }
+    L++; R--;
+}
+cout &lt;&lt; (ok ? "YES" : "NO") &lt;&lt; endl;</pre>
+      <b>小技巧：</b>只要发现一对不一样就 <code>break</code>，不用比完，后面全白送。
+    </div>
+  </div>
+
+  <div class="prob">
+    <h4><span class="lv">练习 2</span>数组反转（模型 B）</h4>
+    <p>给一个数组，把它<b>倒过来</b>（原地交换，不能用另一个数组）。</p>
+    <p><b>思路：</b>左指针和右指针交换位置，然后一起往中间走。</p>
+    <button class="show">看核心代码</button>
+    <div class="ans">
+<pre>int L = 0, R = n - 1;
+while (L &lt; R) {
+    swap(a[L], a[R]);
+    L++; R--;
+}</pre>
+      <b>注意：</b>循环条件必须是 <code>L &lt; R</code>。写成 <code>L &lt;= R</code>，中间的数会和自己交换一次（虽然结果没错，但多此一举）。
+    </div>
+  </div>
+
+  <div class="prob">
+    <h4><span class="lv">练习 3</span>合并两个有序数组（模型 A）</h4>
+    <p>给两个<b>从小到大</b>的数组 <code>a</code>、<code>b</code>，把它们合成一个新的有序数组。</p>
+    <p><b>思路：</b>两个指针 <code>i</code>、<code>j</code> 分别指着两个数组的开头，每次挑<b>较小的那个</b>放进答案数组，谁被挑走谁就前进一格。</p>
+    <button class="show">看核心代码</button>
+    <div class="ans">
+<pre>int i = 0, j = 0, k = 0;
+while (i &lt; n &amp;&amp; j &lt; m) {
+    if (a[i] &lt;= b[j]) c[k++] = a[i++];
+    else               c[k++] = b[j++];
+}
+while (i &lt; n) c[k++] = a[i++];   // 把剩下的搬完
+while (j &lt; m) c[k++] = b[j++];</pre>
+      <b>这就是「贪心」：</b>每一步都挑当前最小的，结果一定是全局有序。
+    </div>
+  </div>
+
+  <div class="prob">
+    <h4><span class="lv">练习 4</span>把 0 挪到数组末尾（模型 A）</h4>
+    <p>给一个数组，把所有的 <code>0</code> 移到数组最后面，<b>其他数字的先后顺序不能变</b>。例如 <code>[1,0,3,0,5] → [1,3,5,0,0]</code>。</p>
+    <p><b>思路：</b>慢指针 <code>slow</code> 记「下一个非零数字该放的位置」，快指针 <code>fast</code> 找到非零数字就搬过去。</p>
+    <button class="show">看核心代码</button>
+    <div class="ans">
+<pre>int slow = 0;
+for (int fast = 0; fast &lt; n; fast++) {
+    if (a[fast] != 0) {
+        swap(a[slow], a[fast]);   // 把非零数搬到前面
+        slow++;
+    }
+}</pre>
+      <b>这就是你们做过的「分配快餐」的同款思路：</b>一个指针负责找，一个指针负责放，谁也不回头。
+    </div>
+  </div>
+</section>
+
+<!-- ============ 7 ============ -->
+<section id="quiz">
+  <h2><span class="num">7</span>小测验（点一下看答案）</h2>
+  <div class="quiz">
+    <div class="q">
+      <p>第 1 题：有序数组 <code>[1,3,5,8,12,15]</code>，K = 20。用对撞指针要试几次才能找到？</p>
+      <button>看答案</button>
+      <div class="a"><b>3 次。</b>（1+15=16 太小 → L++；3+15=18 太小 → L++；5+15=20 找到）。笨办法要试 15 次。</div>
+    </div>
+    <div class="q">
+      <p>第 2 题：数组 <code>[1,1,2,3,3,3,5]</code> 用快慢指针去重后，<code>slow + 1</code> 等于多少？</p>
+      <button>看答案</button>
+      <div class="a"><b>4。</b>去重后是 <code>[1,2,3,5]</code>，一共 4 个不同的数，所以返回 <code>slow + 1 = 4</code>。</div>
+    </div>
+    <div class="q">
+      <p>第 3 题：对撞指针的循环条件为什么写 <code>L &lt; R</code>，不写 <code>L &lt;= R</code>？</p>
+      <button>看答案</button>
+      <div class="a">因为要拿<b>两个不同的数</b>。写 <code>L &lt;= R</code> 时，<code>L</code> 和 <code>R</code> 会停在同一个格子上，等于自己加自己，答案就错了。</div>
+    </div>
+    <div class="q">
+      <p>第 4 题：滑动窗口里，窗口长度怎么算？</p>
+      <button>看答案</button>
+      <div class="a"><b>R − L + 1。</b>例如 L = 2、R = 4，窗口是第 2、3、4 位共 3 个数，4 − 2 + 1 = 3。<b>千万别忘了 +1。</b></div>
+    </div>
+    <div class="q">
+      <p>第 5 题：看到什么样的题目，你会想到用双指针？</p>
+      <button>看答案</button>
+      <div class="a">三个信号：① 数据是<b>数组或字符串</b>；② 要找<b>连续的一段</b>或者<b>配对</b>；③ 写两重 for 循环会超时（n 达到 10<sup>4</sup> 以上）。</div>
+    </div>
+  </div>
+
+  <h3>一句话口诀</h3>
+  <div class="note" style="font-size:18px">
+    <b>两个箭头不回头，一遍扫完就收工；<br>
+    同向去重与移位，对撞求和判回文；<br>
+    连续区间用窗口，R 拉长 L 收拢。</b>
+  </div>
+</section>
+
+</main>
+<footer>双指针专题 · GESP 4 级算法讲解 · 面向四年级小朋友</footer>
+
+<script>
+/* =========================================================
+   一、三个模型的代码与模拟（纯逻辑，可单独测试）
+   ========================================================= */
+var DEMOS = {
+  dedup: {
+    name: '模型 A · 有序数组去重',
+    kLabel: null,
+    code: [
+      "int slow = 0;",
+      "for (int fast = 1; fast < n; fast++) {",
+      "    if (a[fast] != a[slow]) {",
+      "        slow++;",
+      "        a[slow] = a[fast];",
+      "    }",
+      "}",
+      "cout << slow + 1 << endl;"
+    ],
+    text: '<p><b>规则：</b>数组已经<b>从小到大排好序</b>，所以相同的数字一定挨在一起。</p>' +
+          '<p><b>两个指针：</b><span class="pt o" style="display:inline-block">slow</span> 站在「上一个保留下来的数字」上，' +
+          '<span class="pt b" style="display:inline-block">fast</span> 从左往右一个一个看。</p>' +
+          '<p><b>动作：</b>如果 <code>fast</code> 看到的数和 <code>slow</code> 一样 → 重复，扔掉不管；' +
+          '不一样 → 是新数字，<code>slow</code> 前进一格，把新数字放进去。</p>' +
+          '<p><b>结果：</b>数组前 <code>slow + 1</code> 个就是不重复的数字，后面的可以不管（灰掉）。</p>',
+    legend: '<span><i style="background:#f08a24"></i>橙色 = slow（记位置）</span>' +
+            '<span><i style="background:#2f6fed"></i>蓝色 = fast（找新数）</span>' +
+            '<span><i style="background:#9fd8b4"></i>绿色 = 保留的数字</span>' +
+            '<span><i style="background:#f1f1f4"></i>灰色 = 重复/废弃</span>',
+    presets: [{arr:'1,1,2,3,3,3,5,5,8', k:''}, {arr:'2,2,2,2', k:''}, {arr:'1,2,3,4,5', k:''}],
+    make: function (arr) {
+      var a = arr.slice(), n = a.length, steps = [];
+      var slow = 0, fast = 1;
+      function snap(o) { o.arr = a.slice(); o.n = n; steps.push(o); }
+      snap({ type:'init', ptrs:[{t:'slow',p:0,c:'o'},{t:'fast',p:1,c:'b'}], lines:[1],
+        text:'开始：slow = 0（第一个数一定保留），fast = 1 准备往后看。' });
+      for (fast = 1; fast < n; fast++) {
+        var same = (a[fast] === a[slow]);
+        snap({ type:'cmp', ptrs:[{t:'slow',p:slow,c:'o'},{t:'fast',p:fast,c:'b'}], lines:[3],
+          text:'fast = ' + fast + '：a[fast] = ' + a[fast] + '，a[slow] = ' + a[slow] + ' → ' +
+               (same ? '<b>一样！是重复的，扔掉</b>。' : '<b>不一样！是新数字</b>。') });
+        if (!same) {
+          slow++; a[slow] = a[fast];
+          snap({ type:'keep', ptrs:[{t:'slow',p:slow,c:'o'},{t:'fast',p:fast,c:'b'}], lines:[4,5],
+            text:'slow 前进到 ' + slow + '，把 ' + a[fast] + ' 放到第 ' + slow + ' 位。' });
+        }
+      }
+      var res = slow + 1;
+      snap({ type:'done', ptrs:[{t:'slow',p:slow,c:'o'}], lines:[8], keepTo:res-1,
+        text:'扫完了！前 <b>' + res + '</b> 个数字是不重复的：[' + a.slice(0, res).join(', ') + ']，输出 <b>' + res + '</b>。' });
+      return { arr: arr, steps: steps, out: res };
+    },
+    answer: function (r) { return '去重后长度 = ' + r.out; }
+  },
+
+  twosum: {
+    name: '模型 B · 两数之和',
+    kLabel: 'K',
+    code: [
+      "int L = 0, R = n - 1;",
+      "bool found = false;",
+      "while (L < R) {",
+      "    int sum = a[L] + a[R];",
+      "    if (sum == K) {",
+      "        cout << L << \" \" << R << endl;",
+      "        found = true; break;",
+      "    } else if (sum < K) L++;",
+      "    else R--;",
+      "}",
+      "if (!found) cout << -1 << endl;"
+    ],
+    text: '<p><b>规则：</b>数组<b>从小到大有序</b>，要找两个不同位置的数，使它们的和等于 K。</p>' +
+          '<p><b>两个指针：</b><span class="pt b" style="display:inline-block">L</span> 站最左边，' +
+          '<span class="pt o" style="display:inline-block">R</span> 站最右边，两人往中间走。</p>' +
+          '<p><b>动作：</b>算 <code>sum = a[L] + a[R]</code>。和太小 → <code>L++</code>（换更大的数）；' +
+          '和太大 → <code>R--</code>（换更小的数）；刚好等于 K → 找到啦。</p>' +
+          '<p><b>为什么对：</b>和太小说明 <code>a[L]</code> 太小，它和谁配都不够，' +
+          '<b>整整一行都不用试了</b>——这就是「一次排除一大片」。</p>',
+    legend: '<span><i style="background:#2f6fed"></i>蓝色 = L（左指针）</span>' +
+            '<span><i style="background:#f08a24"></i>橙色 = R（右指针）</span>' +
+            '<span><i style="background:#ffb347"></i>金色 = 找到答案的一对</span>',
+    presets: [{arr:'1,3,5,8,12,15', k:'20'}, {arr:'2,4,6,9,13', k:'11'}, {arr:'1,2,3,4,5', k:'100'}],
+    make: function (arr, K) {
+      var n = arr.length, steps = [];
+      var L = 0, R = n - 1, found = false;
+      function snap(o) { o.arr = arr.slice(); o.n = n; steps.push(o); }
+      snap({ type:'init', ptrs:[{t:'L',p:L,c:'b'},{t:'R',p:R,c:'o'}], lines:[1,2],
+        text:'开始：L = 0 站最左，R = ' + R + ' 站最右，K = ' + K + '。' });
+      var cnt = 0;
+      while (L < R) {
+        cnt++;
+        var sum = arr[L] + arr[R];
+        snap({ type:'cmp', ptrs:[{t:'L',p:L,c:'b'},{t:'R',p:R,c:'o'}], lines:[4], sum: sum, cnt: cnt,
+          text:'第 ' + cnt + ' 次尝试：a[' + L + '] + a[' + R + '] = ' + arr[L] + ' + ' + arr[R] + ' = <b>' + sum + '</b>，K = ' + K + '。' });
+        if (sum === K) {
+          found = true;
+          snap({ type:'hit', ptrs:[{t:'L',p:L,c:'b'},{t:'R',p:R,c:'o'}], lines:[6,7], hit:[L,R], cnt: cnt,
+            text:'和正好等于 K！输出下标 <b>' + L + ' 和 ' + R + '</b>，只试了 ' + cnt + ' 次。' });
+          break;
+        } else if (sum < K) {
+          L++;
+          snap({ type:'moveL', ptrs:[{t:'L',p:L,c:'b'},{t:'R',p:R,c:'o'}], lines:[9],
+            text:'和 <b>太小</b>：说明 a[' + (L-1) + '] 太小了，它和谁配都不够 → L 往右走一格到 ' + L + '。' });
+        } else {
+          R--;
+          snap({ type:'moveR', ptrs:[{t:'L',p:L,c:'b'},{t:'R',p:R,c:'o'}], lines:[10],
+            text:'和 <b>太大</b>：说明 a[' + (R+1) + '] 太大了 → R 往左走一格到 ' + R + '。' });
+        }
+      }
+      if (!found) {
+        snap({ type:'done', ptrs:[{t:'L',p:L,c:'b'},{t:'R',p:R,c:'o'}], lines:[12],
+          text:'L 和 R 相遇了（' + (L >= R ? 'L=' + L + '，R=' + R : '') + '），没有找到 → 输出 <b>-1</b>。' });
+      }
+      return { arr: arr, steps: steps, out: found ? (L + ' ' + R) : -1 };
+    },
+    answer: function (r) { return '答案下标：' + r.out; }
+  },
+
+  window: {
+    name: '模型 C · 最长全 1 段',
+    kLabel: 'K',
+    code: [
+      "int L = 0, zero = 0, ans = 0;",
+      "for (int R = 0; R < n; R++) {",
+      "    if (a[R] == 0) zero++;",
+      "    while (zero > K) {",
+      "        if (a[L] == 0) zero--;",
+      "        L++;",
+      "    }",
+      "    ans = max(ans, R - L + 1);",
+      "}",
+      "cout << ans << endl;"
+    ],
+    text: '<p><b>任务：</b>数组里只有 0 和 1。你有 <b>K 根魔法棒</b>，可以把最多 K 个 0 变成 1。' +
+          '问变成后<b>最长的一串连续 1</b> 有多长。</p>' +
+          '<p><b>两个指针：</b><span class="pt b" style="display:inline-block">R</span> 往右拉，' +
+          '<span class="pt o" style="display:inline-block">L</span> 在后面跟着，' +
+          '中间这一段就是<b>窗口</b>（浅蓝色格子）。</p>' +
+          '<p><b>动作：</b><code>R</code> 每走一格，窗口就变长；如果窗口里 0 的个数超过了 K，' +
+          '<code>L</code> 就往右收，直到不超过 K。每一步都记录窗口长度的最大值。</p>' +
+          '<p><b>关键：</b><code>L</code> 同样<b>不回退</b>，所以整个过程还是 O(n)。</p>',
+    legend: '<span><i style="background:#2f6fed"></i>蓝色 = R（拉长窗口）</span>' +
+            '<span><i style="background:#f08a24"></i>橙色 = L（收紧窗口）</span>' +
+            '<span><i style="background:#a9c8ff"></i>浅蓝 = 窗口内的数</span>',
+    presets: [{arr:'1,0,1,1,0,1,1,1,0,1', k:'2'}, {arr:'0,0,0,0', k:'1'}, {arr:'1,1,1,1', k:'0'}],
+    make: function (arr, K) {
+      var n = arr.length, steps = [];
+      var L = 0, zero = 0, ans = 0;
+      function snap(o) { o.arr = arr.slice(); o.n = n; steps.push(o); }
+      snap({ type:'init', ptrs:[{t:'L',p:0,c:'o'},{t:'R',p:0,c:'b'}], lines:[1], zero:0, ans:0,
+        text:'开始：L = 0，R = 0，窗口里 0 的个数 zero = 0，最长答案 ans = 0。魔法棒 K = ' + K + '。' });
+      for (var R = 0; R < n; R++) {
+        if (arr[R] === 0) zero++;
+        snap({ type:'grow', ptrs:[{t:'L',p:L,c:'o'},{t:'R',p:R,c:'b'}], lines:[2,3], zero:zero, ans:ans,
+          text:'R = ' + R + '：把第 ' + R + ' 位（' + arr[R] + '）拉进窗口，zero = ' + zero + '。' });
+        while (zero > K) {
+          var was = arr[L];
+          if (was === 0) zero--;
+          L++;
+          snap({ type:'shrink', ptrs:[{t:'L',p:L,c:'o'},{t:'R',p:R,c:'b'}], lines:[5,6], zero:zero, ans:ans,
+            text:'窗口里 0 太多了（超过 ' + K + '）→ L 从第 ' + (L-1) + ' 位（' + was + '）离开，走到 ' + L + '，zero = ' + zero + '。' });
+        }
+        var len = R - L + 1;
+        var better = len > ans;
+        if (better) ans = len;
+        snap({ type:'calc', ptrs:[{t:'L',p:L,c:'o'},{t:'R',p:R,c:'b'}], lines:[8], zero:zero, ans:ans,
+          text:'窗口长度 = R − L + 1 = ' + R + ' − ' + L + ' + 1 = <b>' + len + '</b>，' +
+               (better ? '比之前更长！ans 更新为 <b>' + ans + '</b>。' : '不超过已有答案 ans = ' + ans + '，不用改。') });
+      }
+      snap({ type:'done', ptrs:[{t:'L',p:L,c:'o'},{t:'R',p:n-1,c:'b'}], lines:[10], zero:zero, ans:ans,
+        text:'扫完了！最长的一串连续 1 长度是 <b>' + ans + '</b>。' });
+      return { arr: arr, steps: steps, out: ans };
+    },
+    answer: function (r) { return '最长连续 1 = ' + r.out; }
+  }
+};
+
+/* =========================================================
+   二、朴素 vs 双指针对比（滑块）
+   ========================================================= */
+function updCmp(n) {
+  var n2 = n * n;
+  var max = 200 * 200;
+  document.getElementById('m1').style.width = Math.max(4, n2 / max * 100) + '%';
+  document.getElementById('m2').style.width = Math.max(4, n / max * 100) + '%';
+  document.getElementById('m1').textContent = n2 + ' 次';
+  document.getElementById('m2').textContent = n + ' 次';
+  document.getElementById('t1').innerHTML = 'n = ' + n + ' 时要试 <b>' + n2 + '</b> 次';
+  document.getElementById('t2').innerHTML = 'n = ' + n + ' 时只要试 <b>' + n + '</b> 次，' +
+    (n >= 20 ? '快了约 <b>' + Math.round(n2 / n) + ' 倍</b>' : '');
+  document.getElementById('nv').textContent = n;
+}
+
+/* 两数之和「排除一大片」示意表 */
+function buildSumGrid() {
+  var a = [1, 3, 5, 8, 12, 15], K = 20, n = a.length;
+  var t = document.getElementById('sumgrid');
+  var html = '<tr><th></th>';
+  for (var j = 0; j < n; j++) html += '<th>a[' + j + ']=' + a[j] + '</th>';
+  html += '</tr>';
+  var path = {}, excl = {};
+  var L = 0, R = n - 1, hit = null;
+  while (L < R) {
+    path[L + ',' + R] = true;
+    var s = a[L] + a[R];
+    if (s === K) { hit = L + ',' + R; break; }
+    else if (s < K) { for (var j2 = L + 1; j2 <= R; j2++) excl[L + ',' + j2] = true; L++; }
+    else { for (var i2 = L; i2 < R; i2++) excl[i2 + ',' + R] = true; R--; }
+  }
+  for (var i = 0; i < n; i++) {
+    html += '<tr><th>a[' + i + ']=' + a[i] + '</th>';
+    for (var j3 = 0; j3 < n; j3++) {
+      if (i >= j3) { html += '<td class="blank"></td>'; continue; }
+      var key = i + ',' + j3, cls = '', txt = a[i] + a[j3];
+      if (key === hit) cls = 'hit';
+      else if (path[key]) cls = 'path';
+      else if (excl[key]) cls = 'excl';
+      html += '<td class="' + cls + '">' + txt + '</td>';
+    }
+    html += '</tr>';
+  }
+  t.innerHTML = html;
+}
+
+/* =========================================================
+   三、动画舞台
+   ========================================================= */
+var curDemo = 'dedup', curSteps = [], idx = 0, timer = null;
+var cellsEl = document.getElementById('cells'), codeEl = document.getElementById('code');
+
+function buildCode(code) {
+  codeEl.innerHTML = '';
+  for (var k = 0; k < code.length; k++) {
+    var span = document.createElement('span');
+    span.className = 'ln';
+    var no = document.createElement('span');
+    no.className = 'no'; no.textContent = k + 1;
+    span.appendChild(no);
+    var tx = document.createElement('span');
+    if (code[k].indexOf('//') >= 0) tx.className = 'cm';
+    tx.textContent = code[k];
+    span.appendChild(tx);
+    codeEl.appendChild(span);
+  }
+}
+function hlLines(arr) {
+  var kids = codeEl.children;
+  for (var k = 0; k < kids.length; k++) kids[k].className = (arr && arr.indexOf(k + 1) >= 0) ? 'ln hl' : 'ln';
+  if (arr && arr.length) {
+    var box = codeEl.parentNode, target = kids[arr[0] - 1];
+    if (target) box.scrollTop = Math.max(0, target.offsetTop - box.clientHeight / 2 + 20);
+  }
+}
+
+function render() {
+  var st = curSteps[idx], d = DEMOS[curDemo];
+  if (!st) return;
+  // 状态条
+  var sb = '';
+  var pp = st.ptrs || [];
+  for (var k = 0; k < pp.length; k++) sb += '<span class="chip">' + pp[k].t + ' = <b>' + pp[k].p + '</b></span>';
+  if (st.zero !== undefined) sb += '<span class="chip">zero = <b>' + st.zero + '</b></span>';
+  if (st.ans !== undefined) sb += '<span class="chip">ans = <b>' + st.ans + '</b></span>';
+  if (st.sum !== undefined) sb += '<span class="chip">sum = <b>' + st.sum + '</b></span>';
+  document.getElementById('statebar').innerHTML = sb;
+
+  // 格子
+  var html = '';
+  var lo = (pp.length >= 2 && curDemo !== 'twosum') ? Math.min(pp[0].p, pp[1].p) : -1;
+  var hi = (pp.length >= 2 && curDemo !== 'twosum') ? Math.max(pp[0].p, pp[1].p) : -1;
+  for (var c = 0; c < st.n; c++) {
+    var cls = 'cell';
+    var val = st.arr[c];
+    if (curDemo === 'window') {
+      if (c >= lo && c <= hi) cls += ' win';
+      cls += (val === 0 ? ' zero' : ' one');
+    }
+    if (curDemo === 'dedup') {
+      if (st.type === 'done') { if (c <= st.keepTo) cls += ' keep'; else cls += ' dup'; }
+      else if (c <= pp[0].p) cls += ' keep';
+    }
+    if (st.hit && (st.hit[0] === c || st.hit[1] === c)) cls += ' match';
+    var phtml = '';
+    for (var k2 = 0; k2 < pp.length; k2++) if (pp[k2].p === c) phtml += '<span class="pt ' + pp[k2].c + '">▲ ' + pp[k2].t + '</span>';
+    html += '<div class="' + cls + '"><div class="idx">第' + c + '位</div><div class="val">' + val + '</div>' +
+            '<div class="ptrs">' + phtml + '</div></div>';
+  }
+  cellsEl.innerHTML = html;
+  if (st.type === 'keep' || st.type === 'hit' || st.type === 'calc') {
+    for (var k3 = 0; k3 < pp.length; k3++) {
+      var el = cellsEl.children[pp[k3].p];
+      if (el) { el.classList.remove('pop'); void el.offsetWidth; el.classList.add('pop'); }
+    }
+  }
+
+  document.getElementById('explain').innerHTML = '<b>第 ' + (idx + 1) + ' 步：</b>' + st.text;
+  hlLines(st.lines);
+  document.getElementById('bar').style.width = ((idx + 1) / curSteps.length * 100) + '%';
+  document.getElementById('stepno').textContent = (idx + 1) + ' / ' + curSteps.length;
+  document.getElementById('play').textContent = timer ? '⏸ 暂停' : '▶ 播放';
+}
+
+function loadDemo(arr, k) {
+  var d = DEMOS[curDemo];
+  var res = d.make(arr, k);
+  curSteps = res.steps; idx = 0;
+  stopPlay();
+  render();
+  document.getElementById('explain').innerHTML = '<b>第 1 步：</b>' + curSteps[0].text;
+}
+
+function stopPlay() {
+  if (timer) { clearInterval(timer); timer = null; }
+  document.getElementById('play').textContent = '▶ 播放';
+}
+function stepNext() { if (idx < curSteps.length - 1) { idx++; render(); } else stopPlay(); }
+function stepPrev() { if (idx > 0) { idx--; render(); } }
+function togglePlay() {
+  if (timer) { stopPlay(); return; }
+  if (idx >= curSteps.length - 1) idx = 0;
+  render();
+  var sp = parseInt(document.getElementById('speed').value, 10);
+  timer = setInterval(function () { if (idx < curSteps.length - 1) { idx++; render(); } else stopPlay(); }, sp);
+}
+
+function parseArr(s) {
+  var parts = s.split(/[,，\s]+/), out = [];
+  for (var k = 0; k < parts.length; k++) {
+    var t = parts[k].trim();
+    if (t === '') continue;
+    if (!/^-?\d+$/.test(t)) return null;
+    out.push(parseInt(t, 10));
+  }
+  if (out.length < 2 || out.length > 16) return null;
+  return out;
+}
+function sortedOk(a) { for (var k = 1; k < a.length; k++) if (a[k] < a[k-1]) return false; return true; }
+
+function applyDemo(name, presetIdx) {
+  curDemo = name;
+  var d = DEMOS[name];
+  document.getElementById('modelText').innerHTML = d.text;
+  document.getElementById('legend').innerHTML = d.legend;
+  buildCode(d.code);
+  document.getElementById('kwrap').style.display = d.kLabel ? 'inline' : 'none';
+  var box = document.getElementById('presets');
+  box.innerHTML = '';
+  for (var k = 0; k < d.presets.length; k++) {
+    (function (p, i) {
+      var b = document.createElement('button');
+      b.className = 'preset' + (i === presetIdx ? ' active' : '');
+      b.textContent = '例 ' + (i + 1) + '：' + p.arr + (p.k !== '' ? '，K=' + p.k : '');
+      b.onclick = function () {
+        var bs = box.querySelectorAll('button.preset');
+        for (var x = 0; x < bs.length; x++) bs[x].className = 'preset';
+        b.className = 'preset active';
+        document.getElementById('arr').value = p.arr;
+        document.getElementById('kval').value = p.k;
+        document.getElementById('msg').textContent = '';
+        loadDemo(parseArr(p.arr), p.k === '' ? 0 : parseInt(p.k, 10));
+      };
+      box.appendChild(b);
+    })(d.presets[k], k);
+  }
+  var p0 = d.presets[presetIdx || 0];
+  document.getElementById('arr').value = p0.arr;
+  document.getElementById('kval').value = p0.k;
+  document.getElementById('msg').textContent = '';
+  loadDemo(parseArr(p0.arr), p0.k === '' ? 0 : parseInt(p0.k, 10));
+}
+
+function runCustom() {
+  var msg = document.getElementById('msg');
+  var a = parseArr(document.getElementById('arr').value);
+  if (!a) { msg.textContent = '请输入 2~16 个整数，用逗号隔开'; return; }
+  var K = 0;
+  if (DEMOS[curDemo].kLabel) {
+    var kv = document.getElementById('kval').value.trim();
+    if (!/^-?\d+$/.test(kv)) { msg.textContent = 'K 要填一个整数'; return; }
+    K = parseInt(kv, 10);
+  }
+  if (curDemo === 'dedup' && !sortedOk(a)) { msg.textContent = '去重要求数组从小到大有序，先排个序吧'; return; }
+  if (curDemo === 'twosum' && !sortedOk(a)) { msg.textContent = '对撞指针要求数组从小到大有序，先排个序吧'; return; }
+  if (curDemo === 'window') {
+    for (var k = 0; k < a.length; k++) if (a[k] !== 0 && a[k] !== 1) { msg.textContent = '这个模型只接受 0 和 1'; return; }
+    if (K < 0) { msg.textContent = 'K 不能是负数'; return; }
+  }
+  msg.textContent = '';
+  var bs = document.querySelectorAll('button.preset');
+  for (var x = 0; x < bs.length; x++) bs[x].className = 'preset';
+  loadDemo(a, K);
+}
+
+/* 事件绑定 */
+document.getElementById('next').onclick = function () { stopPlay(); stepNext(); };
+document.getElementById('prev').onclick = function () { stopPlay(); stepPrev(); };
+document.getElementById('play').onclick = togglePlay;
+document.getElementById('reset').onclick = function () { stopPlay(); idx = 0; render(); };
+document.getElementById('speed').onchange = function () { if (timer) { stopPlay(); togglePlay(); } };
+document.getElementById('run').onclick = runCustom;
+
+var tabs = document.querySelectorAll('button.tab');
+for (var t = 0; t < tabs.length; t++) {
+  tabs[t].onclick = function () {
+    for (var x = 0; x < tabs.length; x++) tabs[x].className = 'tab';
+    this.className = 'tab active';
+    applyDemo(this.getAttribute('data-d'), 0);
+  };
+}
+
+document.addEventListener('keydown', function (e) {
+  if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT')) return;
+  if (e.key === 'ArrowRight') { stopPlay(); stepNext(); }
+  else if (e.key === 'ArrowLeft') { stopPlay(); stepPrev(); }
+  else if (e.key === ' ') { e.preventDefault(); togglePlay(); }
+});
+
+var shows = document.querySelectorAll('.prob .show');
+for (var s = 0; s < shows.length; s++) {
+  (function (btn) {
+    btn.onclick = function () {
+      var p = btn.parentNode;
+      var open = p.className.indexOf('open') >= 0;
+      p.className = open ? 'prob' : 'prob open';
+      btn.textContent = open ? '看核心代码' : '收起代码';
+    };
+  })(shows[s]);
+}
+var qs = document.querySelectorAll('.quiz .q');
+for (var q = 0; q < qs.length; q++) {
+  (function (item) {
+    item.querySelector('button').onclick = function () {
+      var open = item.className.indexOf('open') >= 0;
+      item.className = open ? 'q' : 'q open';
+      this.textContent = open ? '看答案' : '收起答案';
+    };
+  })(qs[q]);
+}
+
+var sl = document.getElementById('nsl');
+sl.oninput = function () { updCmp(parseInt(this.value, 10)); };
+
+/* 启动 */
+buildSumGrid();
+updCmp(10);
+applyDemo('dedup', 0);
+</script>
+</body>
+</html>

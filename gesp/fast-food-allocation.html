@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>分配快餐 · 算法讲解（GESP 4级）</title>
+<style>
+:root{
+  --bg:#f6f3ea; --card:#ffffff; --ink:#2a2a2a; --muted:#7d7767;
+  --blue:#2f6fed; --orange:#f08a24; --green:#2e9e5b; --red:#e5484d;
+  --purple:#7a5af8; --line:#e7e1d3; --soft:#fbf9f3;
+  --shadow:0 2px 10px rgba(60,50,20,.08);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:"Microsoft YaHei","PingFang SC","Hiragino Sans GB",sans-serif;
+  font-size:17px; line-height:1.75;
+}
+header{
+  background:linear-gradient(135deg,#ffb347,#ff7e5f);
+  color:#fff; padding:34px 20px 28px; text-align:center;
+}
+header h1{margin:0 0 8px; font-size:34px; letter-spacing:2px}
+header p{margin:0; opacity:.95; font-size:17px}
+.tags{margin-top:14px; display:flex; gap:8px; justify-content:center; flex-wrap:wrap}
+.tags span{background:rgba(255,255,255,.25); padding:3px 12px; border-radius:999px; font-size:14px}
+nav{
+  position:sticky; top:0; z-index:20; background:rgba(255,255,255,.92);
+  backdrop-filter:blur(6px); border-bottom:1px solid var(--line);
+  display:flex; gap:6px; justify-content:center; flex-wrap:wrap; padding:8px 10px;
+}
+nav a{
+  text-decoration:none; color:var(--ink); font-size:15px; padding:5px 13px;
+  border-radius:999px; border:1px solid var(--line); background:#fff;
+}
+nav a:hover{background:#fff3e0; border-color:#ffc98f}
+main{max-width:1180px; margin:0 auto; padding:22px 16px 60px}
+section{
+  background:var(--card); border:1px solid var(--line); border-radius:16px;
+  padding:24px 26px; margin:20px 0; box-shadow:var(--shadow);
+}
+h2{margin:0 0 14px; font-size:24px; display:flex; align-items:center; gap:10px}
+h2 .num{
+  background:#ff8a3d; color:#fff; width:32px; height:32px; border-radius:10px;
+  display:inline-flex; align-items:center; justify-content:center; font-size:18px;
+}
+h3{font-size:19px; margin:20px 0 8px; color:#b3541e}
+code{
+  font-family:Consolas,"Courier New",monospace; background:#fff3e0;
+  padding:1px 6px; border-radius:5px; font-size:.95em; color:#a1480f;
+}
+.kv{display:flex; gap:14px; flex-wrap:wrap; margin:12px 0}
+.kv>div{
+  flex:1 1 280px; background:var(--soft); border:1px solid var(--line);
+  border-radius:12px; padding:14px 16px;
+}
+.kv b{color:#b3541e}
+.rule-list{counter-reset:r; list-style:none; padding:0; margin:10px 0}
+.rule-list li{
+  counter-increment:r; position:relative; padding:10px 12px 10px 46px;
+  background:var(--soft); border:1px solid var(--line); border-radius:12px; margin:8px 0;
+}
+.rule-list li::before{
+  content:counter(r); position:absolute; left:12px; top:11px;
+  background:#ff8a3d; color:#fff; width:24px; height:24px; border-radius:50%;
+  font-size:14px; display:flex; align-items:center; justify-content:center;
+}
+table{border-collapse:collapse; width:100%; margin:10px 0; font-size:16px}
+th,td{border:1px solid var(--line); padding:8px 12px; text-align:left}
+th{background:#fff3e0}
+.note{
+  border-left:5px solid var(--green); background:#f0fbf3; padding:12px 16px;
+  border-radius:8px; margin:12px 0;
+}
+.warn{
+  border-left:5px solid var(--red); background:#fff4f4; padding:12px 16px;
+  border-radius:8px; margin:12px 0;
+}
+.tip{
+  border-left:5px solid var(--blue); background:#f1f6ff; padding:12px 16px;
+  border-radius:8px; margin:12px 0;
+}
+/* 距离示意 */
+.reach{display:flex; gap:6px; justify-content:center; margin:16px 0 6px; flex-wrap:wrap}
+.reach .rc{
+  width:52px; text-align:center; border:1px solid var(--line); border-radius:10px;
+  padding:6px 0; background:#fff;
+}
+.reach .rc .ii{font-size:12px; color:var(--muted)}
+.reach .rc .ic{font-size:24px; line-height:1.3}
+.reach .rc.ok{background:#eafaf0; border-color:#9fd8b4}
+.reach .rc.me{background:#e8f0ff; border-color:#8fb2ff; transform:scale(1.12)}
+.reach .rc.no{opacity:.45}
+.reach-cap{text-align:center; color:var(--muted); font-size:14px}
+/* 动画区 */
+.toolbar{display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-bottom:14px}
+button{
+  font-family:inherit; font-size:15px; cursor:pointer; border-radius:10px;
+  border:1px solid var(--line); background:#fff; padding:7px 14px; color:var(--ink);
+}
+button:hover{background:#fff3e0}
+button.primary{background:#ff8a3d; color:#fff; border-color:#ff8a3d; font-weight:bold}
+button.primary:hover{background:#f5762a}
+button.sample.active{background:#2f6fed; color:#fff; border-color:#2f6fed}
+#custom{
+  font-family:Consolas,monospace; font-size:16px; padding:7px 10px; width:230px;
+  border:1px solid var(--line); border-radius:10px;
+}
+#msg{color:var(--red); font-size:14px}
+.anim-grid{display:grid; grid-template-columns:1.25fr 1fr; gap:18px}
+@media (max-width:980px){ .anim-grid{grid-template-columns:1fr} }
+.stage{
+  background:var(--soft); border:1px solid var(--line); border-radius:14px; padding:16px;
+}
+.statebar{display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px}
+.chip{
+  background:#fff; border:1px solid var(--line); border-radius:999px;
+  padding:3px 12px; font-size:15px;
+}
+.chip b{font-family:Consolas,monospace; font-size:17px}
+.chip.i b{color:var(--blue)} .chip.p b{color:var(--orange)}
+.chip.u b{color:var(--purple)} .chip.o b{color:var(--green)}
+.legend{display:flex; gap:14px; flex-wrap:wrap; font-size:13.5px; color:var(--muted); margin-bottom:8px}
+.legend i{display:inline-block; width:12px; height:12px; border-radius:4px; margin-right:5px; vertical-align:-1px}
+#rangeLabel{font-size:14.5px; color:var(--green); font-weight:bold; min-height:24px}
+.cells{display:flex; gap:8px; overflow-x:auto; padding:6px 2px 10px}
+.cell{
+  flex:0 0 auto; width:74px; border:2px solid var(--line); border-radius:12px;
+  background:#fff; text-align:center; padding:6px 4px 8px; position:relative;
+  transition:transform .25s, background .25s, border-color .25s, opacity .25s, box-shadow .25s;
+}
+.cell .idx{font-size:12px; color:var(--muted)}
+.cell .ch{font-family:Consolas,monospace; font-size:19px; font-weight:bold}
+.cell .icon{font-size:28px; line-height:1.25}
+.cell .sub{font-size:12.5px; min-height:34px; line-height:1.35}
+.cell .ptr{font-size:12.5px; font-weight:bold; min-height:18px}
+.cell .ptr-i{color:var(--blue)} .cell .ptr-p{color:var(--orange)}
+.cell.box .ch{color:var(--orange)}
+.cell.friend .ch{color:var(--blue)}
+.cell.out{opacity:.38}
+.cell.inwin{background:#f1fbf4; border-color:#a6dfba}
+.cell.cur-i{border-color:var(--blue); box-shadow:0 0 0 4px rgba(47,111,237,.18); transform:translateY(-4px)}
+.cell.cur-p{border-color:var(--orange); box-shadow:0 0 0 4px rgba(240,138,36,.22)}
+.cell.reject{background:#ffecec; border-color:var(--red)}
+.cell.reject::after{
+  content:"✗"; position:absolute; top:-10px; right:-8px; background:var(--red); color:#fff;
+  width:22px; height:22px; border-radius:50%; font-size:14px; line-height:22px;
+}
+.cell.pop{animation:pop .45s ease}
+@keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.14)}100%{transform:scale(1)}}
+.burgers{letter-spacing:1px; font-size:15px}
+.burgers s{opacity:.25; text-decoration:none}
+.log{margin:6px 0; min-height:30px; display:flex; gap:6px; flex-wrap:wrap; font-size:14px}
+.log .pair{background:#eafaf0; border:1px solid #a6dfba; border-radius:999px; padding:1px 10px}
+.explain{
+  background:#fff; border:1px solid var(--line); border-left:5px solid #ff8a3d;
+  border-radius:10px; padding:12px 14px; min-height:74px; font-size:16.5px; margin-top:8px;
+}
+.controls{display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-top:12px}
+.progress{margin-top:10px; display:flex; align-items:center; gap:10px; font-size:13.5px; color:var(--muted)}
+.bar{flex:1; height:8px; background:#ece6d8; border-radius:99px; overflow:hidden}
+.bar>div{height:100%; background:#ff8a3d; width:0; transition:width .25s}
+.codewrap{
+  background:#1f2430; border-radius:14px; padding:14px 12px; overflow:auto; max-height:640px;
+}
+pre#code{margin:0; font-family:Consolas,"Courier New",monospace; font-size:14px; line-height:1.6; color:#d7dce5}
+pre#code .ln{display:block; padding:1px 6px; border-radius:6px; white-space:pre}
+pre#code .ln .no{display:inline-block; width:30px; color:#5d6678; text-align:right; margin-right:12px; user-select:none}
+pre#code .ln.hl{background:#ffb347; color:#1f2430; font-weight:bold}
+pre#code .ln.hl .no{color:#7a4a12}
+pre#code .cm{color:#7f8aa0}
+/* 代码逐行讲解 */
+.explain-code .row{
+  display:grid; grid-template-columns:44px 1fr; gap:12px; padding:8px 10px;
+  border-bottom:1px dashed var(--line);
+}
+.explain-code .row:last-child{border-bottom:none}
+.explain-code .no{
+  background:#ffe9d6; color:#b3541e; border-radius:8px; text-align:center;
+  font-family:Consolas,monospace; font-size:14px; height:26px; line-height:26px;
+}
+.explain-code .src{font-family:Consolas,monospace; font-size:14.5px; color:#a1480f; white-space:pre-wrap}
+.explain-code .txt{font-size:16px}
+/* 测验 */
+.quiz .q{border:1px solid var(--line); border-radius:12px; padding:12px 16px; margin:10px 0; background:var(--soft)}
+.quiz .q p{margin:0 0 8px; font-weight:bold}
+.quiz .a{display:none; color:var(--green); margin-top:6px}
+.quiz .q.open .a{display:block}
+.quiz button{font-size:14px; padding:4px 12px}
+.big{font-size:20px; font-weight:bold; color:#b3541e}
+footer{text-align:center; color:var(--muted); font-size:14px; padding:20px}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>🍔 分配快餐</h1>
+  <p>GESP 4 级 · 贪心 + 双指针算法讲解（给四年级小朋友）</p>
+  <div class="tags">
+    <span>难度：中等</span><span>排序与贪心</span><span>线性扫描</span><span>计数与前缀和</span><span>时间限制 2s</span>
+  </div>
+</header>
+
+<nav>
+  <a href="#story">① 题目故事</a>
+  <a href="#rule">② 三条规则</a>
+  <a href="#greedy">③ 贪心想法</a>
+  <a href="#anim">④ 动画演示</a>
+  <a href="#code">⑤ 逐行读代码</a>
+  <a href="#pitfall">⑥ 别踩坑</a>
+  <a href="#quiz">⑦ 小测验</a>
+</nav>
+
+<main>
+
+<section id="story">
+  <h2><span class="num">1</span>题目故事：盒子发汉堡</h2>
+  <p>有一条长长的队伍，队伍里站着两种东西，用一串只含 <code>0</code> 和 <code>1</code> 的字符串 <code>S</code> 表示：</p>
+  <div class="kv">
+    <div><b>'0' = 一个盒子 📦</b><br>每个盒子里装着 <span class="big">4</span> 个汉堡包。</div>
+    <div><b>'1' = 一位朋友 🧒</b><br>每位朋友至少要拿到 <span class="big">1</span> 个汉堡包。</div>
+  </div>
+  <div class="note">
+    盒子可以把汉堡递给<b>离自己不超过 4 步</b>的朋友。每个盒子最多发 <b>4</b> 个汉堡（也就是最多喂饱 4 位朋友）。
+  </div>
+  <p>问：能不能想出一个分配办法，让<b>每一位朋友都吃到汉堡</b>，而且<b>每个盒子最多只发 4 个</b>？</p>
+  <p>能就输出 <code>YES</code>，不能就输出 <code>NO</code>。</p>
+  <h3>样例</h3>
+  <table>
+    <tr><th>输入</th><th>输出</th><th>为什么</th></tr>
+    <tr><td><code>2</code><br><code>11001111</code><br><code>111110</code></td><td><code>YES</code><br><code>NO</code></td>
+      <td>第 2、3 位是两个盒子，离 6 位朋友都够得着<br>唯一的盒子在第 5 位，离第 0 位的朋友有 5 步，太远</td></tr>
+  </table>
+  <h3>数据有多大</h3>
+  <p>所有测试的字符串长度加起来最多 <b>10<sup>6</sup></b>。所以不能一位一位地乱试（那样会超时），必须想一个<b>一遍扫过去</b>的聪明办法。</p>
+</section>
+
+<section id="rule">
+  <h2><span class="num">2</span>三条规则（画成图就懂了）</h2>
+  <ul class="rule-list">
+    <li><b>距离规则</b>：朋友 i 可以吃<b>第 i-4 位到第 i+4 位</b>之间任意一个盒子里的汉堡（左右各 4 步）。</li>
+    <li><b>容量规则</b>：一个盒子只有 4 个汉堡，发完 4 个就空了，不能再发。</li>
+    <li><b>人人有份</b>：每个朋友至少 1 个汉堡，一个都不能落下。</li>
+  </ul>
+  <h3>距离规则图解（以第 4 位的朋友为例）</h3>
+  <div class="reach" id="reach"></div>
+  <div class="reach-cap">绿色 = 这位朋友够得着的盒子位置；灰色 = 太远，够不着</div>
+</section>
+
+<section id="greedy">
+  <h2><span class="num">3</span>贪心想法：朋友从左往右，盒子挑最靠左的</h2>
+  <p>我们只有 4 个汉堡一个盒子，所以不能随便挑，要挑<b>最合适</b>的那个。做法只有两句话：</p>
+  <div class="tip">
+    <p style="margin:0 0 8px"><b>① 朋友按从左到右的顺序依次处理</b>（谁也不插队）。</p>
+    <p style="margin:0"><b>② 每位朋友都去找「够得着的、还有汉堡的盒子里，位置最靠左的那一个」</b>。</p>
+  </div>
+  <h3>为什么「挑最靠左的」是对的？</h3>
+  <p>想象一下：靠左的盒子对<b>后面</b>的朋友来说距离更远，很可能够不着；靠右的盒子对后面的朋友更近、更有用。</p>
+  <p>所以：<b>先把靠左的盒子用掉，把靠右的盒子留给后面的朋友</b>，这样后面的朋友才不会饿死。这种「每一步都做当前看起来最好的选择」的办法，就叫<b>贪心</b>。</p>
+  <div class="note">
+    <b>再进一步：</b>因为朋友是从左往右处理的，盒子指针 <code>p</code> <b>永远不需要回头</b>——一旦某个盒子被用完了，或者已经离得太远，它对后面所有朋友都没用了，直接跳过。所以整个过程只需要从头扫一遍，<b>O(|S|)</b> 就搞定了。
+  </div>
+  <h3>两个指针</h3>
+  <table>
+    <tr><th>名字</th><th>含义</th><th>怎么动</th></tr>
+    <tr><td><code>i</code></td><td>正在处理第几位（找朋友）</td><td>从左到右，一次走一格</td></tr>
+    <tr><td><code>p</code></td><td>当前正在用的盒子在哪里</td><td>只往右走，<b>从不回头</b></td></tr>
+    <tr><td><code>used</code></td><td>盒子 <code>p</code> 已经发出几个汉堡</td><td>发一个就 +1；换新盒子时清零</td></tr>
+    <tr><td><code>ok</code></td><td>到目前为止有没有出问题</td><td>一旦有朋友吃不到，就变 <code>false</code> 并立刻收工</td></tr>
+  </table>
+</section>
+
+<section id="anim">
+  <h2><span class="num">4</span>动画演示：一步一步看程序怎么跑</h2>
+  <div class="toolbar">
+    <button class="sample active" data-s="11001111">样例1 · 11001111 → YES</button>
+    <button class="sample" data-s="111110">样例2 · 111110 → NO</button>
+    <button class="sample" data-s="100000001">试一试 · 100000001</button>
+    <button class="sample" data-s="1111000">试一试 · 1111000（刚好 4 步）</button>
+    <input id="custom" placeholder="自己输入 0 和 1（2~20 位）" maxlength="20">
+    <button id="run">运行 ▶</button>
+    <span id="msg"></span>
+  </div>
+
+  <div class="anim-grid">
+    <div class="stage">
+      <div class="statebar">
+        <span class="chip i">i = <b id="v-i">-</b></span>
+        <span class="chip p">p = <b id="v-p">0</b></span>
+        <span class="chip u">used = <b id="v-u">0</b></span>
+        <span class="chip o">ok = <b id="v-o">true</b></span>
+      </div>
+      <div class="legend">
+        <span><i style="background:#2f6fed"></i>蓝色框 = 朋友 i</span>
+        <span><i style="background:#f08a24"></i>橙色框 = 盒子 p</span>
+        <span><i style="background:#a6dfba"></i>绿色底 = 朋友够得着的范围</span>
+        <span><i style="background:#e5484d"></i>红色 ✗ = 这个位置不能用</span>
+      </div>
+      <div id="rangeLabel"></div>
+      <div class="cells" id="cells"></div>
+      <div class="log" id="log"></div>
+      <div class="explain" id="explain">点「下一步」或者「播放」开始看动画吧！</div>
+      <div class="controls">
+        <button id="prev">◀ 上一步</button>
+        <button id="play" class="primary">▶ 播放</button>
+        <button id="next">下一步 ▶</button>
+        <button id="reset">⟲ 回到开头</button>
+        <label style="font-size:14px;color:var(--muted)">速度
+          <select id="speed" style="font-size:14px;padding:4px 6px;border-radius:8px;border:1px solid var(--line)">
+            <option value="2200">慢</option>
+            <option value="1300" selected>中</option>
+            <option value="650">快</option>
+          </select>
+        </label>
+        <span style="font-size:13.5px;color:var(--muted)">键盘：← → 空格</span>
+      </div>
+      <div class="progress">
+        <div class="bar"><div id="bar"></div></div>
+        <span id="stepno">0 / 0</span>
+      </div>
+    </div>
+
+    <div class="codewrap">
+      <pre id="code"></pre>
+    </div>
+  </div>
+</section>
+
+<section id="code">
+  <h2><span class="num">5</span>逐行读代码：每一行在干什么</h2>
+  <p>下面是高亮的重点行。左边是行号，中间是代码，右边是「人话翻译」。</p>
+  <div class="explain-code" id="explainCode"></div>
+</section>
+
+<section id="pitfall">
+  <h2><span class="num">6</span>最容易踩的 4 个坑</h2>
+  <div class="warn">
+    <b>坑 1：忘了右边也要判断。</b><br>
+    <code>while</code> 里的条件只检查了左边 <code>p &gt;= i - 4</code>，所以右边必须靠第 21 行的 <code>p &gt; i + 4</code> 补上。少写这一句，样例 2 就会错。
+  </div>
+  <div class="warn">
+    <b>坑 2：换新盒子时 <code>used</code> 忘记清零。</b><br>
+    <code>p++</code> 之后如果不写 <code>used = 0</code>，程序会以为新盒子也发过汉堡了，结果明明有汉堡却说没有。
+  </div>
+  <div class="warn">
+    <b>坑 3：把 <code>'0'</code> 当成朋友。</b><br>
+    第 14 行 <code>if (s[i] != '1') continue;</code> 就是专门跳过盒子的。看到盒子直接走人，不用管它。
+  </div>
+  <div class="warn">
+    <b>坑 4：让 <code>p</code> 回头。</b><br>
+    <code>p</code> 只增不减，这是「线性扫描」的关键。一旦回头找盒子，复杂度就爆炸了，10<sup>6</sup> 的数据肯定超时。
+  </div>
+  <h3>复杂度</h3>
+  <p>每个位置最多被 <code>i</code> 看一次、被 <code>p</code> 看一次，所以是 <b>O(|S|)</b>；所有测试加起来 <b>O(∑|S|) ≤ 10<sup>6</sup></b>，内存只用了几个变量，完全够用。</p>
+</section>
+
+<section id="quiz">
+  <h2><span class="num">7</span>小测验（点一下看答案）</h2>
+  <div class="quiz">
+    <div class="q">
+      <p>第 1 题：字符串 <code>1000000</code>（1 位朋友在第 0 位，后面 6 个盒子）输出什么？</p>
+      <button>看答案</button>
+      <div class="a">输出 <b>YES</b>。第 1 位的盒子离第 0 位的朋友只有 1 步，够得着。</div>
+    </div>
+    <div class="q">
+      <p>第 2 题：字符串 <code>1111000</code>（4 位朋友在第 0~3 位，盒子在第 4 位）输出什么？</p>
+      <button>看答案</button>
+      <div class="a">输出 <b>YES</b>。第 0 位的朋友离盒子正好 4 步，<b>不超过 4 步是可以的</b>；一个盒子刚好能发 4 个汉堡喂饱 4 位朋友。</div>
+    </div>
+    <div class="q">
+      <p>第 3 题：为什么 <code>p++</code> 之后要写 <code>used = 0</code>？</p>
+      <button>看答案</button>
+      <div class="a">因为 <code>p</code> 换到了一个新的位置（新的盒子），新盒子里有满满 4 个汉堡，所以「已发出数量」要重新从 0 开始数。</div>
+    </div>
+    <div class="q">
+      <p>第 4 题：<code>111110</code> 为什么是 NO？程序在哪一步发现失败？</p>
+      <button>看答案</button>
+      <div class="a">处理第 0 位的朋友时，<code>p</code> 一路找到第 5 位才遇到盒子，但 5 − 0 = 5 &gt; 4，第 21 行判定 <code>ok = false</code>，循环立刻停止，输出 NO。</div>
+    </div>
+  </div>
+  <h3>一句话总结口诀</h3>
+  <div class="note" style="font-size:18px">
+    <b>朋友从左往右找，盒子挑最靠左；<br>左边差 4、右边差 4，盒子 4 个发完就跳；<br>指针只往前走，一遍扫完出 YES / NO。</b>
+  </div>
+</section>
+
+</main>
+
+<footer>分配快餐 · GESP 4 级算法讲解页 · 面向四年级小朋友</footer>
+
+<script>
+/* ============ 参考代码（行号从 1 开始，与讲解一致） ============ */
+var CODE = [
+  "#include <iostream>",
+  "#include <string>",
+  "using namespace std;",
+  "int main() {",
+  "  int T;",
+  "  cin >> T;",
+  "  while (T--) {",
+  "    string s;",
+  "    cin >> s;",
+  "    int n = s.size();",
+  "    int p = 0, used = 0;",
+  "    bool ok = true;",
+  "    for (int i = 0; i < n && ok; i++) {",
+  "      if (s[i] != '1') continue;",
+  "      // 找最靠左的可用盒子",
+  "      while (p < n) {",
+  "        if (s[p] == '0' && p >= i - 4 && used < 4) break;",
+  "        p++;",
+  "        used = 0;",
+  "      }",
+  "      if (p >= n || p > i + 4) ok = false;",
+  "      else used++;",
+  "    }",
+  "    cout << (ok ? \"YES\" : \"NO\") << endl;",
+  "  }",
+  "  return 0;",
+  "}"
+];
+
+var EXPLAIN = {
+  10: "n 是字符串的长度（一共有多少个位置）。",
+  11: "p 是「盒子指针」，从最左边开始往右走，停在当前正在用的盒子上；used 记录这个盒子已经发出去了几个汉堡。",
+  12: "ok 记录「到目前为止有没有出问题」，一旦变成 false，循环立刻停。",
+  13: "i 从左到右一个位置一个位置地看，而且只增不减。",
+  14: "看到 '0'（盒子）就直接跳过——盒子不会饿。",
+  16: "p 一直往右找，直到找到一个能用的盒子。",
+  17: "能用的条件有三个，缺一不可：① s[p]=='0' 它得是盒子；② p >= i-4 盒子不能在朋友左边 4 步以外；③ used < 4 盒子里还有汉堡。三个都满足就 break。",
+  18: "这个位置不能当盒子用，p 往右走一格。",
+  19: "换了新位置（其实是换了一个新盒子），汉堡计数要清零。",
+  21: "两种情况算失败：p 走出去了（后面没有盒子了），或者盒子在朋友右边超过 4 步。",
+  22: "成功！used 加 1，表示这个盒子又发出去一个汉堡。",
+  24: "全部处理完还没出问题就输出 YES，否则输出 NO。"
+};
+
+/* ============ 渲染右侧代码面板 ============ */
+var codeEl = document.getElementById('code');
+var lineEls = [];
+function buildCode() {
+  codeEl.innerHTML = '';
+  lineEls = [];
+  for (var k = 0; k < CODE.length; k++) {
+    var span = document.createElement('span');
+    span.className = 'ln';
+    var no = document.createElement('span');
+    no.className = 'no';
+    no.textContent = (k + 1);
+    span.appendChild(no);
+    var txt = document.createElement('span');
+    if (CODE[k].indexOf('//') === 0 || CODE[k].indexOf('      //') === 0) txt.className = 'cm';
+    txt.textContent = CODE[k];
+    span.appendChild(txt);
+    codeEl.appendChild(span);
+    lineEls.push(span);
+  }
+}
+function hlLines(arr) {
+  for (var k = 0; k < lineEls.length; k++) {
+    var on = arr && arr.indexOf(k + 1) >= 0;
+    lineEls[k].className = on ? 'ln hl' : 'ln';
+  }
+  if (arr && arr.length) {
+    var target = lineEls[arr[0] - 1];
+    if (target && target.scrollIntoView) {
+      var box = codeEl.parentNode;
+      var top = target.offsetTop - box.clientHeight / 2 + 20;
+      box.scrollTop = top < 0 ? 0 : top;
+    }
+  }
+}
+
+/* ============ 渲染逐行讲解 ============ */
+function buildExplain() {
+  var box = document.getElementById('explainCode');
+  box.innerHTML = '';
+  var keys = Object.keys(EXPLAIN);
+  for (var k = 0; k < keys.length; k++) {
+    var ln = parseInt(keys[k], 10);
+    var row = document.createElement('div');
+    row.className = 'row';
+    var no = document.createElement('div');
+    no.className = 'no';
+    no.textContent = ln;
+    var right = document.createElement('div');
+    var src = document.createElement('div');
+    src.className = 'src';
+    src.textContent = CODE[ln - 1];
+    var txt = document.createElement('div');
+    txt.className = 'txt';
+    txt.textContent = EXPLAIN[keys[k]];
+    right.appendChild(src);
+    right.appendChild(txt);
+    row.appendChild(no);
+    row.appendChild(right);
+    box.appendChild(row);
+  }
+}
+
+/* ============ 距离规则示意图 ============ */
+function buildReach() {
+  var box = document.getElementById('reach');
+  box.innerHTML = '';
+  var me = 4;
+  for (var k = 0; k <= 8; k++) {
+    var d = document.createElement('div');
+    var near = Math.abs(k - me) <= 4;
+    d.className = 'rc ' + (k === me ? 'me' : (near ? 'ok' : 'no'));
+    var ii = document.createElement('div');
+    ii.className = 'ii';
+    ii.textContent = k === me ? '第4位' : (k < me ? '左' + (me - k) + '步' : '右' + (k - me) + '步');
+    var ic = document.createElement('div');
+    ic.className = 'ic';
+    ic.textContent = k === me ? '🧒' : '📦';
+    d.appendChild(ii);
+    d.appendChild(ic);
+    box.appendChild(d);
+  }
+}
+
+/* ============ 模拟程序，生成动画步骤 ============ */
+function simulate(s) {
+  var n = s.length, steps = [];
+  var p = 0, used = 0, ok = true;
+  var boxUsed = [], fed = [];
+  for (var k = 0; k < n; k++) { boxUsed.push(0); fed.push(false); }
+
+  function snap(o) {
+    o.p = p; o.used = used; o.ok = ok;
+    o.boxUsed = boxUsed.slice();
+    o.fed = fed.slice();
+    o.n = n;
+    steps.push(o);
+  }
+
+  snap({ type: 'init', i: -1, lo: null, hi: null, lines: [10, 11, 12],
+    text: '读入字符串 S = ' + s + '，长度 n = ' + n + '。盒子指针 p 从第 0 位出发，used = 0（当前盒子一个汉堡都没发），ok = true（目前一切顺利）。' });
+
+  for (var i = 0; i < n && ok; i++) {
+    var lo = i - 4, hi = i + 4;
+    snap({ type: 'look', i: i, lo: lo, hi: hi, lines: [13],
+      text: 'i = ' + i + '：来看第 ' + i + ' 位。绿底是这位朋友够得着的范围（第 ' + lo + ' 位 ~ 第 ' + hi + ' 位）。' });
+
+    if (s[i] !== '1') {
+      snap({ type: 'skip', i: i, lo: lo, hi: hi, lines: [14],
+        text: '第 ' + i + ' 位是 \'0\'，这是一个盒子，不是朋友 → continue，跳过它。' });
+      continue;
+    }
+
+    snap({ type: 'need', i: i, lo: lo, hi: hi, lines: [14, 16],
+      text: '第 ' + i + ' 位是 \'1\'，这里站着一位朋友，他饿了，需要 1 个汉堡！现在从 p = ' + p + ' 开始往右找盒子。' });
+
+    while (p < n) {
+      var isBox = (s[p] === '0');
+      var notTooFar = (p >= i - 4);
+      var notFull = (used < 4);
+      if (isBox && notTooFar && notFull) {
+        var dist = Math.abs(p - i);
+        var msg;
+        if (p > i + 4) {
+          msg = '第 ' + p + ' 位是盒子，但它在朋友右边 ' + (p - i) + ' 步，超过 4 步了！while 循环只检查了左边，所以先 break，右边远不远交给第 21 行去判。';
+        } else {
+          msg = '第 ' + p + ' 位是盒子，离朋友 ' + dist + ' 步（不超过 4），里面还有 ' + (4 - used) + ' 个汉堡 → 找到了！break。';
+        }
+        snap({ type: 'found', i: i, lo: lo, hi: hi, lines: [17], text: msg });
+        break;
+      }
+      var why;
+      if (!isBox) why = '第 ' + p + ' 位是朋友，不是盒子';
+      else if (!notTooFar) why = '第 ' + p + ' 位的盒子在朋友左边 ' + (i - p) + ' 步，超过 4 步，够不着';
+      else why = '第 ' + p + ' 位的盒子 4 个汉堡已经发完了（used = 4）';
+      var oldP = p;
+      p++; used = 0;
+      snap({ type: 'advance', i: i, lo: lo, hi: hi, from: oldP, lines: [18, 19],
+        text: why + '，不能用。p 前进到 ' + p + '，换了新位置，used 清零 = 0。' });
+    }
+
+    if (p >= n) {
+      ok = false;
+      snap({ type: 'fail', i: i, lo: lo, hi: hi, lines: [21],
+        text: 'p 已经走到头了（p = ' + n + '），后面没有盒子了 → ok = false，这位朋友吃不到汉堡，循环立刻停止。' });
+    } else if (p > i + 4) {
+      ok = false;
+      snap({ type: 'fail', i: i, lo: lo, hi: hi, lines: [21],
+        text: '找到的盒子在第 ' + p + ' 位，离朋友 ' + (p - i) + ' 步，超过 4 步 → ok = false，循环立刻停止。' });
+    } else {
+      used++; boxUsed[p]++; fed[i] = true;
+      snap({ type: 'served', i: i, lo: lo, hi: hi, lines: [22],
+        text: '盒子 ' + p + ' 把 1 个汉堡递给朋友 ' + i + '，朋友吃饱了！used = ' + used + '（这个盒子已经发出 ' + used + ' 个汉堡）。' });
+    }
+  }
+
+  snap({ type: 'done', i: -1, lo: null, hi: null, lines: [24],
+    text: ok ? '所有朋友都吃到了汉堡 → 输出 YES 🎉' : '有朋友没吃到汉堡 → 输出 NO 😢' });
+  return steps;
+}
+
+/* ============ 舞台渲染 ============ */
+var curS = '11001111', steps = [], idx = 0, timer = null;
+var cellsEl = document.getElementById('cells');
+var cellEls = [];
+
+function buildCells(s) {
+  cellsEl.innerHTML = '';
+  cellEls = [];
+  for (var k = 0; k < s.length; k++) {
+    var d = document.createElement('div');
+    d.className = 'cell ' + (s[k] === '0' ? 'box' : 'friend');
+    d.innerHTML = '<div class="idx"></div><div class="ptr ptr-i"></div><div class="ch"></div>' +
+                  '<div class="icon"></div><div class="sub"></div><div class="ptr ptr-p"></div>';
+    d.children[0].textContent = '第' + k + '位';
+    d.children[2].textContent = "'" + s[k] + "'";
+    cellsEl.appendChild(d);
+    cellEls.push(d);
+  }
+}
+
+function burgerHtml(left) {
+  var h = '<span class="burgers">';
+  for (var k = 0; k < 4; k++) h += (k < left) ? '🍔' : '<s>🍔</s>';
+  return h + '</span>';
+}
+
+function render() {
+  var st = steps[idx];
+  if (!st) return;
+  document.getElementById('v-i').textContent = st.i < 0 ? '-' : st.i;
+  document.getElementById('v-p').textContent = (st.p >= st.n) ? st.n + '（走完了）' : st.p;
+  document.getElementById('v-u').textContent = st.used;
+  document.getElementById('v-o').textContent = st.ok ? 'true' : 'false';
+
+  var rl = document.getElementById('rangeLabel');
+  if (st.lo === null) rl.textContent = '';
+  else rl.textContent = '朋友 ' + st.i + ' 够得着的范围：第 ' + Math.max(0, st.lo) + ' 位 ~ 第 ' +
+       Math.min(st.n - 1, st.hi) + ' 位（左 4 步、右 4 步）';
+
+  for (var k = 0; k < cellEls.length; k++) {
+    var el = cellEls[k];
+    var cls = 'cell ' + (curS[k] === '0' ? 'box' : 'friend');
+    if (st.lo !== null) cls += (k >= st.lo && k <= st.hi) ? ' inwin' : ' out';
+    if (st.i === k) cls += ' cur-i';
+    if (st.p === k) cls += ' cur-p';
+    if (st.type === 'advance' && st.from === k) cls += ' reject';
+    el.className = cls;
+
+    var icon = el.children[3], sub = el.children[4];
+    var pi = el.children[1], pp = el.children[5];
+    pi.textContent = (st.i === k) ? '▲ i=' + k : '';
+    pp.textContent = (st.p === k) ? '▼ p=' + k : '';
+
+    if (curS[k] === '0') {
+      icon.textContent = '📦';
+      sub.innerHTML = burgerHtml(4 - st.boxUsed[k]) + '<br>' + (st.boxUsed[k] > 0 ? '已发 ' + st.boxUsed[k] + ' 个' : '还剩 4 个');
+    } else {
+      icon.textContent = st.fed[k] ? '😋' : '🧒';
+      sub.textContent = st.fed[k] ? '吃饱了' : '还饿着';
+    }
+  }
+
+  var changed = (st.type === 'served') ? st.p : (st.type === 'served' ? st.i : -1);
+  if (st.type === 'served') {
+    if (cellEls[st.p]) popCell(cellEls[st.p]);
+    if (cellEls[st.i]) popCell(cellEls[st.i]);
+  }
+
+  // 配对记录
+  var logEl = document.getElementById('log');
+  var html = '';
+  for (var m = 0; m <= idx; m++) {
+    if (steps[m].type === 'served') {
+      html += '<span class="pair">朋友 ' + steps[m].i + ' ← 盒子 ' + steps[m].p + '（第 ' + steps[m].used + ' 个汉堡）</span>';
+    }
+  }
+  logEl.innerHTML = html || '<span style="color:#7d7767">还没有发出汉堡</span>';
+
+  document.getElementById('explain').innerHTML = '<b>第 ' + (idx + 1) + ' 步：</b>' + st.text;
+  hlLines(st.lines);
+  document.getElementById('bar').style.width = ((idx + 1) / steps.length * 100) + '%';
+  document.getElementById('stepno').textContent = (idx + 1) + ' / ' + steps.length;
+  document.getElementById('play').textContent = timer ? '⏸ 暂停' : '▶ 播放';
+}
+
+function popCell(el) {
+  el.classList.remove('pop');
+  void el.offsetWidth;
+  el.classList.add('pop');
+}
+
+function load(s) {
+  curS = s;
+  steps = simulate(s);
+  idx = 0;
+  stopPlay();
+  buildCells(s);
+  render();
+}
+
+function stopPlay() {
+  if (timer) { clearInterval(timer); timer = null; }
+  var b = document.getElementById('play');
+  if (b) b.textContent = '▶ 播放';
+}
+
+function stepNext() {
+  if (idx < steps.length - 1) { idx++; render(); }
+  else stopPlay();
+}
+function stepPrev() { if (idx > 0) { idx--; render(); } }
+function togglePlay() {
+  if (timer) { stopPlay(); return; }
+  if (idx >= steps.length - 1) idx = 0;
+  render();
+  var sp = parseInt(document.getElementById('speed').value, 10);
+  timer = setInterval(function () {
+    if (idx < steps.length - 1) { idx++; render(); } else { stopPlay(); }
+  }, sp);
+}
+
+/* ============ 事件绑定 ============ */
+document.getElementById('next').onclick = function () { stopPlay(); stepNext(); };
+document.getElementById('prev').onclick = function () { stopPlay(); stepPrev(); };
+document.getElementById('play').onclick = togglePlay;
+document.getElementById('reset').onclick = function () { stopPlay(); idx = 0; render(); };
+document.getElementById('speed').onchange = function () { if (timer) { stopPlay(); togglePlay(); } };
+
+var sampleBtns = document.querySelectorAll('button.sample');
+for (var b = 0; b < sampleBtns.length; b++) {
+  sampleBtns[b].onclick = function () {
+    for (var c = 0; c < sampleBtns.length; c++) sampleBtns[c].className = 'sample';
+    this.className = 'sample active';
+    document.getElementById('msg').textContent = '';
+    load(this.getAttribute('data-s'));
+  };
+}
+
+document.getElementById('run').onclick = function () {
+  var v = document.getElementById('custom').value.trim();
+  var msg = document.getElementById('msg');
+  if (!/^[01]{2,20}$/.test(v)) {
+    msg.textContent = '只能输入 0 和 1，长度 2~20 位哦';
+    return;
+  }
+  msg.textContent = '';
+  for (var c = 0; c < sampleBtns.length; c++) sampleBtns[c].className = 'sample';
+  load(v);
+};
+
+document.addEventListener('keydown', function (e) {
+  if (e.target && e.target.tagName === 'INPUT') return;
+  if (e.key === 'ArrowRight') { stopPlay(); stepNext(); }
+  else if (e.key === 'ArrowLeft') { stopPlay(); stepPrev(); }
+  else if (e.key === ' ') { e.preventDefault(); togglePlay(); }
+});
+
+var qs = document.querySelectorAll('.quiz .q');
+for (var q = 0; q < qs.length; q++) {
+  (function (item) {
+    item.querySelector('button').onclick = function () {
+      item.className = item.className.indexOf('open') >= 0 ? 'q' : 'q open';
+      this.textContent = item.className.indexOf('open') >= 0 ? '收起答案' : '看答案';
+    };
+  })(qs[q]);
+}
+
+/* ============ 启动 ============ */
+buildCode();
+buildExplain();
+buildReach();
+load(curS);
+</script>
+</body>
+</html>
