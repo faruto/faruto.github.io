@@ -76,6 +76,52 @@
   .countdown b { font-size: 17px; font-variant-numeric: tabular-nums; }
   .countdown.is-soon { background: var(--amber-soft); border-color: rgba(200, 137, 28, 0.34); color: #7d4f07; }
 
+  /* ---------- 搜索框 ---------- */
+  .search { position: relative; flex: 1 1 240px; max-width: 380px; margin-left: auto; }
+
+  .search input {
+    width: 100%; font-family: var(--sans); font-size: 13.5px;
+    padding: 8px 13px 8px 33px; border-radius: 999px;
+    border: 1px solid var(--line); background: var(--chalk); color: var(--ink);
+    outline: none; transition: border-color .15s ease, box-shadow .15s ease;
+  }
+
+  .search input::placeholder { color: #98a29a; }
+
+  .search input:focus {
+    border-color: var(--leaf);
+    box-shadow: 0 0 0 3px rgba(31, 122, 77, 0.14);
+  }
+
+  .search::before {
+    content: "\2315"; position: absolute; left: 11px; top: 50%;
+    transform: translateY(-50%); font-size: 16px; line-height: 1;
+    color: var(--muted); pointer-events: none;
+  }
+
+  .results {
+    position: absolute; left: 0; right: 0; top: calc(100% + 6px); z-index: 80;
+    background: var(--chalk); border: 1px solid var(--line); border-radius: 12px;
+    box-shadow: 0 18px 44px rgba(27, 44, 31, 0.16);
+    padding: 6px; max-height: 58vh; overflow-y: auto;
+  }
+
+  .results button {
+    display: block; width: 100%; text-align: left; cursor: pointer;
+    border: 0; background: none; padding: 8px 10px; border-radius: 8px;
+    font-family: var(--sans); color: var(--ink);
+  }
+
+  .results button:hover, .results button:focus { background: var(--leaf-soft); outline: none; }
+  .results b { display: block; font-size: 13.5px; font-weight: 600; }
+  .results span {
+    display: block; font-size: 12px; color: var(--muted);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .results .empty { margin: 0; padding: 9px 10px; font-family: var(--sans); font-size: 12.8px; color: var(--muted); }
+
+  .flash { box-shadow: 0 0 0 3px rgba(200, 137, 28, 0.5) !important; border-color: var(--amber) !important; }
+
   /* ---------- 布局：侧栏 + 正文 ---------- */
   .shell {
     display: grid;
@@ -363,6 +409,9 @@
 
   @media (max-width: 640px) {
     .brand span { display: none; }
+    .topbar-inner { flex-wrap: wrap; }
+    .search { flex-basis: 100%; max-width: none; margin-left: 0; order: 3; }
+    .results { max-height: 50vh; }
     .timeline-strip { grid-template-columns: repeat(2, 1fr); }
     .day { grid-template-columns: 72px 1fr; gap: 9px; }
     .pit-body { padding-left: 15px; }
@@ -386,6 +435,10 @@
         <strong>GESP 4 级编程题快查</strong>
         <span>小葵冲刺版 · 12.26 应考</span>
       </a>
+      <div class="search" role="search">
+        <input id="q" type="search" placeholder="搜题型 / 代码 / 关键词，如 排序、freopen" autocomplete="off" aria-label="搜索本页内容" aria-expanded="false">
+        <div class="results" id="results" hidden></div>
+      </div>
       <div class="countdown" id="countdown">
         <span>距考试</span><b id="days">—</b><span>天</span>
       </div>
@@ -1310,6 +1363,148 @@ int main() {
       }
     });
   });
+
+  // ---------- 快速搜索 ----------
+  var input = document.getElementById("q");
+  var box = document.getElementById("results");
+  var index = [];
+
+  function norm(s) { return (s || "").replace(/\s+/g, " ").trim(); }
+
+  // 题型卡
+  Array.prototype.forEach.call(document.querySelectorAll(".type-card"), function (card) {
+    var h3 = card.querySelector("h3");
+    var signal = card.querySelector(".signal");
+    var care = card.querySelector(".care");
+    var pre = card.querySelector("pre");
+    var scene = card.querySelector(".scene");
+    index.push({
+      label: norm(h3 ? h3.textContent : ""),
+      hint: "题型模板 · 点开看代码",
+      el: card,
+      hay: norm([
+        h3 ? h3.textContent : "",
+        scene ? scene.textContent : "",
+        signal ? signal.textContent : "",
+        care ? care.textContent : "",
+        pre ? pre.textContent : ""
+      ].join(" ")).toLowerCase()
+    });
+  });
+
+  // 碎片速查行
+  Array.prototype.forEach.call(document.querySelectorAll(".bit"), function (bit) {
+    var labelEl = bit.querySelector("span");
+    var codeEl = bit.querySelector("code");
+    var label = norm(labelEl ? labelEl.textContent : "");
+    var code = norm(codeEl ? codeEl.textContent : "");
+    index.push({
+      label: label,
+      hint: "速查 · " + code,
+      el: bit,
+      hay: (label + " " + code).toLowerCase()
+    });
+  });
+
+  // 客观题易错点
+  Array.prototype.forEach.call(document.querySelectorAll("details.pit"), function (d) {
+    var s = d.querySelector("summary");
+    var label = norm(s ? s.textContent : "");
+    index.push({
+      label: label,
+      hint: "客观题易错点 · 点开看对比",
+      el: d,
+      hay: (label + " " + norm(d.textContent)).toLowerCase()
+    });
+  });
+
+  // 小节入口
+  [
+    ["#ledger", "得分账本", "分值结构与目标分"],
+    ["#strategy", "两道题的拿分路线", "时间分配与策略"],
+    ["#loss", "12 个扣分点", "会做也可能丢分"],
+    ["#plan", "12 天计划", "每天练什么"],
+    ["#checklist", "交卷前检查清单", "逐条确认"]
+  ].forEach(function (row) {
+    var el = document.querySelector(row[0]);
+    if (!el) return;
+    index.push({ label: row[1], hint: "小节 · " + row[2], el: el, hay: (row[1] + " " + row[2]).toLowerCase() });
+  });
+
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+
+  function search(query) {
+    var terms = query.toLowerCase().split(/\s+/).filter(Boolean);
+    if (!terms.length) return [];
+    return index.filter(function (item) {
+      return terms.every(function (w) { return item.hay.indexOf(w) !== -1; });
+    });
+  }
+
+  var hits = [];
+
+  function render(query) {
+    hits = search(query);
+    if (!query.trim()) {
+      box.hidden = true;
+      box.innerHTML = "";
+      input.setAttribute("aria-expanded", "false");
+      return;
+    }
+    box.hidden = false;
+    input.setAttribute("aria-expanded", "true");
+    if (!hits.length) {
+      box.innerHTML = '<p class="empty">没找到「' + esc(query.trim()) + '」。试试：排序、指针、文件、freopen、数组、前缀和</p>';
+      return;
+    }
+    box.innerHTML = hits.slice(0, 12).map(function (item, i) {
+      return '<button type="button" data-i="' + i + '"><b>' + esc(item.label) + '</b><span>' + esc(item.hint) + "</span></button>";
+    }).join("");
+  }
+
+  function go(item) {
+    if (!item) return;
+    if (item.el.tagName === "DETAILS") item.el.open = true;
+    item.el.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "center" });
+    item.el.classList.add("flash");
+    setTimeout(function () { item.el.classList.remove("flash"); }, 1800);
+    box.hidden = true;
+    box.innerHTML = "";
+    input.setAttribute("aria-expanded", "false");
+  }
+
+  if (input) {
+    input.addEventListener("input", function () { render(input.value); });
+    input.addEventListener("focus", function () { if (input.value.trim()) render(input.value); });
+    input.addEventListener("keydown", function (e) {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        go(hits[0]);
+      } else if (e.key === "Escape") {
+        input.value = "";
+        render("");
+        input.blur();
+      } else if (e.key === "ArrowDown") {
+        var first = box.querySelector("button");
+        if (first) { e.preventDefault(); first.focus(); }
+      }
+    });
+    box.addEventListener("click", function (e) {
+      var btn = e.target.closest("button[data-i]");
+      if (btn) go(hits[Number(btn.getAttribute("data-i"))]);
+    });
+    document.addEventListener("click", function (e) {
+      if (!e.target.closest(".search")) {
+        box.hidden = true;
+        box.innerHTML = "";
+        input.setAttribute("aria-expanded", "false");
+      }
+    });
+  }
 
   // ---------- 锚点平滑滚动 ----------
   var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
