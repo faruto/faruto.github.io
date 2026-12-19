@@ -3,8 +3,8 @@
   "level": 4,
   "title": "小葵的 GESP 4 级错题本",
   "subtitle": "把做错过的题，再认真做一遍。",
-  "updatedAt": "2026-12-07",
-  "source": "GESP错题本-4级-20261207.docx",
+  "updatedAt": "2026-12-19",
+  "source": "错题截图-20261219",
   "questions": [
     {
       "id": "l4-202607-s1",
@@ -1676,6 +1676,62 @@
         }
       ],
       "knowledge": "数组名与指针常量"
+    },
+    {
+      "id": "l4-202612-s1",
+      "type": "single-choice",
+      "sourceNumber": 1,
+      "stem": [
+        {
+          "type": "text",
+          "value": "某机器人每次可以向前移动 1 格或 2 格，到达第 n 格的方法数由下面函数计算。ways(6) 的返回值是（）。"
+        },
+        {
+          "type": "code",
+          "language": "cpp",
+          "value": "int ways(int n) {\n    if (n <= 2)\n        return n;\n    int a = 1, b = 2, c = 0;\n    for (int i = 3; i <= n; i++) {\n        c = a + b;\n        a = b;\n        b = c;\n    }\n    return b;\n}"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "label": "8",
+          "code": true
+        },
+        {
+          "key": "B",
+          "label": "10",
+          "code": true
+        },
+        {
+          "key": "C",
+          "label": "13",
+          "code": true
+        },
+        {
+          "key": "D",
+          "label": "21",
+          "code": true
+        }
+      ],
+      "knowledge": "递推与自定义函数"
+    },
+    {
+      "id": "l4-202612-t1",
+      "type": "true-false",
+      "sourceNumber": 1,
+      "stem": [
+        {
+          "type": "text",
+          "value": "下面结构体初始化语句是合法的。"
+        },
+        {
+          "type": "code",
+          "language": "cpp",
+          "value": "struct Point {\n    int x;\n    int y;\n};\n\nPoint p{3, 4};"
+        }
+      ],
+      "knowledge": "结构体基础"
     }
   ]
 }
